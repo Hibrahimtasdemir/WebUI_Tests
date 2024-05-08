@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name=" test suite"  parallel="tests" thread-count="5">
+    <!-- parallel="tests" thread-count="3" -->
+
+    <listeners>
+        <listener class-name="CommonMethods.listener.ExtentReportListener"/>
+        <listener class-name="CommonMethods.listener.AllureReportListener"></listener>
+    </listeners>
+
+
+    <test name="FunctionPage">
+        <classes>
+            <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"></class>
+            <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"></class>
+        </classes>
+    </test>
+
+    <test name="BenutzerPage">
+        <classes>
+            <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"></class>
+        </classes>
+    </test>
+
+
+</suite>
+
