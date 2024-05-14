@@ -2,12 +2,15 @@ package CommonMethods.tests.Funktionen;
 
 import CommonMethods.pagefactory.POManager;
 import CommonMethods.utils.Config;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class US006_Function_Breadcrumb extends POManager {
 
     @Test(description = "23296 Functions_Breadcrumb_Navigation")
+    @Severity(SeverityLevel.CRITICAL)
     public void TC001_Breadcrumb_Navigation(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));;

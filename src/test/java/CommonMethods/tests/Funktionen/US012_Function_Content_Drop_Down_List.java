@@ -2,12 +2,15 @@ package CommonMethods.tests.Funktionen;
 
 import CommonMethods.pagefactory.POManager;
 import CommonMethods.utils.Config;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class US012_Function_Content_Drop_Down_List extends POManager {
 
     @Test(description = "23323 Function_Content_Drop_Down_List" )
+    @Severity(SeverityLevel.CRITICAL)
     public void TC01_Function_Content_Drop_Down_List(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));;

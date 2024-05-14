@@ -2,6 +2,8 @@ package CommonMethods.tests.Funktionen;
 
 import CommonMethods.pagefactory.POManager;
 import CommonMethods.utils.Config;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -9,6 +11,7 @@ import org.testng.annotations.Test;
 public class US002_Menu_Create_New_Function extends POManager {
 
     @Test(description = "23048 Functions_Menu_Create new Function")
+    @Severity(SeverityLevel.CRITICAL)
     public void TC001_Menu_New_Creation() {
 
         getFunctionPage().openBrowser(Config.getProperty("url"));

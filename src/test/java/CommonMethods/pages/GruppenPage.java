@@ -143,10 +143,25 @@ public class GruppenPage extends Base {
     private WebElement clickOnGroup;
     @FindBy(xpath = "//div[contains(@class, \"ms-Stack headerSubText\")]/span[contains(@class, \"css-\")]")
     private WebElement lastUpdate;
-    @FindBy(xpath = "//div[contains(@class, \"ms-Stack headerSubText\")]/span[contains(@class, \"css-\")]")
-    private WebElement firstUpdate;
+    @FindBy(css ="span.ms-MessageBar-innerText > span")
+    private WebElement exportFileNotificationMessage;
+    @FindBy(xpath = "//button[@title='Herunterladen']")
+    private WebElement buttonGroupDownload;
 
 
+    public void buttonGroupDownload(){
+        BrowserUtils.waitFor(2);
+        buttonGroupDownload.click();
+    }
+    public void downloadNotificationMessage(){
+        BrowserUtils.waitFor(5);
+        System.out.println(exportFileNotificationMessage.getText());
+        if (exportFileNotificationMessage.getText().equals("Der Export war erfolgreich")){
+            System.out.println("Test passed");
+        }else{
+            System.out.println("Download failed");
+        }
+    }
     public WebElement theLastViewAfterUpdate(){
         BrowserUtils.waitFor(3);
         String lastUpdatedText = lastUpdate.getText();

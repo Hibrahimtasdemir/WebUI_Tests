@@ -2,12 +2,15 @@ package CommonMethods.tests.Funktionen;
 
 import CommonMethods.pagefactory.POManager;
 import CommonMethods.utils.Config;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class US004_Menu_Edit_Function_Add_User extends POManager {
 
     @Test(description = "23049 Functions_Menu_Edit Function: Add User(s)")
+    @Severity(SeverityLevel.CRITICAL)
     public void TC_001_Menu_Edit_Function_Add_User() {
 
         getFunctionPage().openBrowser(Config.getProperty("url"));;

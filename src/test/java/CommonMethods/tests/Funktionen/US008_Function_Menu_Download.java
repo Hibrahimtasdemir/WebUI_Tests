@@ -3,6 +3,8 @@ package CommonMethods.tests.Funktionen;
 import CommonMethods.pagefactory.POManager;
 import CommonMethods.utils.Config;
 import CommonMethods.utils.OutUtils;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -11,7 +13,8 @@ import static CommonMethods.utils.Driver.getDriver;
 
 public class US008_Function_Menu_Download extends POManager {
 
-    @Test(description = "23292 Functions_Menu_Download")
+    @Test(description = "23290 Functions_Menu_Download")
+    @Severity(SeverityLevel.CRITICAL)
     public void TC001_Menu_Download(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));
