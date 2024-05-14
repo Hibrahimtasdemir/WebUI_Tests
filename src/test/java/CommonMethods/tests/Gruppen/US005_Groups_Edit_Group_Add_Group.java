@@ -5,6 +5,7 @@ import CommonMethods.utils.Config;
 import io.qameta.allure.Description;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class US005_Groups_Edit_Group_Add_Group extends POManager {
@@ -27,5 +28,17 @@ public class US005_Groups_Edit_Group_Add_Group extends POManager {
         getGruppenPage().getEditButton();
         getGruppenPage().clickGroupPanelGruppen();
         getGruppenPage().clickGroupNeuZuweisung();
+        Assert.assertTrue(getGruppenPage().getGroupUserAddPanel().isDisplayed());;
+        getGruppenPage().selectGroup("120 Lesen");
+        getGruppenPage().clickUbernehmenButton();
+        getGruppenPage().clickSpeichernButton();
+        getGruppenPage().getNotificationPanel();
+        getGruppenPage().getEditButton();
+        getGruppenPage().theLastViewAfterUpdate();
+        getGruppenPage().buttonLöschenAssignment();
+        getGruppenPage().clickSpeichernButton();
+
+
+
     }
 }

@@ -10,6 +10,10 @@ import org.openqa.selenium.remote.Browser;
 import org.openqa.selenium.support.FindBy;
 import org.testng.Assert;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.List;
 
 import static CommonMethods.pagefactory.Annotations.driver;
@@ -131,6 +135,39 @@ public class GruppenPage extends Base {
     private WebElement clickSpeichern;
     @FindBy(css = ".ms-Modal-scrollableContent")
     private WebElement groupUserAddPanel;
+    @FindBy(css = "div.ms-BasePicker-text input.ms-BasePicker-input")
+    private WebElement addGroupInput;
+    @FindBy(xpath = "//div[contains(text(),'120 Lesen')]")
+    private WebElement groupNameVerify;
+    @FindBy(css = ".ms-Suggestions-itemButton")
+    private WebElement clickOnGroup;
+    @FindBy(xpath = "//div[contains(@class, \"ms-Stack headerSubText\")]/span[contains(@class, \"css-\")]")
+    private WebElement lastUpdate;
+    @FindBy(xpath = "//div[contains(@class, \"ms-Stack headerSubText\")]/span[contains(@class, \"css-\")]")
+    private WebElement firstUpdate;
+
+
+    public WebElement theLastViewAfterUpdate(){
+        BrowserUtils.waitFor(3);
+        String lastUpdatedText = lastUpdate.getText();
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+        LocalDateTime currentTime = LocalDateTime.now();
+        String currentDateTime = currentTime.format(formatter);
+
+        if (lastUpdatedText.equals(currentDateTime)){
+            System.out.println("Last update matches the current date and time");
+        }else {
+            System.out.println("it does not match");
+        }
+        return lastUpdate;
+    }
+    public void selectGroup(String AddGroup){
+        addGroupInput.sendKeys(AddGroup);
+        BrowserUtils.waitForVisibility(groupNameVerify, 3);
+        System.out.println(groupNameVerify.getText());
+        clickOnGroup.click();
+    }
 
     //Click everytime the first assignment in Gruppen-Benutzer to delete it
     public void buttonLöschenAssignment(){
@@ -153,7 +190,7 @@ public class GruppenPage extends Base {
     private WebElement assignmentList;
 
     public WebElement getGroupUserAddPanel() {
-
+        BrowserUtils.waitFor(2);
         return groupUserAddPanel;
     }
     public WebElement getUnbeschranktGultig() {
@@ -266,7 +303,7 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         stichwortFilternArea.sendKeys(stichwort);
         //stichwortFilternArea.sendKeys(groupName);
-       //JavascriptExecutor js = (JavascriptExecutor) driver;
+        //JavascriptExecutor js = (JavascriptExecutor) driver;
         //js.executeScript("arguments[0].value='GroupTest';", stichwortFilternArea);
 
     }
