@@ -97,6 +97,8 @@ public class GruppenPage extends Base {
     private WebElement groupPanelBenutzer;
     @FindBy(xpath = "(//span[contains(@class,'ms-Pivot-text')])[1]")
     private WebElement groupPanelGruppen;
+    @FindBy(xpath = " (//span[contains(@class,'ms-Pivot-text')])[3]")
+    private WebElement groupModuleTab;
     @FindBy(xpath = "//span[contains(text(),'Neue Zuweisung')]")
     private WebElement groupNeuZuweisung;
     @FindBy(xpath = "//input[@aria-haspopup='listbox']")
@@ -147,8 +149,18 @@ public class GruppenPage extends Base {
     private WebElement exportFileNotificationMessage;
     @FindBy(xpath = "//button[@title='Herunterladen']")
     private WebElement buttonGroupDownload;
+    @FindBy(xpath = "(//div[contains (@class,'ms-ScrollablePane--contentContainer')])[2]")
+    private WebElement moduleConfigurationArea;
+    @FindBy(css = "button.ms-Toggle-background[role='switch'][data-testid='defaultModulesToggle']")
+    private WebElement buttonVerebteModul;
 
-
+    public void clickVerebteModuleEinstellung(){
+        BrowserUtils.waitFor(2);
+        buttonVerebteModul.click();
+    }
+    public WebElement getModuleConfigurationArea() {
+        return moduleConfigurationArea;
+    }
     public void buttonGroupDownload(){
         BrowserUtils.waitFor(2);
         buttonGroupDownload.click();
@@ -305,6 +317,10 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         groupPanelGruppen.click();
     }
+    public void clickGroupPanelModule(){
+        BrowserUtils.waitFor(2);
+        groupModuleTab.click();
+    }
     public WebElement getGroupPanelNavigation() {
         BrowserUtils.waitFor(2);
         return groupPanelNavigation;
@@ -314,12 +330,11 @@ public class GruppenPage extends Base {
         buttonEdit.click();
         return buttonEdit;
     }
+
     public void stichwortFilternField(String stichwort) {
         BrowserUtils.waitFor(2);
         stichwortFilternArea.sendKeys(stichwort);
-        //stichwortFilternArea.sendKeys(groupName);
-        //JavascriptExecutor js = (JavascriptExecutor) driver;
-        //js.executeScript("arguments[0].value='GroupTest';", stichwortFilternArea);
+
 
     }
 
