@@ -36,6 +36,8 @@
             <class name="CommonMethods.tests.Gruppen.US004_Groups_Edit_Group_Remove_Assignment"/>
             <class name="CommonMethods.tests.Gruppen.US005_Groups_Edit_Group_Add_Group"/>
             <class name="CommonMethods.tests.Gruppen.US006_Groups_Menu_Download"/>
+            <class name="CommonMethods.tests.Gruppen.US007_Groups_Configure_Modules"/>
+            <class name="CommonMethods.tests.Gruppen.US008_Groups_Menu_Filter"/>
         </classes>
     </test>
 

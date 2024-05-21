@@ -12,13 +12,23 @@
     <test name="FunctionPage">
         <classes>
             <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"></class>
-            <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"></class>
+            <class name="CommonMethods.tests.Funktionen.US003_Function_Delete"></class>
         </classes>
     </test>
 
     <test name="BenutzerPage">
         <classes>
-            <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"></class>
+            <class name="CommonMethods.tests.Benutzer.US001_User_Fullscreen"></class>
+        </classes>
+    </test>
+
+    <test name="GruppenPage">
+        <classes>
+            <class name="CommonMethods.tests.Gruppen.US001_Groups_Create_New_Group"></class>
+            <class name="CommonMethods.tests.Gruppen.US002_Groups_Delete_Group"></class>
+            <class name="CommonMethods.tests.Gruppen.US003_Groups_Edit_Group_Add_Users"></class>
+            <class name="CommonMethods.tests.Gruppen.US004_Groups_Edit_Group_Remove_Assignment"></class>
+            <class name="CommonMethods.tests.Gruppen.US005_Groups_Edit_Group_Add_Group"></class>
         </classes>
     </test>
 

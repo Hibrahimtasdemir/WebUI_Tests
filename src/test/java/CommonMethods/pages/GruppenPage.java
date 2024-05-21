@@ -3,6 +3,7 @@ package CommonMethods.pages;
 import CommonMethods.pagefactory.Base;
 import CommonMethods.utils.BrowserUtils;
 import CommonMethods.utils.Driver;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -13,6 +14,7 @@ import org.testng.Assert;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -153,7 +155,24 @@ public class GruppenPage extends Base {
     private WebElement moduleConfigurationArea;
     @FindBy(css = "button.ms-Toggle-background[role='switch'][data-testid='defaultModulesToggle']")
     private WebElement buttonVerebteModul;
+    @FindBy(xpath = "//span[contains(text(), 'GroupT')]")
+    private List <WebElement> filteredNameList;
 
+    public List<WebElement> getFilteredNameList() {
+        BrowserUtils.waitFor(2);
+        System.out.println(filteredNameList.size());
+        return filteredNameList;
+    }
+    public List<WebElement> searchPartialName(String partialName){
+
+        List<WebElement> matchingElements = new ArrayList<>();
+        for (WebElement element : filteredNameList){
+            if (element.getText().contains(partialName)){
+                matchingElements.add(element);
+            }
+        }
+        return matchingElements;
+    }
     public void clickVerebteModuleEinstellung(){
         BrowserUtils.waitFor(2);
         buttonVerebteModul.click();
@@ -334,34 +353,30 @@ public class GruppenPage extends Base {
     public void stichwortFilternField(String stichwort) {
         BrowserUtils.waitFor(2);
         stichwortFilternArea.sendKeys(stichwort);
-
-
     }
-
+    public void keywordFilter(char keyword){
+        BrowserUtils.waitFor(2);
+        stichwortFilternArea.sendKeys(String.valueOf(keyword));
+    }
     public void clickFilterIcon() {
         BrowserUtils.waitFor(5);
         filterIcon.click();
     }
-
     public WebElement getNotificationPanel() {
         BrowserUtils.waitFor(4);
         System.out.println(notificationPanel.getText());
         return notificationPanel;
     }
-
     public void clickLöschenButton() {
         BrowserUtils.waitFor(2);
         clickLöschen.click();
     }
-
     public WebElement getButtonAbbrechenEnabled() {
         return buttonAbbrechenEnabled;
     }
-
     public WebElement getButtonLöschenEnabled() {
         return buttonLöschenEnabled;
     }
-
     /*
     This clicks the "Löschen" button on the main bar of "Gruppen"
      */
@@ -369,7 +384,6 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(3);
         btnLoschen.click();
     }
-
     /*
     This method is used to verify that the delete button is enabled or disabled
      */
@@ -377,7 +391,6 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(3);
         return btnLoschen;
     }
-
     /*
     This method is used to click the first checkbox in group content.
      */
@@ -385,7 +398,6 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(6);
         firstCheckboxForDelete.click();
     }
-
     /*
     This method is used verify whether the "Erstelle" button is disabled
      */
@@ -393,7 +405,6 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         return createButtonDisabled;
     }
-
     /*
     It returns whether the dialog window for creating group is displayed or not
      */
@@ -401,7 +412,6 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         return groupCreateScreen;
     }
-
     /*
     This method enables us to verify whether the selected user is displayed in the field of group creating
      */
@@ -409,7 +419,6 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         return selectedMitglieder;
     }
-
     /*
     This method clicks on the selected user from the list in the group creating
      */
@@ -417,7 +426,6 @@ public class GruppenPage extends Base {
         BrowserUtils.waitForClickability(selectedMitglieder, 2);
         selectedMitglieder.click();
     }
-
     /*
     This method enables us to send a value to field which we want to return
      */
@@ -425,9 +433,7 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(3);
         gruppenMitglieder.click();
         gruppenMitglieder.sendKeys(gruppenMitgliederName);
-
     }
-
     /*
     It clicks on "Neu" in Gruppen
      */
@@ -472,7 +478,7 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         if (btnGruppen.isEnabled()) {
             btnGruppen.click();
-            BrowserUtils.waitForVisibility(mainMenuBar, 10);
+            BrowserUtils.waitForVisibility(mainMenuBar, 5);
         }
     }
 

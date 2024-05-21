@@ -11,7 +11,7 @@
 
     <test name="BenutzerPage">
         <classes>
-            <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"></class>
+            <class name="CommonMethods.tests.Benutzer.US001_User_Fullscreen"></class>
         </classes>
     </test>
 
