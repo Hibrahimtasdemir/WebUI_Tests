@@ -38,6 +38,8 @@
             <class name="CommonMethods.tests.Gruppen.US006_Groups_Menu_Download"/>
             <class name="CommonMethods.tests.Gruppen.US007_Groups_Configure_Modules"/>
             <class name="CommonMethods.tests.Gruppen.US008_Groups_Menu_Filter"/>
+            <class name="CommonMethods.tests.Gruppen.US009_Groups_Menu_Upload"></class>
+            <class name="CommonMethods.tests.Gruppen.US010_Groups_Menu_Information"></class>
         </classes>
     </test>
 

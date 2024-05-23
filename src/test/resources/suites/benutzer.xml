@@ -12,6 +12,7 @@
     <test name="BenutzerPage">
         <classes>
             <class name="CommonMethods.tests.Benutzer.US001_User_Fullscreen"></class>
+            <class name="CommonMethods.tests.Benutzer.US002_User_View"></class>
         </classes>
     </test>
 
