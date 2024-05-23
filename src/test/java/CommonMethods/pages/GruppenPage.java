@@ -159,7 +159,20 @@ public class GruppenPage extends Base {
     private List <WebElement> filteredNameList;
     @FindBy(xpath = "//button[@title='Hochladen']")
     private WebElement buttonGroupUpload;
+    @FindBy(xpath = "//i[@data-icon-name='info']")
+    private WebElement infoButton;
+    @FindBy(css = ".ms-Modal-scrollableContent")
+    private WebElement groupInfoPanel;
 
+    public WebElement getGroupInfoPanel() {
+        BrowserUtils.waitFor(2);
+        System.out.println(groupInfoPanel.getText());
+        return groupInfoPanel;
+    }
+    public void clickInfoButton(){
+        BrowserUtils.waitFor(2);
+        infoButton.click();
+    }
     public void clickGroupUpload(){
         BrowserUtils.waitFor(2);
         buttonGroupUpload.click();

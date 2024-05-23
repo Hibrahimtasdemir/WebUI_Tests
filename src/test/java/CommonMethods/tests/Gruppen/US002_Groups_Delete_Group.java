@@ -19,12 +19,10 @@ public class US002_Groups_Delete_Group extends POManager {
         getGruppenPage().clickGruppenBtn();
         Assert.assertTrue(getGruppenPage().getBtnLoschen().getAttribute("aria-disabled").contains("true"));
         getGruppenPage().clickFilterIcon();
-        getGruppenPage().stichwortFilternField("G");
-        getGruppenPage().stichwortFilternField("r");
-        getGruppenPage().stichwortFilternField("o");
-        getGruppenPage().stichwortFilternField("u");
-        getGruppenPage().stichwortFilternField("p");
-        getGruppenPage().stichwortFilternField("T");
+        String searchString = "GroupT";
+        for (char c :searchString.toCharArray()){
+            getGruppenPage().keywordFilter(c);
+        }
         getGruppenPage().clickFirstCheckBox();
         Assert.assertTrue(getGruppenPage().getBtnLoschen().isEnabled());
         getGruppenPage().clickLöschenButtonMainBar();

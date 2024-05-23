@@ -17,12 +17,10 @@ public class US004_Groups_Edit_Group_Remove_Assignment extends POManager {
         getGruppenPage().writeSearchText("Gruppen");
         getGruppenPage().clickGruppenBtn();
         getGruppenPage().clickFilterIcon();
-        getGruppenPage().stichwortFilternField("G");
-        getGruppenPage().stichwortFilternField("r");
-        getGruppenPage().stichwortFilternField("o");
-        getGruppenPage().stichwortFilternField("u");
-        getGruppenPage().stichwortFilternField("p");
-        getGruppenPage().stichwortFilternField("T");
+        String searchString = "GroupT";
+        for (char c :searchString.toCharArray()){
+            getGruppenPage().keywordFilter(c);
+        }
         getGruppenPage().clickFirstCheckBox();
         getGruppenPage().getEditButton();
         getGruppenPage().clickGroupPanelBenutzer();
