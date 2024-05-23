@@ -157,7 +157,17 @@ public class GruppenPage extends Base {
     private WebElement buttonVerebteModul;
     @FindBy(xpath = "//span[contains(text(), 'GroupT')]")
     private List <WebElement> filteredNameList;
+    @FindBy(xpath = "//button[@title='Hochladen']")
+    private WebElement buttonGroupUpload;
 
+    public void clickGroupUpload(){
+        BrowserUtils.waitFor(2);
+        buttonGroupUpload.click();
+    }
+    public void uploadFile(String filePath){
+        BrowserUtils.waitFor(2);
+        buttonGroupUpload.sendKeys(filePath);
+    }
     public List<WebElement> getFilteredNameList() {
         BrowserUtils.waitFor(2);
         System.out.println(filteredNameList.size());

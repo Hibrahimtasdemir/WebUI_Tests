@@ -13,7 +13,7 @@ import java.util.List;
 
 public class US008_Groups_Menu_Filter extends POManager {
     @Test
-    @Description("23337 Grous_Menu_Filter")
+    @Description("23337 Groups_Menu_Filter")
     @Severity(SeverityLevel.NORMAL)
     public void TC01_Groups_Menu_Filter(){
         getGruppenPage().openBrowser(Config.getProperty("url"));
