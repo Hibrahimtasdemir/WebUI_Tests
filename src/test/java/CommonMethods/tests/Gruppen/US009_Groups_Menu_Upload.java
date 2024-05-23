@@ -9,7 +9,7 @@ import org.testng.annotations.Test;
 
 public class US009_Groups_Menu_Upload extends POManager {
     @Test
-    @Description("23337 Groups_Menu_Filter")
+    @Description("23336 Groups_Menu_Upload")
     @Severity(SeverityLevel.NORMAL)
     public void TC01_Groups_Menu_Upload(){
         getGruppenPage().openBrowser(Config.getProperty("url"));
