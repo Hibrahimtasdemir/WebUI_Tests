@@ -23,6 +23,10 @@ jobs:
     name: A365STAGE
 
   steps:
+  - script: |
+      echo "Checking Maven installation..."
+      mvn -v
+    displayName: 'Verify Maven Installation'
   - task: Maven@3
     inputs:
       mavenPomFile: 'pom.xml'
