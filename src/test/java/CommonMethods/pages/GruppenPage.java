@@ -163,7 +163,38 @@ public class GruppenPage extends Base {
     private WebElement infoButton;
     @FindBy(css = ".ms-Modal-scrollableContent")
     private WebElement groupInfoPanel;
+    @FindBy(xpath = "//div[@data-focuszone-id='FocusZone2']")
+    private WebElement blueRibbon;
+    @FindBy(css = "#contentContainer")
+    private WebElement sideBar;
+    @FindBy(xpath = "//button[@aria-label='Vollbildschirm']")
+    private WebElement btnFullScreen;
+    @FindBy(css = ".navbarContent")
+    private List<WebElement> sideBarControlElement;
 
+    public boolean isSideBarDisplayed() {
+//        BrowserUtils.waitForVisibility(sideBarControlElement,10);
+        BrowserUtils.waitFor(2);
+        if (sideBarControlElement.size() == 0) // bu element yoktur
+        {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    public void group_Fullscreen_Button() {
+        BrowserUtils.waitFor(2);
+        btnFullScreen.click();
+    }
+    public WebElement getSideBar() {
+        BrowserUtils.waitForVisibility(sideBar, 3);
+        return sideBar;
+    }
+    public WebElement getBlueRibbon() {
+        BrowserUtils.waitFor( 3);
+        return blueRibbon;
+    }
     public WebElement getGroupInfoPanel() {
         BrowserUtils.waitFor(2);
         System.out.println(groupInfoPanel.getText());
