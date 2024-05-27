@@ -6,22 +6,39 @@
 trigger:
 - master
 
-pool:
-  vmImage: ubuntu-latest
+name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
-steps:
-- task: Maven@3
-  inputs:
-    mavenPomFile: 'pom.xml'
-    mavenOptions: '-Xmx3072m'
-    javaHomeOption: 'JDKVersion'
-    jdkVersionOption: 'default'
-    jdkArchitectureOption: 'x64'
-    publishJUnitResults: true
-    testResultsFiles: '**/surefire-reports/TEST-*.xml'
-    goals: 'package'
+resources:
+  repositories:
+  - repository: self
+    type: git
+    ref: refs/heads/develop
 
-- task: PublishPipelineArtifact@1
-  inputs:
-    targetPath: '$(Pipeline.Workspace)'
-    publishLocation: 'pipeline'
+jobs:
+- job: Phase_1
+  displayName: Dev Agent Phase
+  timeoutInMinutes: 60
+  cancelTimeoutInMinutes: 1
+  pool:
+    name: A365STAGE
+
+  steps:
+  - task: Maven@3
+    inputs:
+      mavenPomFile: 'pom.xml'
+      mavenOptions: '-Xmx3072m'
+      javaHomeOption: 'JDKVersion'
+      jdkVersionOption: 'default'
+      jdkArchitectureOption: 'x64'
+      publishJUnitResults: true
+      testResultsFiles: '**/surefire-reports/TEST-*.xml'
+      goals: 'package'
+
+
+  - task: PublishBuildArtifacts@1
+    name: PublishBuildArtifacts8
+    displayName: 'Publish Artifact: drop'
+    condition: always()
+    inputs:
+      PathtoPublish: $(build.binariesdirectory)
+      TargetPath: '\\my\share\$(Build.DefinitionName)\$(Build.BuildNumber)'
