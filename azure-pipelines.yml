@@ -22,8 +22,6 @@ jobs:
   displayName: Dev Agent Phase
   timeoutInMinutes: 60
   cancelTimeoutInMinutes: 1
-  pool:
-    name: A365STAGE
 
   steps:
   - script: |
