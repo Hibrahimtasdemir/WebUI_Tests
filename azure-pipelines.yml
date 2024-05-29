@@ -25,15 +25,6 @@ jobs:
 
   steps:
   - script: |
-      echo "Installing Maven..."
-      MAVEN_VERSION=3.8.5
-      wget https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz
-      tar -xvzf apache-maven-$MAVEN_VERSION-bin.tar.gz
-      sudo mv apache-maven-$MAVEN_VERSION /opt/maven
-      sudo ln -s /opt/maven/bin/mvn /usr/bin/mvn
-    displayName: 'Install Maven'
-
-  - script: |
       mvn -version
     displayName: 'Verify Maven Installation'
 
