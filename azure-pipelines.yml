@@ -12,7 +12,7 @@ resources:
   repositories:
   - repository: self
     type: git
-    ref: refs/heads/master
+    ref: refs/heads/develop
 
 jobs:
 - job: Phase_1
@@ -25,18 +25,22 @@ jobs:
   steps:
   - script: |
       echo "Setting JAVA_HOME"
-      set JAVA_HOME="C:\Program Files\Java\jdk-11.0.22_windows-x64_bin\jdk-11.0.22"
-      echo "JAVA_HOME is set to %JAVA_HOME%"
+      set "JAVA_HOME=C:\Program Files\Java\jdk-11.0.22_windows-x64_bin\jdk-11.0.22"
+      echo JAVA_HOME is set to "%JAVA_HOME%"
       echo "Checking Java version..."
       "%JAVA_HOME%\bin\java" -version
 
       echo "Downloading Maven"
       curl -O https://www-us.apache.org/dist/maven/maven-3/3.8.4/binaries/apache-maven-3.8.4-bin.zip
+      if %ERRORLEVEL% neq 0 (
+        echo "Failed to download Maven"
+        exit /b 1
+      )
       echo "Extracting Maven"
       tar -xf apache-maven-3.8.4-bin.zip -C C:\opt\
 
       set M2_HOME="C:\Program Files (x86)\apache-maven-3.9.6"
-      set PATH=%M2_HOME%\bin;%PATH%
+      set "PATH=%M2_HOME%\bin;%PATH%"
 
       echo "Checking Maven installation..."
       mvn -v
