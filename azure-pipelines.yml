@@ -44,10 +44,16 @@ jobs:
       mvn clean install
     displayName: 'Run Maven Build'
 
+  - script: |
+      echo "Listing contents of the build directory..."
+      ls -R $(Agent.BuildDirectory)
+    displayName: 'List Build Directory Contents'
+
   - task: PublishBuildArtifacts@1
     name: PublishBuildArtifacts8
     displayName: 'Publish Artifact: drop'
     condition: always()
     inputs:
-      PathtoPublish: $(build.binariesdirectory)
-      TargetPath: '\\my\share\$(Build.DefinitionName)\$(Build.BuildNumber)'
+      PathtoPublish: $(Agent.BuildDirectory)
+      ArtifactName: drop
+      publishLocation: Container
