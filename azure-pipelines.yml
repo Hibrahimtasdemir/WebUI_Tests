@@ -26,11 +26,6 @@ jobs:
     name: A365STAGE
 
   steps:
-  - task: UsePythonVersion@0
-    inputs:
-      versionSpec: '3.x'
-      addToPath: true
-
   - script: |
       echo "Installing Maven..."
       MAVEN_VERSION=3.8.5
@@ -43,10 +38,6 @@ jobs:
   - script: |
       mvn -version
     displayName: 'Verify Maven Installation'
-    
-  - script: |
-     java -version
-     displayName: 'Verify Java Installation'
 
   - task: Maven@3
     inputs:
