@@ -36,13 +36,18 @@ jobs:
       jdkVersionOption: 'default'
       jdkArchitectureOption: 'x64'
       publishJUnitResults: true
-      testResultsFiles: '**/surefire-reports/TEST-*.xml'
-      goals: 'package'
+      testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+      goals: 'clean test'
 
   - script: |
       echo "Running Maven build..."
       mvn clean install
     displayName: 'Run Maven Build'
+    
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFiles: '**/surefire-reports/TEST-*.xml'
+      testRunTitle: 'Maven TestNG Results'
 
   - script: |
       echo "Listing contents of the build directory..."
