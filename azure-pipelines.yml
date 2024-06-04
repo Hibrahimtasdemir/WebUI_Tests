@@ -1,74 +1,70 @@
-# Maven
-# Build your Java project and run tests with Apache Maven.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/java
-
 trigger:
-- master
+  - master
 
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
 resources:
   repositories:
-  - repository: self
-    type: git
-    ref: refs/heads/develop
+    - repository: self
+      type: git
+      ref: refs/heads/develop
 
 pool:
   vmImage: ubuntu-latest
 
 jobs:
-- job: Build
-  displayName: Dev Agent Phase
-  timeoutInMinutes: 60
-  cancelTimeoutInMinutes: 1
+  - job: Build
+    displayName: Dev Agent Phase
+    timeoutInMinutes: 60
+    cancelTimeoutInMinutes: 1
 
-  steps:
-  - script: |
-      mvn -version
-    displayName: 'Verify Maven Installation'
+    steps:
+      - script: |
+          mvn -version
+        displayName: 'Verify Maven Installation'
 
-  - task: Maven@3
-    inputs:
-      mavenPomFile: 'pom.xml'
-      mavenOptions: '-Xmx3072m'
-      javaHomeOption: 'JDKVersion'
-      jdkVersionOption: 'default'
-      jdkArchitectureOption: 'x64'
-      publishJUnitResults: true
-      testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
-      goals: 'clean test'
+      - task: Maven@3
+        inputs:
+          mavenPomFile: 'pom.xml'
+          mavenOptions: '-Xmx3072m'
+          javaHomeOption: 'JDKVersion'
+          jdkVersionOption: 'default'
+          jdkArchitectureOption: 'x64'
+          publishJUnitResults: true
+          testResultsFiles: '**/surefire-reports/TEST-*.xml'
+          goals: 'test'
 
-  - script: |
-      echo "Running Maven build..."
-      mvn clean install
-    displayName: 'Run Maven Build'
-    
-  - task: PublishTestResults@2
-    inputs:
-      testResultsFiles: '**/surefire-reports/TEST-*.xml'
-      testRunTitle: 'Maven TestNG Results'
+      - script: |
+          echo "Running Maven build..."
+          mvn clean install
+        displayName: 'Run Maven Build'
 
-  - script: |
-      echo "Listing contents of the build directory..."
-      ls -R $(Agent.BuildDirectory)
-    displayName: 'List Build Directory Contents'
+      - task: PublishTestResults@2
+        inputs:
+          testResultsFiles: '**/surefire-reports/TEST-*.xml'
+          testRunTitle: 'Maven TestNG Results'
+          mergeTestResults: true
 
-  - task: PublishBuildArtifacts@1
-    name: PublishBuildArtifacts8
-    displayName: 'Publish Artifact: drop'
-    condition: always()
-    inputs:
-      PathtoPublish: $(Agent.BuildDirectory)
-      ArtifactName: drop
-      publishLocation: Container
-      
-  - task: CopyFiles@2
-    inputs:
-     Contents: '**'
-     TargetFolder: '$(build.artifactstagingdirectory)'
-  - task: PublishBuildArtifacts@1
-    inputs:
-     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
-     ArtifactName: 'drop'
-     publishLocation: 'Container'
+      - script: |
+          echo "Listing contents of the build directory..."
+          ls -R $(Agent.BuildDirectory)
+        displayName: 'List Build Directory Contents'
+
+      - task: PublishBuildArtifacts@1
+        name: PublishBuildArtifacts8
+        displayName: 'Publish Artifact: drop'
+        condition: always()
+        inputs:
+          PathtoPublish: $(Agent.BuildDirectory)
+          ArtifactName: drop
+          publishLocation: Container
+
+      - task: CopyFiles@2
+        inputs:
+          Contents: '**'
+          TargetFolder: '$(build.artifactstagingdirectory)'
+      - task: PublishBuildArtifacts@1
+        inputs:
+          PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+          ArtifactName: 'drop'
+          publishLocation: 'Container'
