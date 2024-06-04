@@ -33,8 +33,11 @@
                                 <suiteXmlFiles>
                                     <suiteXmlFile>src/test/resources/suites/smoke.xml</suiteXmlFile>
                                     <suiteXmlFile>src/test/resources/suites/regression.xml</suiteXmlFile>
+                                    <suiteXmlFile>src/test/resources/suites/gruppen.xml</suiteXmlFile>
+                                    <suiteXmlFile>src/test/resources/suites/funktionen.xml</suiteXmlFile>
                                 </suiteXmlFiles>
                                 <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+                                <reportFormat>junit</reportFormat>
                             </configuration>
                         </plugin>
 

@@ -31,7 +31,7 @@ jobs:
           jdkVersionOption: 'default'
           jdkArchitectureOption: 'x64'
           publishJUnitResults: true
-          testResultsFiles: '**/surefire-reports/TEST-*.xml'
+          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
           goals: 'test'
 
       - script: |
@@ -41,7 +41,8 @@ jobs:
 
       - task: PublishTestResults@2
         inputs:
-          testResultsFiles: '**/surefire-reports/TEST-*.xml'
+          testResultsFormat: 'JUnit'
+          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
           mergeTestResults: true
 
