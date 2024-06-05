@@ -26,7 +26,7 @@ public class US004_Groups_Edit_Group_Remove_Assignment extends POManager {
         getGruppenPage().clickGroupPanelBenutzer();
         getGruppenPage().getAssignmentList();
         getGruppenPage().buttonLöschenAssignment();
-        getGruppenPage().getAssignmentList();
+        //getGruppenPage().getAssignmentList();
         getGruppenPage().clickSpeichernButton();
         getGruppenPage().getNotificationPanel();
     }

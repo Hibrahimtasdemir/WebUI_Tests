@@ -15,9 +15,10 @@ public class US005_Function_Menu_Filter extends POManager {
         getFunctionPage().writeSearchText("Funktionen");
         getFunctionPage().clickFunctionBtn();
         getFunctionPage().setFilterIcon();
-        getFunctionPage().StichwortFilternField("1");
-        getFunctionPage().StichwortFilternField("0");
-        getFunctionPage().StichwortFilternField("0");
+        String searchString = "100";
+        for (char c :searchString.toCharArray()){
+            getFunctionPage().keywordFilter(c);
+        }
         Assert.assertTrue(getFunctionPage().filteredList().isDisplayed());
 
     }

@@ -13,6 +13,11 @@
         <classes>
             <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"></class>
             <class name="CommonMethods.tests.Funktionen.US003_Function_Delete"></class>
+            <class name="CommonMethods.tests.Funktionen.US004_Menu_Edit_Function_Add_User"></class>
+            <class name="CommonMethods.tests.Funktionen.US005_Function_Menu_Filter"></class>
+            <class name="CommonMethods.tests.Funktionen.US007_Menu_Edit_Function_Remove"></class>
+            <class name="CommonMethods.tests.Funktionen.US008_Function_Menu_Download"></class>
+            <class name="CommonMethods.tests.Funktionen.US010_Function_Content_Organinizational_Filter"></class>
         </classes>
     </test>
 
@@ -29,6 +34,9 @@
             <class name="CommonMethods.tests.Gruppen.US003_Groups_Edit_Group_Add_Users"></class>
             <class name="CommonMethods.tests.Gruppen.US004_Groups_Edit_Group_Remove_Assignment"></class>
             <class name="CommonMethods.tests.Gruppen.US005_Groups_Edit_Group_Add_Group"></class>
+            <class name="CommonMethods.tests.Gruppen.US006_Groups_Menu_Download"></class>
+            <class name="CommonMethods.tests.Gruppen.US007_Groups_Configure_Modules"></class>
+            <class name="CommonMethods.tests.Gruppen.US009_Groups_Menu_Upload"></class>
         </classes>
     </test>
 

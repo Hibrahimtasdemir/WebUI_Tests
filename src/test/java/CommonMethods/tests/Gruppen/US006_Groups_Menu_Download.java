@@ -16,6 +16,12 @@ public class US006_Groups_Menu_Download extends POManager {
         getGruppenPage().openBrowser(Config.getProperty("url"));
         getGruppenPage().writeSearchText("Gruppen");
         getGruppenPage().clickGruppenBtn();
+        getGruppenPage().clickFilterIcon();
+        String searchString = "GroupT";
+        for (char c :searchString.toCharArray()){
+            getGruppenPage().keywordFilter(c);
+        }
+        getGruppenPage().clickFirstCheckBox();
         getGruppenPage().buttonGroupDownload();
         getGruppenPage().downloadNotificationMessage();
     }

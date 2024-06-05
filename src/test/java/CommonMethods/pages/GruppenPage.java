@@ -10,8 +10,9 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.Browser;
 import org.openqa.selenium.support.FindBy;
 import org.testng.Assert;
-
-import java.time.LocalDate;
+import ru.yandex.qatools.ashot.AShot;
+import ru.yandex.qatools.ashot.Screenshot;
+import ru.yandex.qatools.ashot.shooting.ShootingStrategies;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -271,7 +272,7 @@ public class GruppenPage extends Base {
 
     //Click everytime the first assignment in Gruppen-Benutzer to delete it
     public void buttonLöschenAssignment(){
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(8);
         Actions action = new Actions(driver);
         action.click(btnLoschenAssignment).build().perform();
     }

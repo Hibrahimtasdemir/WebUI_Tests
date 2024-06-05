@@ -15,6 +15,11 @@ public class US009_Groups_Menu_Upload extends POManager {
         getGruppenPage().openBrowser(Config.getProperty("url"));
         getGruppenPage().writeSearchText("Gruppen");
         getGruppenPage().clickGruppenBtn();
+        getGruppenPage().clickFilterIcon();
+        String searchString = "GroupT";
+        for (char c :searchString.toCharArray()){
+            getGruppenPage().keywordFilter(c);
+        }
         getGruppenPage().clickGroupUpload();
         getGruppenPage().uploadFile("C:\\Users\\a365t_regz\\Documents\\Upload.xlsx");
     }

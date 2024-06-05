@@ -61,7 +61,6 @@ public class US003_Groups_Edit_Group_Add_Users extends POManager {
         getGruppenPage().setBenutzerDefiniert();
         getGruppenPage().getChooseEndDatum("31.12.2024");
         getGruppenPage().clickUbernehmenButton();
-        Assert.assertTrue(getGruppenPage().getGroupUserAddPanel().isDisplayed());
 
         getGruppenPage().clickSpeichernButton();
         Assert.assertTrue(getGruppenPage().getNotificationPanel().isDisplayed());

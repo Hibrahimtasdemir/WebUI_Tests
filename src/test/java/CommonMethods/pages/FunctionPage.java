@@ -54,7 +54,7 @@ public class FunctionPage extends Base {
     private WebElement functionRoleList;
     @FindBy(xpath = "//button[@title='Hinzufügen']")
     private WebElement btnHinzufugen;
-    @FindBy(xpath = "(//div[@role='radio'])[10]")
+    @FindBy(xpath = "(//div[@role='radio'])[1]")
     private WebElement functionCheckBox;
     @FindBy(xpath = "(//div[@role='radio'])[4]")
     private WebElement functionCheckBoxForRemove;
@@ -104,7 +104,7 @@ public class FunctionPage extends Base {
     private WebElement functionEditPanel;
     @FindBy(xpath = "//i[@data-icon-name='Filter']")
     private WebElement filterIcon;
-    @FindBy(xpath = "//input[@type='text']")
+    @FindBy(css = "input.ms-TextField-field")
     private WebElement stichwortFilternField;
     @FindBy(css = ".ms-List-page")
     private WebElement filteredList;
@@ -114,7 +114,7 @@ public class FunctionPage extends Base {
     private WebElement functionNeueZuweisung;
     @FindBy(xpath = ".//button[@role='option']")
     private List<WebElement> listOfTimeAssignments;
-    @FindBy(xpath = "//button[@role='menuitemc.ms-Modal-scrollableContentheckbox']")
+    @FindBy(xpath = "//li[@role='presentation']")
     private List<WebElement> listOfOrganizationStruktur;
     @FindBy(xpath = "(//button[contains(@class,'ms-ContextualMenu-link')])[4]")
     private WebElement clickBreadcrumb;
@@ -327,9 +327,9 @@ public class FunctionPage extends Base {
         filterIcon.click();
     }
 
-    public void StichwortFilternField(String stichwort) {
-        BrowserUtils.waitFor(10);
-        stichwortFilternField.sendKeys(stichwort);
+    public void keywordFilter(char keyword){
+        BrowserUtils.waitFor(2);
+        stichwortFilternField.sendKeys(String.valueOf(keyword));
     }
 
     public WebElement filteredList() {
@@ -539,10 +539,9 @@ public class FunctionPage extends Base {
         // BrowserUtils.clickWithJS(listMenu);
         controlledClick(listMenu, listPanel);
         BrowserUtils.waitForVisibility(listPanel, 2);
-        BrowserUtils.waitForVisibility(listPanel, 7);
         if (compactView.isEnabled()) {
             compactView.click();
-            BrowserUtils.waitForVisibility(compactTable, 7);
+            BrowserUtils.waitForVisibility(compactTable, 5);
         }
     }
 

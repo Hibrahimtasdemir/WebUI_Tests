@@ -2,6 +2,7 @@ package CommonMethods.tests.Gruppen;
 
 import CommonMethods.pagefactory.POManager;
 import CommonMethods.utils.Config;
+import com.github.javafaker.Faker;
 import io.qameta.allure.Description;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
