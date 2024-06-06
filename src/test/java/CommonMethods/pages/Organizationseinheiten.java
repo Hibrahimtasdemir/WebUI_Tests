@@ -5,6 +5,8 @@ import CommonMethods.utils.BrowserUtils;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+
 import static CommonMethods.pagefactory.Annotations.driver;
 
 public class Organizationseinheiten extends Base {
@@ -21,7 +23,37 @@ public class Organizationseinheiten extends Base {
     private WebElement listOfOE;
     @FindBy(css = "#rowe9ea090a-878f-47d0-b0e4-80a5f46e525b")
     private WebElement subdivisionAbteilung;
+    @FindBy(xpath = "//i[@data-icon-name='ChevronRight']")
+    private WebElement breadcrumbIcon;
+    @FindBy(xpath = "//li[@role='presentation']")
+    private List<WebElement> listOfOrganizationStruktur;
+    @FindBy(xpath = "//button[contains(@class,'ms-ContextualMenu-link')]")
+    private List<WebElement> breadcrumbElements;
 
+
+    public void breadcrumbElements(){
+        BrowserUtils.waitFor(2);
+
+        for (int i = 0; i < breadcrumbElements.size()-1; i++) {
+            breadcrumbElements.get(i).click();
+            BrowserUtils.waitFor(2); // Adjust the wait time as needed
+            breadcrumbIcon.click();
+            BrowserUtils.waitFor(2); // Adjust the wait time as needed
+        }
+    }
+    public String getListOfOrganizationStruktur() {
+        BrowserUtils.waitFor(5);
+        StringBuilder actualStruktur = new StringBuilder();
+        for (WebElement breadcrumb : listOfOrganizationStruktur) {
+            actualStruktur.append(breadcrumb.getText()).append(", ");
+            System.out.println(breadcrumb.getText());
+        }
+        return actualStruktur.toString().trim();
+    }
+    public void setBreadcrumbIcon() {
+        BrowserUtils.waitFor(2);
+        breadcrumbIcon.click();
+    }
     public void clickSubdivisionAbteilung(){
         BrowserUtils.waitFor(2);
         subdivisionAbteilung.click();
