@@ -42,7 +42,7 @@ jobs:
       - task: PublishTestResults@2
         inputs:
           testResultsFormat: 'JUnit'
-          testResultsFiles: '**/target/surefire-reports*.xml'
+          testResultsFiles: '**/target/surefire-reports/*.xml'
           testRunTitle: 'Maven TestNG Results'
           mergeTestResults: true
 
