@@ -41,8 +41,12 @@ jobs:
         displayName: 'Run Maven Build'
 
       - script: |
-          echo "Listing contents of the surefire-reports directory..."
-          ls -R target/surefire-reports
+          if [ -d "target/surefire-reports" ]; then
+            echo "Listing contents of the surefire-reports directory..."
+            ls -R target/surefire-reports
+          else
+            echo "Directory target/surefire-reports does not exist."
+          fi
         displayName: 'List Surefire Reports Directory Contents'
 
       - script: |
