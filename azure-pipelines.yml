@@ -19,6 +19,7 @@ jobs:
     cancelTimeoutInMinutes: 1
 
     steps:
+
       - script: |
           mvn -version
         displayName: 'Verify Maven Installation'
@@ -30,32 +31,33 @@ jobs:
           javaHomeOption: 'JDKVersion'
           jdkVersionOption: 'default'
           jdkArchitectureOption: 'x64'
-          goals: ' clean test -P Regression'
-          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
+          goals: 'clean test -P Regression'
+          testResultsFiles: '**/target/surefire-reports/*.xml'
           publishJUnitResults: true
 
       - script: |
           echo "Running Maven build..."
           mvn clean install
         displayName: 'Run Maven Build'
-      - script: 
-          echo "Listing contents of the surefire-reports directory..."
-          ls -R target/surefire-reports/junitreports
 
-      - task: PublishTestResults@2
-        inputs:
-          testResultsFormat: 'JUnit'
-          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
-          testRunTitle: 'Maven TestNG Results'
-          mergeTestResults: true
+      - script: |
+          echo "Listing contents of the surefire-reports directory..."
+          ls -R target/surefire-reports
+        displayName: 'List Surefire Reports Directory Contents'
 
       - script: |
           echo "Listing contents of the build directory..."
           ls -R $(Agent.BuildDirectory)
         displayName: 'List Build Directory Contents'
 
+      - task: PublishTestResults@2
+        inputs:
+          testResultsFormat: 'JUnit'
+          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+          testRunTitle: 'Maven TestNG Results'
+          mergeTestResults: true
+
       - task: PublishBuildArtifacts@1
-        name: PublishBuildArtifacts8
         displayName: 'Publish Artifact: drop'
         condition: always()
         inputs:
@@ -66,7 +68,8 @@ jobs:
       - task: CopyFiles@2
         inputs:
           Contents: '**'
-          TargetFolder: '$(build.artifactstagingdirectory)'
+          TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
       - task: PublishBuildArtifacts@1
         inputs:
           PathtoPublish: '$(Build.ArtifactStagingDirectory)'
