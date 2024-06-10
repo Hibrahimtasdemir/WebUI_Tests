@@ -32,7 +32,7 @@ jobs:
           jdkVersionOption: 'default'
           jdkArchitectureOption: 'x64'
           goals: 'clean test -P Regression'
-          testResultsFiles: '**/target/surefire-reports/*.xml'
+          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
           publishJUnitResults: true
 
       - script: |
