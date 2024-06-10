@@ -45,7 +45,7 @@ jobs:
           javaHomeOption: 'JDKVersion'
           jdkVersionOption: 'default'
           jdkArchitectureOption: 'x64'
-          goals: 'package'
+          goals: 'package -DskipTests'
 
       - task: Maven@3
         displayName: Test
@@ -54,7 +54,7 @@ jobs:
           mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
           goals: 'test'
           publishJUnitResults: true
-          testResultsFiles: '**/target/surefire-reports/junitreports/*.xml'
+          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
 
       # Add your deployment step here, if applicable
