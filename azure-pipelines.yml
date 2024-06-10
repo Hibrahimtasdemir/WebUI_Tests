@@ -54,7 +54,7 @@ jobs:
           mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
           goals: 'test'
           publishJUnitResults: true
-          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+          testResultsFiles: '**/target/surefire-reports/junitreports/*.xml'
           testRunTitle: 'Maven TestNG Results'
 
       # Add your deployment step here, if applicable
