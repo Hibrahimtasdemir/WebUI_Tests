@@ -12,6 +12,10 @@ resources:
 pool:
   vmImage: ubuntu-latest
 
+variables:
+  MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
+  MAVEN_OPTS: '-Dmaven.repo.local=$(MAVEN_CACHE_FOLDER)'
+
 jobs:
   - job: Build
     displayName: Dev Agent Phase
@@ -19,47 +23,41 @@ jobs:
     cancelTimeoutInMinutes: 1
 
     steps:
+      - task: Cache@2
+        displayName: Cache Maven local repo
+        inputs:
+          key: 'maven | "$(Agent.OS)" | **/pom.xml'
+          restoreKeys: |
+            maven | "$(Agent.OS)"
+            maven
+          path: $(MAVEN_CACHE_FOLDER)
 
       - script: |
           mvn -version
         displayName: 'Verify Maven Installation'
 
       - task: Maven@3
+        displayName: Build
         inputs:
+          options: '-DskipTests'
           mavenPomFile: 'pom.xml'
-          mavenOptions: '-Xmx3072m'
+          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
           javaHomeOption: 'JDKVersion'
           jdkVersionOption: 'default'
           jdkArchitectureOption: 'x64'
-          goals: 'clean test -P Regression'
-          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
-          publishJUnitResults: true
+          goals: 'package'
 
-      - script: |
-          echo "Running Maven build..."
-          mvn clean install
-        displayName: 'Run Maven Build'
-
-      - script: |
-          if [ -d "target/surefire-reports" ]; then
-            echo "Listing contents of the surefire-reports directory..."
-            ls -R target/surefire-reports
-          else
-            echo "Directory target/surefire-reports does not exist."
-          fi
-        displayName: 'List Surefire Reports Directory Contents'
-
-      - script: |
-          echo "Listing contents of the build directory..."
-          ls -R $(Agent.BuildDirectory)
-        displayName: 'List Build Directory Contents'
-
-      - task: PublishTestResults@2
+      - task: Maven@3
+        displayName: Test
         inputs:
-          testResultsFormat: 'JUnit'
+          mavenPomFile: 'pom.xml'
+          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
+          goals: 'test'
+          publishJUnitResults: true
           testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
-          mergeTestResults: true
+
+      # Add your deployment step here, if applicable
 
       - task: PublishBuildArtifacts@1
         displayName: 'Publish Artifact: drop'
