@@ -10,7 +10,7 @@ resources:
       ref: refs/heads/develop
 
 pool:
-  name: A365STAGE  # Unified pool definition
+  vmImage: ubuntu-latest
 
 variables:
   MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
@@ -32,46 +32,16 @@ jobs:
             maven
           path: $(MAVEN_CACHE_FOLDER)
 
-      - script: |
-          echo "Installing JDK 11..."
-          if [ "$(uname)" == "Linux" ]; then
-            apt-get update
-            apt-get install -y openjdk-11-jdk
-          elif [ "$(uname)" == "Darwin" ]; then
-            brew install openjdk@11
-            sudo ln -sfn /usr/local/opt/openjdk@11/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-11.jdk
-          elif [ -n "$COMSPEC" ] && [ -x "$COMSPEC" ]; then
-            choco install openjdk11
-          fi
-          java -version
-        displayName: 'Install and Verify JDK 11'
-
-      - script: |
-          echo "Installing Maven..."
-          if [ "$(uname)" == "Linux" ]; then
-            curl -sSL https://apache.osuosl.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz | tar -xz -C /opt
-            export PATH=$PATH:/opt/apache-maven-3.6.3/bin
-          elif [ "$(uname)" == "Darwin" ]; then
-            curl -sSL https://apache.osuosl.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz | tar -xz -C /opt
-            export PATH=$PATH:/opt/apache-maven-3.6.3/bin
-          elif [ -n "$COMSPEC" ] && [ -x "$COMSPEC" ]; then
-            powershell -Command "Invoke-WebRequest -Uri https://apache.osuosl.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.zip -OutFile apache-maven-3.6.3-bin.zip"
-            powershell -Command "Expand-Archive -Path apache-maven-3.6.3-bin.zip -DestinationPath C:\Maven"
-            set PATH=%PATH%;C:\Maven\apache-maven-3.6.3\bin
-          fi
-          mvn -version
-        displayName: 'Install and Verify Maven'
-
       - task: Maven@3
-        displayName: Build
+        displayName: 'Verify Maven Installation'
         inputs:
-          options: '-DskipTests'
           mavenPomFile: 'pom.xml'
-          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
+          options: '-version'
           javaHomeOption: 'JDKVersion'
           jdkVersionOption: 'default'
           jdkArchitectureOption: 'x64'
-          goals: 'package -DskipTests'
+          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
+          goals: 'validate'
 
       - task: Maven@3
         displayName: Test
