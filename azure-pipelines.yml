@@ -10,7 +10,7 @@ resources:
       ref: refs/heads/develop
 
 pool:
-  vmImage: ubuntu-latest
+  name: A365STAGE  # Unified pool definition
 
 variables:
   MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
@@ -39,7 +39,7 @@ jobs:
       - task: Maven@3
         displayName: Build
         inputs:
-          options: '-DskipTests'
+          options: '-DskipTests'  # Skip tests during the package phase
           mavenPomFile: 'pom.xml'
           mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
           javaHomeOption: 'JDKVersion'
@@ -54,10 +54,32 @@ jobs:
           mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
           goals: 'test'
           publishJUnitResults: true
-          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
+          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'  # Correct the path
           testRunTitle: 'Maven TestNG Results'
+        
+      - task: PublishTestResults@2
+        displayName: 'Publish Test Results'
+        inputs:
+          testResultsFormat: 'JUnit'
+          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'  # Ensure the path matches your project structure
+          testRunTitle: 'Maven TestNG Results'
+          mergeTestResults: true
 
       # Add your deployment step here, if applicable
+
+      - script: |
+          if [ -d "target/surefire-reports/junitreports" ]; then
+            echo "Listing contents of the surefire-reports/junitreports directory..."
+            ls -R target/surefire-reports/junitreports
+          else
+            echo "Directory target/surefire-reports/junitreports does not exist."
+          fi
+        displayName: 'List Surefire Reports Directory Contents'
+
+      - script: |
+          echo "Listing contents of the build directory..."
+          ls -R $(Agent.BuildDirectory)
+        displayName: 'List Build Directory Contents'
 
       - task: PublishBuildArtifacts@1
         displayName: 'Publish Artifact: drop'
@@ -68,11 +90,13 @@ jobs:
           publishLocation: Container
 
       - task: CopyFiles@2
+        displayName: 'Copy Files to Staging Directory'
         inputs:
           Contents: '**'
           TargetFolder: '$(Build.ArtifactStagingDirectory)'
 
       - task: PublishBuildArtifacts@1
+        displayName: 'Publish Staging Directory Artifacts'
         inputs:
           PathtoPublish: '$(Build.ArtifactStagingDirectory)'
           ArtifactName: 'drop'
