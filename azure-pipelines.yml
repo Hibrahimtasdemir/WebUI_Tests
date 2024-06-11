@@ -32,12 +32,19 @@ jobs:
             maven
           path: $(MAVEN_CACHE_FOLDER)
 
-      - task: JavaToolInstaller@0
-        displayName: 'Set up JDK 11'
-        inputs:
-          versionSpec: '11'
-          jdkArchitectureOption: 'x64'
-          jdkSourceOption: PreInstalled
+      - script: |
+          echo "Installing JDK 11..."
+          if [ "$(uname)" == "Linux" ]; then
+            apt-get update
+            apt-get install -y openjdk-11-jdk
+          elif [ "$(uname)" == "Darwin" ]; then
+            brew install openjdk@11
+            sudo ln -sfn /usr/local/opt/openjdk@11/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-11.jdk
+          elif [ -n "$COMSPEC" ] && [ -x "$COMSPEC" ]; then
+            choco install openjdk11
+          fi
+          java -version
+        displayName: 'Install and Verify JDK 11'
 
       - script: |
           echo "Installing Maven..."
@@ -83,6 +90,8 @@ jobs:
           testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
           mergeTestResults: true
+
+      # Add your deployment step here, if applicable
 
       - script: |
           if [ -d "target/surefire-reports/junitreports" ]; then
