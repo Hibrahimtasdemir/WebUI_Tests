@@ -15,6 +15,11 @@ pool:
 variables:
   MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
   MAVEN_OPTS: '-Dmaven.repo.local=$(MAVEN_CACHE_FOLDER)'
+  MAVEN_POM_FILE: 'pom.xml'
+  MAVEN_GOALS: 'test'
+  TEST_RESULTS_FILES: '**/target/surefire-reports/junitreports/TEST-*.xml'
+  ARTIFACT_NAME: 'drop'
+  ARTIFACT_STAGING_DIRECTORY: $(Build.ArtifactStagingDirectory)
 
 jobs:
   - job: Build
