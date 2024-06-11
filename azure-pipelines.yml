@@ -32,14 +32,21 @@ jobs:
             maven
           path: $(MAVEN_CACHE_FOLDER)
 
-      - script: |
-          mvn -version
+      - task: Maven@3
         displayName: 'Verify Maven Installation'
+        inputs:
+          mavenPomFile: 'pom.xml'
+          options: '-version'
+          javaHomeOption: 'JDKVersion'
+          jdkVersionOption: 'default'
+          jdkArchitectureOption: 'x64'
+          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
+          goals: 'validate'
 
       - task: Maven@3
         displayName: Build
         inputs:
-          options: '-DskipTests'  # Skip tests during the package phase
+          options: '-DskipTests'
           mavenPomFile: 'pom.xml'
           mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
           javaHomeOption: 'JDKVersion'
@@ -54,14 +61,14 @@ jobs:
           mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
           goals: 'test'
           publishJUnitResults: true
-          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'  # Correct the path
+          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
         
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         inputs:
           testResultsFormat: 'JUnit'
-          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'  # Ensure the path matches your project structure
+          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
           mergeTestResults: true
 
