@@ -32,16 +32,12 @@ jobs:
             maven
           path: $(MAVEN_CACHE_FOLDER)
 
-      - task: Maven@3
-        displayName: 'Verify Maven Installation'
-        inputs:
-          mavenPomFile: 'pom.xml'
-          options: '-version'
-          javaHomeOption: 'JDKVersion'
-          jdkVersionOption: 'default'
-          jdkArchitectureOption: 'x64'
-          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
-          goals: 'validate'
+      - script: |
+          echo "Installing Maven..."
+          curl -sSL https://apache.osuosl.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz | tar -xz -C /opt
+          export PATH=$PATH:/opt/apache-maven-3.6.3/bin
+          mvn -version
+        displayName: 'Install and Verify Maven'
 
       - task: Maven@3
         displayName: Build
@@ -63,7 +59,7 @@ jobs:
           publishJUnitResults: true
           testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
-        
+
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         inputs:
@@ -71,8 +67,6 @@ jobs:
           testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
           mergeTestResults: true
-
-      # Add your deployment step here, if applicable
 
       - script: |
           if [ -d "target/surefire-reports/junitreports" ]; then
