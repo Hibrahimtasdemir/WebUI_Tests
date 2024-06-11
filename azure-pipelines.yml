@@ -32,10 +32,26 @@ jobs:
             maven
           path: $(MAVEN_CACHE_FOLDER)
 
+      - task: JavaToolInstaller@0
+        displayName: 'Set up JDK 11'
+        inputs:
+          versionSpec: '11'
+          jdkArchitectureOption: 'x64'
+          jdkSourceOption: PreInstalled
+
       - script: |
           echo "Installing Maven..."
-          curl -sSL https://apache.osuosl.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz | tar -xz -C /opt
-          export PATH=$PATH:/opt/apache-maven-3.6.3/bin
+          if [ "$(uname)" == "Linux" ]; then
+            curl -sSL https://apache.osuosl.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz | tar -xz -C /opt
+            export PATH=$PATH:/opt/apache-maven-3.6.3/bin
+          elif [ "$(uname)" == "Darwin" ]; then
+            curl -sSL https://apache.osuosl.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz | tar -xz -C /opt
+            export PATH=$PATH:/opt/apache-maven-3.6.3/bin
+          elif [ -n "$COMSPEC" ] && [ -x "$COMSPEC" ]; then
+            powershell -Command "Invoke-WebRequest -Uri https://apache.osuosl.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.zip -OutFile apache-maven-3.6.3-bin.zip"
+            powershell -Command "Expand-Archive -Path apache-maven-3.6.3-bin.zip -DestinationPath C:\Maven"
+            set PATH=%PATH%;C:\Maven\apache-maven-3.6.3\bin
+          fi
           mvn -version
         displayName: 'Install and Verify Maven'
 
@@ -59,7 +75,7 @@ jobs:
           publishJUnitResults: true
           testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
-
+        
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         inputs:
