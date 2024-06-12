@@ -1,7 +1,7 @@
 trigger:
- branches:
-   include:
-   - refs/heads/master
+  branches:
+    include:
+    - refs/heads/master
 
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
@@ -31,6 +31,14 @@ jobs:
        - InteractiveSession
 
     steps:
+      - script: |
+          echo "Installing Maven..."
+          MAVEN_VERSION=3.8.4
+          curl -sSL https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz | tar zx -C /usr/local
+          ln -s /usr/local/apache-maven-$MAVEN_VERSION/bin/mvn /usr/local/bin/mvn
+          mvn -version
+        displayName: 'Install Maven'
+
       - task: Cache@2
         displayName: Cache Maven local repo
         inputs:
