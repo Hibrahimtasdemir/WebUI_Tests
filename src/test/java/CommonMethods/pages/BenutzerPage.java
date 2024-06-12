@@ -135,12 +135,12 @@ public class BenutzerPage extends Base {
     //Btn Bearbeiten
     @FindBy(xpath = "//span[text()='Bearbeiten']")
     private WebElement btnBearbeiten;
-    @FindBy(xpath = "(//div[text()='220 Mitarbeit'])[2]")
-    private WebElement btn220Mitarbeit;
-    @FindBy(xpath = "//div[text()='999 Sachbearbeitung']")
-    private WebElement btn104AktenPlan;
     @FindBy(xpath = "//div[text()='100 Lesen']")
     private WebElement btn100Lesen;
+    @FindBy(xpath = "//div[text()='104 Aktenplan']")
+    private WebElement btn104AktenPlan;
+    @FindBy(xpath = "//div[text()=220 Mitarbeit']")
+    private WebElement btn220Mitarbeit;
 
     //Btn Funktionen
     @FindBy(xpath = "//span[text()='Funktionen']")
@@ -322,17 +322,32 @@ public class BenutzerPage extends Base {
     private WebElement clearSuchennBox;
     @FindBy(xpath = "//div[@role='radio']")
     private WebElement firstCheckBox;
+    @FindBy(xpath = "//button[@aria-checked='true']")
+    private WebElement btnModuleTrue;
+    @FindBy(xpath = "//button[@aria-checked='false']")
+    private WebElement btnModuleFalse;
+
+
+
+
+    public void clickButtonAktiveModule() {
+            try {
+                btnModuleFalse.click();
+                BrowserUtils.waitFor(driver, btnModuleTrue, 2, "aria-checked", "true");
+                System.out.println("Button is now true. Continuing with other actions.");
+            } catch (Exception e) {
+                System.out.println("Button could not be set to true. Trying again.");
+                btnModuleFalse.click();
+                BrowserUtils.waitFor(driver, btnModuleTrue, 2, "aria-checked", "true");
+                System.out.println("Button is now true. Continuing with other actions.");
+            }
+    }
 
 
     public void clickFirstCheckBox() {
         BrowserUtils.waitFor(2);
         firstCheckBox.click();
     }
-
-
-
-
-
     public void openBrowser(String url) {
         driver.get(url);
         BrowserUtils.waitFor(4);
@@ -593,18 +608,19 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
     }
 
-    public void clickBtn220Mitarbeit() {
-        btn220Mitarbeit.click();
-        BrowserUtils.waitFor(4);
-    }
     public void clickBtn100Lesen() {
         btn100Lesen.click();
         BrowserUtils.waitFor(4);
     }
-    public void getBtn104AktenPlan() {
+    public void clickBtn104AktenPlan() {
         btn104AktenPlan.click();
         BrowserUtils.waitFor(4);
     }
+    public void clickBtn220Mitarbeit() {
+        btn220Mitarbeit.click();
+        BrowserUtils.waitFor(4);
+    }
+
 
     public void clickBtnEdit() {
         btnEdit.click();

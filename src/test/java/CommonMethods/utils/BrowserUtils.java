@@ -453,4 +453,7 @@ public class BrowserUtils {
             throw new RuntimeException(e);
         }
     }
+
+    public static void waitFor(WebDriver driver, WebElement btnModuleTrue, int i, String s, String aTrue) {
+    }
 }
