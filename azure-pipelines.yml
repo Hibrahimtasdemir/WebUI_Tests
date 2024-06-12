@@ -17,7 +17,7 @@ variables:
   MAVEN_OPTS: '-Dmaven.repo.local=$(MAVEN_CACHE_FOLDER)'
   MAVEN_POM_FILE: 'pom.xml'
   MAVEN_GOALS: 'test'
-  TEST_RESULTS_FILES: '**/target/surefire-reports/junitreports/TEST-*.xml'
+  TEST_RESULTS_FILES: '**/target/surefire-reports/TEST-*.xml'
   ARTIFACT_NAME: 'drop'
   ARTIFACT_STAGING_DIRECTORY: $(Build.ArtifactStagingDirectory)
 
@@ -55,14 +55,14 @@ jobs:
           mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
           goals: 'test'
           publishJUnitResults: true
-          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
+          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
         
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         inputs:
           testResultsFormat: 'JUnit'
-          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
+          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
           mergeTestResults: true
 
