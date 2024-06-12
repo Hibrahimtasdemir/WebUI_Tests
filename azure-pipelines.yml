@@ -32,10 +32,23 @@ jobs:
 
     steps:
       - script: |
-          echo "Installing Maven..."
-          MAVEN_VERSION=3.8.4
-          curl -sSL https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz | tar zx -C /usr/local
-          ln -s /usr/local/apache-maven-$MAVEN_VERSION/bin/mvn /usr/local/bin/mvn
+          if [ "$(uname)" = "Linux" ]; then
+            echo "Installing Maven on Linux..."
+            MAVEN_VERSION=3.8.4
+            curl -sSL https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz | tar zx -C /usr/local
+            ln -s /usr/local/apache-maven-$MAVEN_VERSION/bin/mvn /usr/local/bin/mvn
+          elif [ "$(uname)" = "Darwin" ]; then
+            echo "Installing Maven on macOS..."
+            MAVEN_VERSION=3.8.4
+            curl -sSL https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz | tar zx -C /usr/local
+            ln -s /usr/local/apache-maven-$MAVEN_VERSION/bin/mvn /usr/local/bin/mvn
+          else
+            echo "Installing Maven on Windows..."
+            MAVEN_VERSION=3.8.4
+            curl -sSL https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip -o apache-maven-$MAVEN_VERSION-bin.zip
+            powershell -command "Expand-Archive apache-maven-$MAVEN_VERSION-bin.zip -DestinationPath C:\maven"
+            set PATH=C:\maven\apache-maven-$MAVEN_VERSION\bin;%PATH%
+          fi
           mvn -version
         displayName: 'Install Maven'
 
