@@ -1,5 +1,7 @@
 trigger:
-  - master
+ branches:
+   include:
+   - refs/heads/master
 
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
@@ -7,10 +9,7 @@ resources:
   repositories:
     - repository: self
       type: git
-      ref: refs/heads/develop
-
-pool:
-  vmImage: ubuntu-latest
+      ref: refs/heads/master
 
 variables:
   MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
@@ -26,6 +25,8 @@ jobs:
     displayName: Dev Agent Phase
     timeoutInMinutes: 60
     cancelTimeoutInMinutes: 1
+    pool: 
+      name: A365STAGE
 
     steps:
       - task: Cache@2
@@ -49,7 +50,7 @@ jobs:
           goals: 'validate'
 
       - task: Maven@3
-        displayName: Test
+        displayName: Execute Web-UI-Tests
         inputs:
           mavenPomFile: 'pom.xml'
           mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
