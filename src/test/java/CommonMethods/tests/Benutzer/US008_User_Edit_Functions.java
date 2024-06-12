@@ -35,7 +35,7 @@ public class US008_User_Edit_Functions extends POManager {
         getBenutzerPage().
                 clickBtnFunktionen();
         getBenutzerPage()
-                 .clickBtn100Lesen();
+                 .clickBtn220Mitarbeit();
         getBenutzerPage()
                 .clickBtnEdit();
         getBenutzerPage()

@@ -136,9 +136,11 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//span[text()='Bearbeiten']")
     private WebElement btnBearbeiten;
     @FindBy(xpath = "(//div[text()='220 Mitarbeit'])[2]")
-    private WebElement btn100Lesen;
+    private WebElement btn220Mitarbeit;
     @FindBy(xpath = "//div[text()='999 Sachbearbeitung']")
     private WebElement btn104AktenPlan;
+    @FindBy(xpath = "//div[text()='100 Lesen']")
+    private WebElement btn100Lesen;
 
     //Btn Funktionen
     @FindBy(xpath = "//span[text()='Funktionen']")
@@ -591,6 +593,10 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
     }
 
+    public void clickBtn220Mitarbeit() {
+        btn220Mitarbeit.click();
+        BrowserUtils.waitFor(4);
+    }
     public void clickBtn100Lesen() {
         btn100Lesen.click();
         BrowserUtils.waitFor(4);
