@@ -27,6 +27,8 @@ jobs:
     cancelTimeoutInMinutes: 1
     pool: 
       name: A365STAGE
+      demands: 
+       - InteractiveSession
 
     steps:
       - task: Cache@2
