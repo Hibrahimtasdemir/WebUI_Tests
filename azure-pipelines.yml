@@ -28,20 +28,21 @@ jobs:
     pool: 
       name: 'A365STAGE'
       demands:
-       - agent.name -equals 'STAGETESTEXEC01'  # Replace with your specific agent name
-
+        - agent.name -equals 'STAGETESTEXEC01'
+      
     steps:
-      - script: |
-          echo "Installing Maven..."
-          MAVEN_VERSION=3.8.4
-          curl -sSL https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz | tar zx -C /usr/local
-          ln -s /usr/local/apache-maven-$MAVEN_VERSION/bin/mvn /usr/local/bin/mvn
-          echo "Maven version:"
+      - powershell: |
+          Write-Output "Installing Maven..."
+          $MAVEN_VERSION = "3.8.4"
+          Invoke-WebRequest "https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip" -OutFile "maven.zip"
+          Expand-Archive "maven.zip" -DestinationPath "C:\maven"
+          [Environment]::SetEnvironmentVariable("MAVEN_HOME", "C:\maven\apache-maven-$MAVEN_VERSION", [EnvironmentVariableTarget]::Process)
+          [Environment]::SetEnvironmentVariable("PATH", $env:PATH + ";C:\maven\apache-maven-$MAVEN_VERSION\bin", [EnvironmentVariableTarget]::Process)
           mvn -version
         displayName: 'Install Maven'
 
       - task: Cache@2
-        displayName: Cache Maven local repo
+        displayName: 'Cache Maven local repo'
         inputs:
           key: 'maven | "$(Agent.OS)" | **/pom.xml'
           restoreKeys: |
@@ -49,21 +50,27 @@ jobs:
             maven
           path: $(MAVEN_CACHE_FOLDER)
 
-      - script: |
-          echo "Running Maven tests..."
-          mvn -P Regression test
-        displayName: 'Execute Web-UI-Tests'
+      - task: Maven@3
+        displayName: 'Verify Maven Installation'
+        inputs:
+          mavenPomFile: 'pom.xml'
+          options: '-version'
+          javaHomeOption: 'JDKVersion'
+          jdkVersionOption: 'default'
+          jdkArchitectureOption: 'x64'
+          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
+          goals: 'validate'
 
-      - script: |
-          echo "Listing contents of target directory..."
-          ls -R target
-        displayName: 'List Target Directory Contents'
+      - task: Maven@3
+        displayName: Execute Web-UI-Tests
+        inputs:
+          mavenPomFile: 'pom.xml'
+          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
+          goals: 'test'
+          publishJUnitResults: true
+          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+          testRunTitle: 'Maven TestNG Results'
 
-      - script: |
-          echo "Listing contents of surefire-reports directory..."
-          ls -R target/surefire-reports
-        displayName: 'List Surefire Reports Directory Contents'
-        
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         inputs:
@@ -76,9 +83,18 @@ jobs:
         inputs:
           artifactsFeeds: 'A365'
 
-      - script: |
-          echo "Listing contents of the build directory..."
-          ls -R $(Agent.BuildDirectory)
+      - powershell: |
+          if (Test-Path "target/surefire-reports/junitreports") {
+            Write-Output "Listing contents of the surefire-reports/junitreports directory..."
+            Get-ChildItem -Recurse target/surefire-reports/junitreports
+          } else {
+            Write-Output "Directory target/surefire-reports/junitreports does not exist."
+          }
+        displayName: 'List Surefire Reports Directory Contents'
+
+      - powershell: |
+          Write-Output "Listing contents of the build directory..."
+          Get-ChildItem -Recurse $(Agent.BuildDirectory)
         displayName: 'List Build Directory Contents'
 
       - task: PublishBuildArtifacts@1
