@@ -26,7 +26,9 @@ jobs:
     timeoutInMinutes: 60
     cancelTimeoutInMinutes: 1
     pool: 
-      vmImage: 'ubuntu-latest'
+      name: 'A365STAGE'
+      demands:
+       - agent.name -equals 'STAGETESTEXEC01'  # Replace with your specific agent name
 
     steps:
       - script: |
