@@ -27,8 +27,6 @@ jobs:
     cancelTimeoutInMinutes: 1
     pool: 
       name: 'A365STAGE'
-      demands:
-        - agent.name -equals 'STAGETESTEXEC01'
       
     steps:
       - powershell: |
