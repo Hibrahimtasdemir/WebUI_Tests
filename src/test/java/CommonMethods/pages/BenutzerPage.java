@@ -600,7 +600,7 @@ public class BenutzerPage extends Base {
 
     public void clickBtnBearbeiten() {
         btnBearbeiten.click();
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
     }
 
     public void clickBtnFunktionen() {
@@ -697,7 +697,7 @@ public class BenutzerPage extends Base {
 
     public void clickBtnGruppen() {
         btnGruppen.click();
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
     }
 
     public void clickBtnEditGruppen() {
@@ -854,12 +854,12 @@ public class BenutzerPage extends Base {
 
     public void sendNeueGruppen() {
         neueGruppen.click();
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         neueGruppen.sendKeys("999 Lesen");
         addNeueGruppen.click();
         btnUbernehmen.click();
         btnSpeichern.click();
-        BrowserUtils.waitFor(6);
+        BrowserUtils.waitFor(2);
     }
 
     public void sendGruppenDelete() {
@@ -875,7 +875,7 @@ public class BenutzerPage extends Base {
 
     public void clickBtnSpeichern() {
         btnSpeichern.click();
-        BrowserUtils.waitFor(8);
+        BrowserUtils.waitFor(2);
     }
 
     public void clickLetzteÄnderungMain() {
