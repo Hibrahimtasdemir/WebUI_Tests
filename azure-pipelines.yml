@@ -26,11 +26,29 @@ jobs:
     timeoutInMinutes: 60
     cancelTimeoutInMinutes: 1
     pool: 
-      name: A365STAGE
-      demands: 
-        - InteractiveSession
+      vmImage: 'ubuntu-latest'
 
     steps:
+      - script: |
+          echo "Verifying Maven installation..."
+          if command -v mvn &> /dev/null
+          then
+            echo "Maven is installed:"
+            mvn -version
+          else
+            echo "Maven is not installed."
+            exit 1
+          fi
+        displayName: 'Verify Maven Installation'
+
+      - script: |
+          echo "Installing Maven..."
+          MAVEN_VERSION=3.8.4
+          curl -sSL https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz | tar zx -C /usr/local
+          ln -s /usr/local/apache-maven-$MAVEN_VERSION/bin/mvn /usr/local/bin/mvn
+          mvn -version
+        displayName: 'Install Maven'
+
       - task: Cache@2
         displayName: Cache Maven local repo
         inputs:
@@ -41,17 +59,6 @@ jobs:
           path: $(MAVEN_CACHE_FOLDER)
 
       - task: Maven@3
-        displayName: 'Verify Maven Installation'
-        inputs:
-          mavenPomFile: 'pom.xml'
-          options: '-version'
-          javaHomeOption: 'JDKVersion'
-          jdkVersionOption: 'default'
-          jdkArchitectureOption: 'x64'
-          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
-          goals: 'validate'
-
-      - task: Maven@3
         displayName: Execute Web-UI-Tests
         inputs:
           mavenPomFile: 'pom.xml'
@@ -60,7 +67,7 @@ jobs:
           publishJUnitResults: true
           testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
-        
+
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         inputs:
