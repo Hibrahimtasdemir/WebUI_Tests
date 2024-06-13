@@ -30,22 +30,11 @@ jobs:
 
     steps:
       - script: |
-          echo "Verifying Maven installation..."
-          if command -v mvn &> /dev/null
-          then
-            echo "Maven is installed:"
-            mvn -version
-          else
-            echo "Maven is not installed."
-            exit 1
-          fi
-        displayName: 'Verify Maven Installation'
-
-      - script: |
           echo "Installing Maven..."
           MAVEN_VERSION=3.8.4
           curl -sSL https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz | tar zx -C /usr/local
           ln -s /usr/local/apache-maven-$MAVEN_VERSION/bin/mvn /usr/local/bin/mvn
+          echo "Maven version:"
           mvn -version
         displayName: 'Install Maven'
 
@@ -58,16 +47,21 @@ jobs:
             maven
           path: $(MAVEN_CACHE_FOLDER)
 
-      - task: Maven@3
-        displayName: Execute Web-UI-Tests
-        inputs:
-          mavenPomFile: 'pom.xml'
-          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
-          goals: 'test'
-          publishJUnitResults: true
-          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
-          testRunTitle: 'Maven TestNG Results'
+      - script: |
+          echo "Running Maven tests..."
+          mvn -P Regression test
+        displayName: 'Execute Web-UI-Tests'
 
+      - script: |
+          echo "Listing contents of target directory..."
+          ls -R target
+        displayName: 'List Target Directory Contents'
+
+      - script: |
+          echo "Listing contents of surefire-reports directory..."
+          ls -R target/surefire-reports
+        displayName: 'List Surefire Reports Directory Contents'
+        
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         inputs:
@@ -79,17 +73,6 @@ jobs:
       - task: MavenAuthenticate@0
         inputs:
           artifactsFeeds: 'A365'
-
-      # Add your deployment step here, if applicable
-
-      - script: |
-          if [ -d "target/surefire-reports/junitreports" ]; then
-            echo "Listing contents of the surefire-reports/junitreports directory..."
-            ls -R target/surefire-reports/junitreports
-          else
-            echo "Directory target/surefire-reports/junitreports does not exist."
-          fi
-        displayName: 'List Surefire Reports Directory Contents'
 
       - script: |
           echo "Listing contents of the build directory..."
