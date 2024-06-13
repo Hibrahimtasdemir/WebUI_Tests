@@ -27,15 +27,20 @@ jobs:
     cancelTimeoutInMinutes: 1
     pool: 
       name: 'A365STAGE'
+      demands:
+        - agent.name -equals 'STAGETESTEXEC01'
       
     steps:
       - powershell: |
           Write-Output "Installing Maven..."
-          $MAVEN_VERSION = "3.8.4"
-          Invoke-WebRequest "https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip" -OutFile "maven.zip"
-          Expand-Archive "maven.zip" -DestinationPath "C:\maven"
-          [Environment]::SetEnvironmentVariable("MAVEN_HOME", "C:\maven\apache-maven-$MAVEN_VERSION", [EnvironmentVariableTarget]::Process)
-          [Environment]::SetEnvironmentVariable("PATH", $env:PATH + ";C:\maven\apache-maven-$MAVEN_VERSION\bin", [EnvironmentVariableTarget]::Process)
+          $MAVEN_VERSION = "3.9.6"
+          $MAVEN_URL = "https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip"
+          $MAVEN_ZIP = "C:\maven.zip"
+          $MAVEN_DIR = "C:\maven"
+          Invoke-WebRequest -Uri $MAVEN_URL -OutFile $MAVEN_ZIP
+          Expand-Archive -Path $MAVEN_ZIP -DestinationPath $MAVEN_DIR
+          [Environment]::SetEnvironmentVariable("MAVEN_HOME", "$MAVEN_DIR\apache-maven-$MAVEN_VERSION", [EnvironmentVariableTarget]::Process)
+          [Environment]::SetEnvironmentVariable("PATH", $env:PATH + ";$MAVEN_DIR\apache-maven-$MAVEN_VERSION\bin", [EnvironmentVariableTarget]::Process)
           mvn -version
         displayName: 'Install Maven'
 
