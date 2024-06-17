@@ -5,33 +5,16 @@ trigger:
 
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
-resources:
-  repositories:
-    - repository: self
-      type: git
-      ref: refs/heads/master
-
-variables:
-  MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
-  MAVEN_OPTS: '-Dmaven.repo.local=$(MAVEN_CACHE_FOLDER)'
-  MAVEN_POM_FILE: 'pom.xml'
-  MAVEN_GOALS: 'test'
-  TEST_RESULTS_FILES: '**/target/surefire-reports/TEST-*.xml'
-  ARTIFACT_NAME: 'drop'
-  ARTIFACT_STAGING_DIRECTORY: $(Build.ArtifactStagingDirectory)
+pool: 
+  name: 'A365STAGE'
+  demands:
+    - agent.name -equals STAGETESTEXEC01
+    - maven
+    - Agent.Version -gtVersion 3.240.1
 
 jobs:
   - job: Build
     displayName: Dev Agent Phase
-    timeoutInMinutes: 60
-    cancelTimeoutInMinutes: 1
-    pool: 
-      name: 'A365STAGE'
-      demands:
-        - agent.name -equals 'STAGETESTEXEC01'
-        - maven
-        - Agent.Version -gtVersion 3.240.1
-      
     steps:
       - powershell: |
           Write-Output "Installing Maven..."
@@ -53,12 +36,7 @@ jobs:
           restoreKeys: |
             maven | "$(Agent.OS)"
             maven
-          path: $(MAVEN_CACHE_FOLDER)
-
-      - script: |
-          echo "Verify Java Installation"
-          java -version
-        displayName: 'Verify Java Installation'
+          path: $(Pipeline.Workspace)/.m2/repository
 
       - task: Maven@4
         displayName: 'Verify Maven Installation'
@@ -68,14 +46,14 @@ jobs:
           javaHomeOption: 'JDKVersion'
           jdkVersionOption: 'default'
           jdkArchitectureOption: 'x64'
-          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
+          mavenOptions: '-Xmx3072m'
           goals: 'validate'
 
       - task: Maven@4
         displayName: Execute Web-UI-Tests
         inputs:
           mavenPomFile: 'pom.xml'
-          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
+          mavenOptions: '-Xmx3072m'
           goals: 'test'
           publishJUnitResults: true
           testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
