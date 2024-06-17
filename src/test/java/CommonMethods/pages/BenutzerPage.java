@@ -257,7 +257,7 @@ public class BenutzerPage extends Base {
     private WebElement clickNachStichWortSuchen;
     @FindBy(xpath = "//input[@aria-haspopup='listbox']")
     private WebElement addUserFunktionenInput;
-    @FindBy(xpath = "//div[contains(text(),'220 Mitarbeit')]")
+    @FindBy(xpath = "//div[contains(text(),'Bechtle Administration')]")
     private WebElement userNameFunktionenVerify;
     @FindBy(xpath = "//div[text()='999test']")
     private WebElement userNameGruppenVerify;
@@ -1170,7 +1170,7 @@ public class BenutzerPage extends Base {
     public void clickFunktionenDelete(String text){
         BrowserUtils.waitFor(2);
         clickFunktionenSuchen.click();
-        clickFunktionenSuchen.sendKeys("220 Mitarbeit");
+        clickFunktionenSuchen.sendKeys("Bechtle Administration");
         BrowserUtils.waitFor(2);
         totalZuweisung.click();
         BrowserUtils.waitFor(2);
