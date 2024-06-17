@@ -15,19 +15,14 @@ pool:
 jobs:
   - job: Build
     displayName: Dev Agent Phase
+    timeoutInMinutes: 60
+    cancelTimeoutInMinutes: 1
+
     steps:
       - powershell: |
-          Write-Output "Installing Maven..."
-          $MAVEN_VERSION = "3.9.6"
-          $MAVEN_URL = "https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip"
-          $MAVEN_ZIP = "C:\maven.zip"
-          $MAVEN_DIR = "C:\maven"
-          Invoke-WebRequest -Uri $MAVEN_URL -OutFile $MAVEN_ZIP
-          Expand-Archive -Path $MAVEN_ZIP -DestinationPath $MAVEN_DIR
-          [Environment]::SetEnvironmentVariable("MAVEN_HOME", "$MAVEN_DIR\apache-maven-$MAVEN_VERSION", [EnvironmentVariableTarget]::Process)
-          [Environment]::SetEnvironmentVariable("PATH", $env:PATH + ";$MAVEN_DIR\apache-maven-$MAVEN_VERSION\bin", [EnvironmentVariableTarget]::Process)
+          Write-Output "Verifying Maven Installation..."
           mvn -version
-        displayName: 'Install Maven'
+        displayName: 'Verify Maven Installation'
 
       - task: Cache@2
         displayName: 'Cache Maven local repo'
@@ -39,21 +34,10 @@ jobs:
           path: $(Pipeline.Workspace)/.m2/repository
 
       - task: Maven@4
-        displayName: 'Verify Maven Installation'
+        displayName: 'Execute Web-UI-Tests'
         inputs:
           mavenPomFile: 'pom.xml'
-          options: '-version'
-          javaHomeOption: 'JDKVersion'
-          jdkVersionOption: 'default'
-          jdkArchitectureOption: 'x64'
-          mavenOptions: '-Xmx3072m'
-          goals: 'validate'
-
-      - task: Maven@4
-        displayName: Execute Web-UI-Tests
-        inputs:
-          mavenPomFile: 'pom.xml'
-          mavenOptions: '-Xmx3072m'
+          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
           goals: 'test'
           publishJUnitResults: true
           testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
