@@ -29,6 +29,8 @@ jobs:
       name: 'A365STAGE'
       demands:
         - agent.name -equals 'STAGETESTEXEC01'
+        - maven
+        - Agent.Version -gtVersion 2.182.1
       
     steps:
       - powershell: |
