@@ -19,20 +19,26 @@ jobs:
     cancelTimeoutInMinutes: 1
 
     steps:
-      - powershell: |
-          Write-Output "Verifying Maven Installation..."
-          $env:M2_HOME = "C:\Program Files (x86)\apache-maven-3.9.8-bin"
-          $env:JAVA_HOME = "C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22"
-          $env:PATH += ";$env:M2_HOME\bin;$env:JAVA_HOME\bin"
-          Write-Output "Maven Home: $env:M2_HOME"
-          Write-Output "Java Home: $env:JAVA_HOME"
-          Write-Output "PATH: $env:PATH"
-          mvn -version
+      - task: PowerShell@2
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Verifying Maven Installation..."
+            $env:M2_HOME="C:\Program Files (x86)\apache-maven-3.9.8"
+            $env:JAVA_HOME="C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22"
+            $env:PATH="$env:PATH;C:\Program Files (x86)\apache-maven-3.9.8\bin;C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22\bin"
+            Write-Output "Maven Home: $env:M2_HOME"
+            Write-Output "Java Home: $env:JAVA_HOME"
+            Write-Output "PATH: $env:PATH"
+            mvn -version
         displayName: 'Verify Maven Installation'
 
-      - powershell: |
-          Write-Output "Verifying Java Installation..."
-          java -version
+      - task: PowerShell@2
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Verifying Java Installation..."
+            java -version
         displayName: 'Verify Java Installation'
 
       - task: Cache@2
@@ -66,18 +72,24 @@ jobs:
         inputs:
           artifactsFeeds: 'A365'
 
-      - powershell: |
-          if (Test-Path "target/surefire-reports/junitreports") {
-            Write-Output "Listing contents of the surefire-reports/junitreports directory..."
-            Get-ChildItem -Recurse target/surefire-reports/junitreports
-          } else {
-            Write-Output "Directory target/surefire-reports/junitreports does not exist."
-          }
+      - task: PowerShell@2
+        inputs:
+          targetType: 'inline'
+          script: |
+            if (Test-Path "target/surefire-reports/junitreports") {
+              Write-Output "Listing contents of the surefire-reports/junitreports directory..."
+              Get-ChildItem -Recurse target/surefire-reports/junitreports
+            } else {
+              Write-Output "Directory target/surefire-reports/junitreports does not exist."
+            }
         displayName: 'List Surefire Reports Directory Contents'
 
-      - powershell: |
-          Write-Output "Listing contents of the build directory..."
-          Get-ChildItem -Recurse $(Agent.BuildDirectory)
+      - task: PowerShell@2
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Listing contents of the build directory..."
+            Get-ChildItem -Recurse $(Agent.BuildDirectory)
         displayName: 'List Build Directory Contents'
 
       - task: PublishBuildArtifacts@1
