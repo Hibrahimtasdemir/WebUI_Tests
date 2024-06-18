@@ -79,7 +79,7 @@ public class US019_User_Edit_New_Assignment extends POManager {
         getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
 
-        getBenutzerPage().clickFungktionenSuchen("");
+        getBenutzerPage().clickFunktionenSuchen("");
         getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
 
