@@ -28,6 +28,8 @@
             <class name="CommonMethods.tests.Benutzer.US015_User_Content"></class>
             <class name="CommonMethods.tests.Benutzer.US016_User_Content_Display_Name"></class>
             <class name="CommonMethods.tests.Benutzer.US017_User_Content_Functions"></class>
+            <class name="CommonMethods.tests.Benutzer.US018_User_Content_Groups"></class>
+            <class name="CommonMethods.tests.Benutzer.US019_User_Edit_New_Assignment"></class>
         </classes>
     </test>
 

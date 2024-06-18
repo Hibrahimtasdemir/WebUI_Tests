@@ -277,9 +277,9 @@ public class BenutzerPage extends Base {
     private WebElement addMultiUserFunktionenInput;
     @FindBy(xpath = "//div[text()='999 Prüfer']")
     private WebElement userNameAdd2Verify;
-    @FindBy(xpath = "//div[text()='104 Aktenplan']")
+    @FindBy(xpath = "//div[text()='220 Mitarbeit']")
     private WebElement clickOnUser1;
-    @FindBy(xpath = "//div[text()='104 Aktenplan']")
+    @FindBy(xpath = "//div[text()='220 Mitarbeit']")
     private WebElement userNameAdd1Verify;
     @FindBy(css = ".ms-Dropdown")
     private WebElement gültigkeitArea;
@@ -1132,7 +1132,7 @@ public class BenutzerPage extends Base {
     public void clickFunktionenSuchen(String text){
         BrowserUtils.waitFor(2);
         //clickFunktionenSuchen.click();
-        clickFunktionenSuchen.sendKeys("104 Aktenplan");
+        clickFunktionenSuchen.sendKeys("220 Mitarbeit");
         BrowserUtils.waitFor(2);
         totalZuweisung.click();
         BrowserUtils.waitFor(2);
