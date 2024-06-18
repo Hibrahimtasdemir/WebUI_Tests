@@ -24,9 +24,9 @@ jobs:
           targetType: 'inline'
           script: |
             Write-Output "Verifying Maven Installation..."
-            $env:M2_HOME="C:\Program Files (x86)\apache-maven-3.9.8"
+            $env:M2_HOME="C:\Program Files (x86)\apache-maven-3.9.8-bin"
             $env:JAVA_HOME="C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22"
-            $env:PATH="$env:PATH;C:\Program Files (x86)\apache-maven-3.9.8\bin;C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22\bin"
+            $env:PATH="$env:PATH;C:\Program Files (x86)\apache-maven-3.9.8-bin\bin;C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22\bin"
             Write-Output "Maven Home: $env:M2_HOME"
             Write-Output "Java Home: $env:JAVA_HOME"
             Write-Output "PATH: $env:PATH"
