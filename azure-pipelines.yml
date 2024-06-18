@@ -5,46 +5,41 @@ trigger:
 
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
-resources:
-  repositories:
-    - repository: self
-      type: git
-      ref: refs/heads/master
-
-variables:
-  MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
-  MAVEN_OPTS: '-Dmaven.repo.local=$(MAVEN_CACHE_FOLDER)'
-  MAVEN_POM_FILE: 'pom.xml'
-  MAVEN_GOALS: 'test'
-  TEST_RESULTS_FILES: '**/target/surefire-reports/TEST-*.xml'
-  ARTIFACT_NAME: 'drop'
-  ARTIFACT_STAGING_DIRECTORY: $(Build.ArtifactStagingDirectory)
+pool: 
+  name: 'A365STAGE'
+  demands:
+    - agent.name -equals STAGETESTEXEC01
+    - maven
+    - Agent.Version -gtVersion 3.240.1
 
 jobs:
   - job: Build
     displayName: Dev Agent Phase
     timeoutInMinutes: 60
     cancelTimeoutInMinutes: 1
-    pool: 
-      name: 'A365STAGE'
-      demands:
-        - agent.name -equals 'STAGETESTEXEC01'
-        - maven
-        - Agent.Version -gtVersion 2.182.1
-      
+
     steps:
-      - powershell: |
-          Write-Output "Installing Maven..."
-          $MAVEN_VERSION = "3.9.6"
-          $MAVEN_URL = "https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip"
-          $MAVEN_ZIP = "C:\maven.zip"
-          $MAVEN_DIR = "C:\maven"
-          Invoke-WebRequest -Uri $MAVEN_URL -OutFile $MAVEN_ZIP
-          Expand-Archive -Path $MAVEN_ZIP -DestinationPath $MAVEN_DIR
-          [Environment]::SetEnvironmentVariable("MAVEN_HOME", "$MAVEN_DIR\apache-maven-$MAVEN_VERSION", [EnvironmentVariableTarget]::Process)
-          [Environment]::SetEnvironmentVariable("PATH", $env:PATH + ";$MAVEN_DIR\apache-maven-$MAVEN_VERSION\bin", [EnvironmentVariableTarget]::Process)
-          mvn -version
-        displayName: 'Install Maven'
+      - task: PowerShell@2
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Verifying Maven Installation..."
+            $env:M2_HOME="C:\Program Files (x86)\apache-maven-3.9.8-bin"
+            $env:JAVA_HOME="C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22"
+            $env:PATH="$env:PATH;C:\Program Files (x86)\apache-maven-3.9.8-bin\bin;C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22\bin"
+            Write-Output "Maven Home: $env:M2_HOME"
+            Write-Output "Java Home: $env:JAVA_HOME"
+            Write-Output "PATH: $env:PATH"
+            mvn -version
+        displayName: 'Verify Maven Installation'
+
+      - task: PowerShell@2
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Verifying Java Installation..."
+            java -version
+        displayName: 'Verify Java Installation'
 
       - task: Cache@2
         displayName: 'Cache Maven local repo'
@@ -53,26 +48,10 @@ jobs:
           restoreKeys: |
             maven | "$(Agent.OS)"
             maven
-          path: $(MAVEN_CACHE_FOLDER)
-
-      - script: |
-          echo "Verify Java Installation"
-          java -version
-        displayName: 'Verify Java Installation'
+          path: $(Pipeline.Workspace)/.m2/repository
 
       - task: Maven@4
-        displayName: 'Verify Maven Installation'
-        inputs:
-          mavenPomFile: 'pom.xml'
-          options: '-version'
-          javaHomeOption: 'JDKVersion'
-          jdkVersionOption: 'default'
-          jdkArchitectureOption: 'x64'
-          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
-          goals: 'validate'
-
-      - task: Maven@4
-        displayName: Execute Web-UI-Tests
+        displayName: 'Execute Web-UI-Tests'
         inputs:
           mavenPomFile: 'pom.xml'
           mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
@@ -93,18 +72,24 @@ jobs:
         inputs:
           artifactsFeeds: 'A365'
 
-      - powershell: |
-          if (Test-Path "target/surefire-reports/junitreports") {
-            Write-Output "Listing contents of the surefire-reports/junitreports directory..."
-            Get-ChildItem -Recurse target/surefire-reports/junitreports
-          } else {
-            Write-Output "Directory target/surefire-reports/junitreports does not exist."
-          }
+      - task: PowerShell@2
+        inputs:
+          targetType: 'inline'
+          script: |
+            if (Test-Path "target/surefire-reports/junitreports") {
+              Write-Output "Listing contents of the surefire-reports/junitreports directory..."
+              Get-ChildItem -Recurse target/surefire-reports/junitreports
+            } else {
+              Write-Output "Directory target/surefire-reports/junitreports does not exist."
+            }
         displayName: 'List Surefire Reports Directory Contents'
 
-      - powershell: |
-          Write-Output "Listing contents of the build directory..."
-          Get-ChildItem -Recurse $(Agent.BuildDirectory)
+      - task: PowerShell@2
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Listing contents of the build directory..."
+            Get-ChildItem -Recurse $(Agent.BuildDirectory)
         displayName: 'List Build Directory Contents'
 
       - task: PublishBuildArtifacts@1
