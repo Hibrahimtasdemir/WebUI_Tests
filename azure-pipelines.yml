@@ -21,8 +21,15 @@ jobs:
     steps:
       - powershell: |
           Write-Output "Verifying Maven Installation..."
+          $env:M2_HOME = "C:\Program Files (x86)\apache-maven-3.9.8-bin"
+          $env:PATH += ";$env:M2_HOME\bin"
           mvn -version
         displayName: 'Verify Maven Installation'
+
+      - powershell: |
+          Write-Output "Verifying Java Installation..."
+          java -version
+        displayName: 'Verify Java Installation'
 
       - task: Cache@2
         displayName: 'Cache Maven local repo'
