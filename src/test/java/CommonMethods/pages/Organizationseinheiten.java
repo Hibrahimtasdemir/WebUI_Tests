@@ -29,8 +29,38 @@ public class Organizationseinheiten extends Base {
     private List<WebElement> listOfOrganizationStruktur;
     @FindBy(xpath = "//button[contains(@class,'ms-ContextualMenu-link')]")
     private List<WebElement> breadcrumbElements;
+    @FindBy(xpath = "//div[@data-focuszone-id='FocusZone2']")
+    private WebElement blueRibbon;
+    @FindBy(css = "#contentContainer")
+    private WebElement sideBar;
+    @FindBy(xpath = "//button[@aria-label='Vollbildschirm']")
+    private WebElement btnFullScreen;
+    @FindBy(css = ".navbarContent")
+    private List<WebElement> sideBarControlElement;
 
 
+    public boolean isSideBarDisplayed() {
+//        BrowserUtils.waitForVisibility(sideBarControlElement,10);
+        BrowserUtils.waitFor(2);
+        if (sideBarControlElement.size() == 0) // bu element yoktur
+        {
+            return false;
+        } else {
+            return true;
+        }
+    }
+    public void OE_Fullscreen_Button() {
+        BrowserUtils.waitFor(2);
+        btnFullScreen.click();
+    }
+    public WebElement getSideBar() {
+        BrowserUtils.waitForVisibility(sideBar, 3);
+        return sideBar;
+    }
+    public WebElement getBlueRibbon() {
+        BrowserUtils.waitFor( 3);
+        return blueRibbon;
+    }
     public void breadcrumbElements(){
         BrowserUtils.waitFor(2);
 

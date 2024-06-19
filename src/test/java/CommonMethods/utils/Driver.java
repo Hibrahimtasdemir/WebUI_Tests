@@ -60,16 +60,16 @@ public class Driver {
              */
                 switch (browserType) {
 
+                    case "edge":
+                        driverPool.set(new EdgeDriver(edgeOptions));
+                        break;
+
                     case "chrome":
                         driverPool.set(new ChromeDriver(chromeOptions));
 
                         break;
                     case "firefox":
                         driverPool.set(new FirefoxDriver(firefoxOptions));
-
-                        break;
-                    case "edge":
-                        driverPool.set(new EdgeDriver(edgeOptions));
 
                         break;
 
