@@ -106,7 +106,7 @@ public class RollenPage extends Base {
         BrowserUtils.waitFor(2);
         if (btnRollen.isEnabled()) {
             btnRollen.click();
-            BrowserUtils.waitForVisibility(mainMenuBar, 10);
+            BrowserUtils.waitForVisibility(mainMenuBar, 4);
         }
     }
 
@@ -136,31 +136,31 @@ public class RollenPage extends Base {
 
      */
     public WebElement getClickMenuBtn() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         clickMenuBtn.click();
         return clickMenuBtn;
     }
 
     public WebElement getUserListBtn() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         userListBtn.click();
         return userListBtn;
     }
 
     public WebElement getUserList1Btn() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         userList1Btn.click();
         return userList1Btn;
     }
 
     public WebElement getUserKompaktBtn() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         userKompaktBtn.click();
         return userKompaktBtn;
     }
 
     public WebElement getUserInfoBtn() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         userInfoBtn.click();
         return userInfoBtn;
     }
@@ -222,7 +222,7 @@ public class RollenPage extends Base {
 
 
     public WebElement getDropdownMenu() {
-        BrowserUtils.waitFor(10);
+        BrowserUtils.waitFor(2);
         btnDropdownMenu.click();
 
         return btnDropdownMenu;
