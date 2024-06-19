@@ -8,7 +8,7 @@ import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class US_002_OE_Breadcrumb_Navigation extends POManager {
+public class US002_OE_Breadcrumb_Navigation extends POManager {
     @Test
     @Description("22993 OE Breadcrumb Navigation")
     @Severity(SeverityLevel.CRITICAL)
