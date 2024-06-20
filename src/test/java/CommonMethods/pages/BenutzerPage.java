@@ -129,23 +129,23 @@ public class BenutzerPage extends Base {
     private List<WebElement> searchResultItems;
 
     //Wählen
-    @FindBy(xpath = "(//div[@class='ms-List-cell']") //span[contains(text(),'Anzeigename')
+    @FindBy(xpath = "//div[@class='ms-List-cell']") //span[contains(text(),'Anzeigename')
     private WebElement btnCheckMark;
 
     //Btn Bearbeiten
     @FindBy(xpath = "//span[text()='Bearbeiten']")
     private WebElement btnBearbeiten;
-    @FindBy(xpath = "//div[text()='100 Lesen']")
+    @FindBy(xpath = "(//div[text()='100 Lesen'])[2]")
     private WebElement btn100Lesen;
     @FindBy(xpath = "//div[text()='104 Aktenplan']")
     private WebElement btn104AktenPlan;
-    @FindBy(xpath = "//div[text()=220 Mitarbeit']")
+    @FindBy(xpath = "//div[text()='220 Mitarbeit']")
     private WebElement btn220Mitarbeit;
 
     //Btn Funktionen
     @FindBy(xpath = "//span[text()='Funktionen']")
     private WebElement btnFunktionen;
-    @FindBy(xpath = "(//i[@data-icon-name='edit'])[1]")
+    @FindBy(xpath = "(//i[@data-icon-name='edit'])[2]")
     private WebElement btnEdit;
     @FindBy(xpath = "//div[@aria-haspopup='listbox']")
     private WebElement btnListBox;
@@ -277,9 +277,9 @@ public class BenutzerPage extends Base {
     private WebElement addMultiUserFunktionenInput;
     @FindBy(xpath = "//div[text()='999 Prüfer']")
     private WebElement userNameAdd2Verify;
-    @FindBy(xpath = "//div[text()='220 Mitarbeit']")
+    @FindBy(xpath = "//div[text()='Bechtle Administration']")
     private WebElement clickOnUser1;
-    @FindBy(xpath = "//div[text()='220 Mitarbeit']")
+    @FindBy(xpath = "//div[text()='Bechtle Administration']")
     private WebElement userNameAdd1Verify;
     @FindBy(css = ".ms-Dropdown")
     private WebElement gültigkeitArea;

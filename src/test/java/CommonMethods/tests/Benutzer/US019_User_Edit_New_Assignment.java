@@ -33,7 +33,7 @@ public class US019_User_Edit_New_Assignment extends POManager {
         getBenutzerPage().clickBtnFunktionen();
         getBenutzerPage().clickNeueZuweisung();
         getBenutzerPage().verifyDialogBoxName();
-        getBenutzerPage().selectMultiBenutzerAdd("220 Mitarbeit","999 Prüfer");
+        getBenutzerPage().selectMultiBenutzerAdd("Bechtle Administration","999 Prüfer");
 
         getBenutzerPage().setGultigkeitArea();
         String[] expectedValues = {"Unbeschränkt gültig", "Benutzerdefiniert", "Aktuelle Woche",
