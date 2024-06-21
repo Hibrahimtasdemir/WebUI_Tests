@@ -37,6 +37,7 @@ jobs:
 
     steps:
       - task: adopt-openjdk-installer@1
+        displayName: "install OpenJDK in Version ${{parameters.JavaVersion}} with MinorVersion ${{parameters.JavaMinorVersion}}"
         displayName: install OpenJDK.
         inputs:
           majorVersion: ${{parameters.JavaVersion}}
@@ -53,8 +54,7 @@ jobs:
             Write-Host ("##vso[task.setvariable variable=PATH;]$(PATH);$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}/bin")
 
       - task: PowerShell@2
-        condition: eq(variables['Agent.OS'], 'Windows_NT')
-        displayName: "install rust (Host: ${{parameters.DefaultHost}} Version: ${{parameters.ToolchainVersion}})"
+        displayName: "install maven in Version ${{parameters.ToolchainVersion}}"
         inputs:
           targetType: 'inline'
           script: |
