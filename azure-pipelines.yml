@@ -20,18 +20,24 @@ jobs:
 
     steps:
       - task: PowerShell@2
+        displayName: 'Set Maven Installation Paths'
         inputs:
           targetType: 'inline'
           script: |
             Write-Output "Verifying Maven Installation..."
-            $env:M2_HOME="C:\Program Files (x86)\apache-maven-3.9.8-bin"
-            $env:JAVA_HOME="C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22"
-            $env:PATH="$env:PATH;C:\Program Files (x86)\apache-maven-3.9.8-bin\bin;C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22\bin"
+            Write-Host ("##vso[task.setvariable variable=M2_HOME;]C:\Program Files (x86)\apache-maven-3.9.8-bin")
+            Write-Host ("##vso[task.setvariable variable=JAVA_HOME;]C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22")
+            Write-Host ("##vso[task.setvariable variable=$env:PATH;]$env:PATH;C:\Program Files (x86)\apache-maven-3.9.8-bin\bin;C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22\bin")
+      
+      - task: PowerShell@2
+        displayName: 'Verify Maven Installation'
+        inputs:
+          targetType: 'inline'
+          script: |
             Write-Output "Maven Home: $env:M2_HOME"
             Write-Output "Java Home: $env:JAVA_HOME"
             Write-Output "PATH: $env:PATH"
             mvn -version
-        displayName: 'Verify Maven Installation'
 
       - task: PowerShell@2
         inputs:
