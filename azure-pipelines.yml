@@ -58,7 +58,7 @@ jobs:
           targetType: 'inline'
           script: |
             Invoke-WebRequest https://dlcdn.apache.org/maven/maven-3/${{parameters.MavenVersion}}/binaries/apache-maven-${{parameters.MavenVersion}}-bin.zip -OutFile apache-maven.zip
-            Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $env:M2_HOME
+            Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $env:M2_HOME -Force
             Move-Item -Path $env:M2_HOME/apache-maven-${{parameters.MavenVersion}}/* -Destination $env:M2_HOME
             Remove-Item -Path $env:M2_HOME/apache-maven-${{parameters.MavenVersion}}
 
