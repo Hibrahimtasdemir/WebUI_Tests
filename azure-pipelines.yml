@@ -38,7 +38,6 @@ jobs:
     steps:
       - task: adopt-openjdk-installer@1
         displayName: "install OpenJDK in Version ${{parameters.JavaVersion}} with MinorVersion ${{parameters.JavaMinorVersion}}"
-        displayName: install OpenJDK.
         inputs:
           majorVersion: ${{parameters.JavaVersion}}
           useLatestOption: ${{parameters.JavaMinorVersion}}
