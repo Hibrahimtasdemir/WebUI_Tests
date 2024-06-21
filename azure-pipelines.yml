@@ -45,7 +45,7 @@ jobs:
           jvmOption: 'hotspot'
 
       - task: PowerShell@2
-        displayName: set rust environment variables.
+        displayName: set maven environment variables.
         inputs:
           targetType: 'inline'
           script: |
@@ -58,7 +58,7 @@ jobs:
           targetType: 'inline'
           script: |
             Invoke-WebRequest https://dlcdn.apache.org/maven/maven-3/${{parameters.MavenVersion}}/binaries/apache-maven-${{parameters.MavenVersion}}-bin.zip -OutFile apache-maven.zip
-            Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $M2_HOME
+            Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $env:M2_HOME
 
       - task: PowerShell@2
         displayName: 'Verify Maven Installation'
