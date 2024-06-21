@@ -3,6 +3,23 @@ trigger:
     include:
       - refs/heads/master
 
+parameters:
+  - name: MavenVersion
+    type: string
+    default: 3.9.8
+  - name: JavaVersion
+    type: string
+    default: 14
+  - name: JavaMinorVersion
+    type: string
+    default: latest
+  - name: targets
+    type: object
+    default: []
+  - name: components
+    type: object
+    default: []
+
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
 pool: 
@@ -19,16 +36,31 @@ jobs:
     cancelTimeoutInMinutes: 1
 
     steps:
+      - task: adopt-openjdk-installer@1
+        displayName: install OpenJDK.
+        inputs:
+          majorVersion: ${{parameters.JavaVersion}}
+          useLatestOption: ${{parameters.JavaMinorVersion}}
+          jdkArchitectureOption: 'x64'
+          jvmOption: 'hotspot'
+
       - task: PowerShell@2
-        displayName: 'Set Maven Installation Paths'
+        displayName: set rust environment variables.
         inputs:
           targetType: 'inline'
           script: |
-            Write-Output "Verifying Maven Installation..."
-            Write-Host ("##vso[task.setvariable variable=M2_HOME;]C:\Program Files (x86)\apache-maven-3.9.8-bin")
-            Write-Host ("##vso[task.setvariable variable=JAVA_HOME;]C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22")
-            Write-Host ("##vso[task.setvariable variable=$env:PATH;]$env:PATH;C:\Program Files (x86)\apache-maven-3.9.8-bin\bin;C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22\bin")
-      
+            Write-Host ("##vso[task.setvariable variable=M2_HOME;]$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}")
+            Write-Host ("##vso[task.setvariable variable=PATH;]$(PATH);$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}/bin")
+
+      - task: PowerShell@2
+        condition: eq(variables['Agent.OS'], 'Windows_NT')
+        displayName: "install rust (Host: ${{parameters.DefaultHost}} Version: ${{parameters.ToolchainVersion}})"
+        inputs:
+          targetType: 'inline'
+          script: |
+            Invoke-WebRequest https://dlcdn.apache.org/maven/maven-3/${{parameters.MavenVersion}}/binaries/apache-maven-${{parameters.MavenVersion}}-bin.zip -OutFile apache-maven.zip
+            Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $M2_HOME
+
       - task: PowerShell@2
         displayName: 'Verify Maven Installation'
         inputs:
