@@ -53,7 +53,7 @@ jobs:
             Write-Host ("##vso[task.setvariable variable=PATH;]$(PATH);$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}/bin")
 
       - task: PowerShell@2
-        displayName: "install maven in Version ${{parameters.ToolchainVersion}}"
+        displayName: "install maven in Version ${{parameters.MavenVersion}}"
         inputs:
           targetType: 'inline'
           script: |
