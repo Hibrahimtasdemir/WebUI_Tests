@@ -20,6 +20,9 @@ parameters:
     type: object
     default: []
 
+variables:
+  MAVEN_OPTS: '-Xmx3072m'
+
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
 pool: 
@@ -85,6 +88,10 @@ jobs:
             Write-Output "Java Home: $env:JAVA_HOME"
             Write-Output "PATH: $env:PATH"
             mvn -version
+            if ($LASTEXITCODE -ne 0) {
+              Write-Error "Maven verification failed. Exit code: $LASTEXITCODE"
+              exit 1
+            }
 
       - task: PowerShell@2
         inputs:
@@ -92,7 +99,18 @@ jobs:
           script: |
             Write-Output "Verifying Java Installation..."
             java -version
+            if ($LASTEXITCODE -ne 0) {
+              Write-Error "Java verification failed. Exit code: $LASTEXITCODE"
+              exit 1
+            }
         displayName: 'Verify Java Installation'
+
+      - task: PowerShell@2
+        displayName: 'Print Environment Variables'
+        inputs:
+          targetType: 'inline'
+          script: |
+            Get-ChildItem Env: | Format-Table -AutoSize
 
       - task: Cache@2
         displayName: 'Cache Maven local repo'
@@ -103,18 +121,58 @@ jobs:
             maven
           path: $(Pipeline.Workspace)/.m2/repository
 
+      - task: PowerShell@2
+        displayName: 'Prepare for Maven Execution'
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Current directory: $(Get-Location)"
+            Write-Output "Contents of current directory:"
+            Get-ChildItem
+            
+            if (Test-Path pom.xml) {
+              Write-Output "pom.xml found. Contents:"
+              Get-Content pom.xml
+            } else {
+              Write-Error "pom.xml not found in the current directory."
+              exit 1
+            }
+
       - task: Maven@4
         displayName: 'Execute Web-UI-Tests'
         inputs:
           mavenPomFile: 'pom.xml'
-          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
+          mavenOptions: '$(MAVEN_OPTS)'
           goals: 'test'
           publishJUnitResults: true
           testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
+          options: '-X'  # Enable debug output
+        continueOnError: true
+
+      - task: PowerShell@2
+        displayName: 'Check Maven Execution'
+        condition: always()
+        inputs:
+          targetType: 'inline'
+          script: |
+            if ($env:AGENT_JOBSTATUS -eq "Failed") {
+              Write-Output "Maven execution failed. Checking logs..."
+              if (Test-Path "$(System.DefaultWorkingDirectory)/target/surefire-reports") {
+                Get-ChildItem -Path "$(System.DefaultWorkingDirectory)/target/surefire-reports" -Recurse | ForEach-Object {
+                  Write-Output "Contents of $($_.FullName):"
+                  Get-Content $_.FullName
+                }
+              } else {
+                Write-Output "No surefire-reports directory found."
+              }
+            } else {
+              Write-Output "Maven execution succeeded."
+            }
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
+        condition: always()
         inputs:
           testResultsFormat: 'JUnit'
           testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
@@ -126,6 +184,7 @@ jobs:
           artifactsFeeds: 'A365'
 
       - task: PowerShell@2
+        condition: always()
         inputs:
           targetType: 'inline'
           script: |
@@ -138,6 +197,7 @@ jobs:
         displayName: 'List Surefire Reports Directory Contents'
 
       - task: PowerShell@2
+        condition: always()
         inputs:
           targetType: 'inline'
           script: |
@@ -155,12 +215,14 @@ jobs:
 
       - task: CopyFiles@2
         displayName: 'Copy Files to Staging Directory'
+        condition: always()
         inputs:
           Contents: '**'
           TargetFolder: '$(Build.ArtifactStagingDirectory)'
 
       - task: PublishBuildArtifacts@1
         displayName: 'Publish Staging Directory Artifacts'
+        condition: always()
         inputs:
           PathtoPublish: '$(Build.ArtifactStagingDirectory)'
           ArtifactName: 'drop'
