@@ -86,6 +86,11 @@ jobs:
             }
             Invoke-WebRequest "https://dlcdn.apache.org/maven/maven-3/$(mavenVersion)/binaries/apache-maven-$(mavenVersion)-bin.zip" -OutFile apache-maven.zip
             Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $M2_HOME -Force
+            if (-Not (Test-Path "$M2_HOME/apache-maven-$(mavenVersion)")) {
+              Write-Error "The directory $M2_HOME/apache-maven-$(mavenVersion) does not exist after extraction. Exiting."
+              exit 1
+            }
+            # This part ensures that the destination directory is empty before moving files
             Get-ChildItem -Path "$M2_HOME" | Remove-Item -Recurse -Force
             Move-Item -Path "$M2_HOME/apache-maven-$(mavenVersion)/*" -Destination $M2_HOME
             Remove-Item -Path "$M2_HOME/apache-maven-$(mavenVersion)"
