@@ -74,8 +74,12 @@ jobs:
               Write-Error "The directory $M2_HOME/apache-maven-${{parameters.MavenVersion}} does not exist after extraction. Exiting."
               exit 1
             }
-            Move-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}/*" -Destination $M2_HOME
-            Remove-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}"
+            if (Get-ChildItem -Path "$M2_HOME" | Where-Object { $_.Name -ne "apache-maven-${{parameters.MavenVersion}}" }) {
+              Write-Error "The destination directory $M2_HOME is not empty. Exiting."
+              exit 1
+            }
+            Move-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}/*" -Destination $M2_HOME -Force
+            Remove-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}" -Recurse -Force
 
       - task: PowerShell@2
         displayName: 'Verify Maven Installation'
