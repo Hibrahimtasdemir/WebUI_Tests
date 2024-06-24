@@ -68,16 +68,12 @@ jobs:
               Write-Error "M2_HOME is not set. Exiting."
               exit 1
             }
+            if (Test-Path "$M2_HOME") {
+              Write-Host "Cleaning up existing directory $M2_HOME"
+              Remove-Item -Recurse -Force "$M2_HOME/*"
+            }
             Invoke-WebRequest "https://dlcdn.apache.org/maven/maven-3/${{parameters.MavenVersion}}/binaries/apache-maven-${{parameters.MavenVersion}}-bin.zip" -OutFile apache-maven.zip
             Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $M2_HOME -Force
-            if (-Not (Test-Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}")) {
-              Write-Error "The directory $M2_HOME/apache-maven-${{parameters.MavenVersion}} does not exist after extraction. Exiting."
-              exit 1
-            }
-            if (Get-ChildItem -Path "$M2_HOME" | Where-Object { $_.Name -ne "apache-maven-${{parameters.MavenVersion}}" }) {
-              Write-Error "The destination directory $M2_HOME is not empty. Exiting."
-              exit 1
-            }
             Move-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}/*" -Destination $M2_HOME -Force
             Remove-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}" -Recurse -Force
 
