@@ -90,8 +90,10 @@ jobs:
               Write-Error "The directory $M2_HOME/apache-maven-$(mavenVersion) does not exist after extraction. Exiting."
               exit 1
             }
-            # This part ensures that the destination directory is empty before moving files
-            Get-ChildItem -Path "$M2_HOME" | Remove-Item -Recurse -Force
+            # Ensure the destination directory is empty before moving files
+            if (Test-Path "$M2_HOME") {
+              Get-ChildItem -Path "$M2_HOME" | Remove-Item -Recurse -Force
+            }
             Move-Item -Path "$M2_HOME/apache-maven-$(mavenVersion)/*" -Destination $M2_HOME
             Remove-Item -Path "$M2_HOME/apache-maven-$(mavenVersion)"
             Write-Output "Maven installed at $M2_HOME"
