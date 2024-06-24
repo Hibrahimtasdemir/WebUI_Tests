@@ -142,33 +142,21 @@ jobs:
         displayName: 'Execute Web-UI-Tests'
         inputs:
           mavenPomFile: 'pom.xml'
-          mavenOptions: '$(MAVEN_OPTS)'
-          goals: 'test'
+          goals: 'clean test'
+          options: '-B -X'  # Adds debug output
           publishJUnitResults: true
           testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
-          options: '-X'  # Enable debug output
         continueOnError: true
 
       - task: PowerShell@2
-        displayName: 'Check Maven Execution'
+        displayName: 'List target directory contents'
         condition: always()
         inputs:
           targetType: 'inline'
           script: |
-            if ($env:AGENT_JOBSTATUS -eq "Failed") {
-              Write-Output "Maven execution failed. Checking logs..."
-              if (Test-Path "$(System.DefaultWorkingDirectory)/target/surefire-reports") {
-                Get-ChildItem -Path "$(System.DefaultWorkingDirectory)/target/surefire-reports" -Recurse | ForEach-Object {
-                  Write-Output "Contents of $($_.FullName):"
-                  Get-Content $_.FullName
-                }
-              } else {
-                Write-Output "No surefire-reports directory found."
-              }
-            } else {
-              Write-Output "Maven execution succeeded."
-            }
+            Write-Output "Listing contents of the target directory..."
+            Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
@@ -176,8 +164,9 @@ jobs:
         inputs:
           testResultsFormat: 'JUnit'
           testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
-          testRunTitle: 'Maven TestNG Results'
+          searchFolder: '$(System.DefaultWorkingDirectory)'
           mergeTestResults: true
+          testRunTitle: 'Maven TestNG Results'
 
       - task: MavenAuthenticate@0
         inputs:
