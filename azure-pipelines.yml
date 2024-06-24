@@ -50,13 +50,10 @@ jobs:
           targetType: 'inline'
           script: |
             $M2_HOME = "$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}"
-            [System.Environment]::SetEnvironmentVariable('M2_HOME', $M2_HOME, [System.EnvironmentVariableTarget]::Process)
-            $env:PATH += ";$M2_HOME/bin"
-            [System.Environment]::SetEnvironmentVariable('PATH', $env:PATH, [System.EnvironmentVariableTarget]::Process)
+            Write-Host "##vso[task.setvariable variable=M2_HOME]$M2_HOME"
+            Write-Host "##vso[task.setvariable variable=PATH]$(PATH);$M2_HOME/bin"
             Write-Host "M2_HOME set to $M2_HOME"
             Write-Host "PATH set to $env:PATH"
-            Write-Output "Debug: M2_HOME = $M2_HOME"
-            Write-Output "Debug: PATH = $env:PATH"
 
       - task: PowerShell@2
         displayName: "Install Maven in Version ${{parameters.MavenVersion}}"
