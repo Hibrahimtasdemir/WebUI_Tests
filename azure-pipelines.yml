@@ -1,3 +1,4 @@
+
 trigger:
   branches:
     include:
@@ -9,7 +10,7 @@ parameters:
     default: '3.9.8'
   - name: JavaVersion
     type: string
-    default: '11'
+    default: '14'
     values:
       - '11'
       - '8'
@@ -55,8 +56,8 @@ jobs:
       - task: adopt-openjdk-installer@1
         displayName: "Install OpenJDK in Version $(javaVersion) with MinorVersion $(javaMinorVersion)"
         inputs:
-          majorVersion: '14'
-          useLatestOption: 'latest'
+          majorVersion: $(javaVersion)
+          useLatestOption: $(javaMinorVersion)
           jdkArchitectureOption: 'x64'
           jvmOption: 'hotspot'
 
@@ -65,30 +66,39 @@ jobs:
         inputs:
           targetType: 'inline'
           script: |
-            $env:M2_HOME = "$(Agent.ToolsDirectory)/Maven/$(mavenVersion)"
-            [System.Environment]::SetEnvironmentVariable('M2_HOME', $env:M2_HOME, 'Process')
-            $env:PATH += ";$env:M2_HOME\bin"
+            $M2_HOME = "$(Agent.ToolsDirectory)/Maven/$(mavenVersion)"
+            [System.Environment]::SetEnvironmentVariable('M2_HOME', $M2_HOME, 'Process')
+            $env:PATH += ";$M2_HOME\bin"
             [System.Environment]::SetEnvironmentVariable('PATH', $env:PATH, 'Process')
-            Write-Host "M2_HOME set to $env:M2_HOME"
+            Write-Host "M2_HOME set to $M2_HOME"
             Write-Host "PATH set to $env:PATH"
+            Write-Output "Debug: M2_HOME = $M2_HOME"
+            Write-Output "Debug: PATH = $env:PATH"
 
       - task: PowerShell@2
         displayName: "Install Maven in Version $(mavenVersion)"
         inputs:
           targetType: 'inline'
           script: |
+            $M2_HOME = "$(Agent.ToolsDirectory)/Maven/$(mavenVersion)"
+            if ($M2_HOME -eq $null -or $M2_HOME -eq "") {
+              Write-Error "M2_HOME is not set. Exiting."
+              exit 1
+            }
             Invoke-WebRequest "https://dlcdn.apache.org/maven/maven-3/$(mavenVersion)/binaries/apache-maven-$(mavenVersion)-bin.zip" -OutFile apache-maven.zip
-            Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $env:M2_HOME -Force
-            Move-Item -Path "$env:M2_HOME/apache-maven-$(mavenVersion)/*" -Destination $env:M2_HOME
-            Remove-Item -Path "$env:M2_HOME/apache-maven-$(mavenVersion)"
+            Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $M2_HOME -Force
+            Move-Item -Path "$M2_HOME/apache-maven-$(mavenVersion)/*" -Destination $M2_HOME
+            Remove-Item -Path "$M2_HOME/apache-maven-$(mavenVersion)"
+            Write-Output "Maven installed at $M2_HOME"
 
       - task: PowerShell@2
         displayName: "Verify Maven Installation"
         inputs:
           targetType: 'inline'
           script: |
-            $env:PATH += ";$env:M2_HOME\bin"
-            Write-Output "Maven Home: $env:M2_HOME"
+            $M2_HOME = "$(Agent.ToolsDirectory)/Maven/$(mavenVersion)"
+            $env:PATH += ";$M2_HOME\bin"
+            Write-Output "Maven Home: $M2_HOME"
             Write-Output "Java Home: $env:JAVA_HOME"
             Write-Output "PATH: $env:PATH"
             mvn -version
