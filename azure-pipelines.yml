@@ -137,7 +137,52 @@ jobs:
               Write-Error "pom.xml not found in the current directory."
               exit 1
             }
+      - task: Maven@4
+        displayName: 'Run Maven Tests'
+        inputs:
+         mavenPomFile: 'pom.xml'
+         goals: 'clean test'
+         options: '-B -X -P Regression'  # Run with Regression profile and debug output
+         publishJUnitResults: false  # We'll publish results in a separate step
+      - task: PowerShell@2
+        displayName: 'List target directory contents'
+        condition: always()
+        inputs:
+         targetType: 'inline'
+         script:
+          Write-Output "Listing contents of the target directory..."
+          Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
 
+      - task: PublishTestResults@2
+        displayName: 'Publish Test Results'
+        condition: always()
+        inputs:
+         testResultsFormat: 'JUnit'
+         testResultsFiles: |
+          **/TEST-*.xml
+          **/surefire-reports/TEST-*.xml
+          **/target/surefire-reports/TEST-*.xml
+         searchFolder: '$(System.DefaultWorkingDirectory)'
+         mergeTestResults: true
+         testRunTitle: 'Maven TestNG Results'
+
+      - task: CopyFiles@2
+        displayName: 'Copy Test Resources'
+        condition: always()
+        inputs:
+          contents: |
+            **/surefire-reports/**
+            **/target/allure-results/**
+          targetFolder: '$(Build.ArtifactStagingDirectory)/TestResults'
+          flattenFolders: false
+
+      - task: PublishBuildArtifacts@1
+        displayName: 'Publish Test Results'
+        condition: always()
+        inputs:
+          pathToPublish: '$(Build.ArtifactStagingDirectory)/TestResults'
+          artifactName: 'TestResults'    
+  
       - task: Maven@4
         displayName: 'Execute Web-UI-Tests'
         inputs:
@@ -157,16 +202,6 @@ jobs:
           script: |
             Write-Output "Listing contents of the target directory..."
             Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
-
-      - task: PublishTestResults@2
-        displayName: 'Publish Test Results'
-        condition: always()
-        inputs:
-          testResultsFormat: 'JUnit'
-          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
-          searchFolder: '$(System.DefaultWorkingDirectory)'
-          mergeTestResults: true
-          testRunTitle: 'Maven TestNG Results'
 
       - task: MavenAuthenticate@0
         inputs:
