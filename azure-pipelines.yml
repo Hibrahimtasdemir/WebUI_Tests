@@ -13,12 +13,19 @@ parameters:
   - name: JavaMinorVersion
     type: string
     default: latest
+  - name: Profile
+    type: string
+    default: Regression
+    values:
+      - Regression
+      - Smoke
   - name: targets
     type: object
     default: []
   - name: components
     type: object
     default: []
+  
 
 variables:
   MAVEN_OPTS: '-Xmx3072m'
@@ -142,7 +149,7 @@ jobs:
         inputs:
          mavenPomFile: 'pom.xml'
          goals: 'clean test'
-         options: '-B -X -P Regression'  # Run with Regression profile and debug output
+         options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
          publishJUnitResults: false  # We'll publish results in a separate step
       - task: PowerShell@2
         displayName: 'List target directory contents'
@@ -152,6 +159,20 @@ jobs:
          script:
           Write-Output "Listing contents of the target directory..."
           Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
+
+      - task: PowerShell@2
+        displayName: 'Check for Test Result Files'
+        condition: always()
+        inputs:
+          targetType: 'inline'
+          script: |
+            $testFiles = Get-ChildItem -Path $(System.DefaultWorkingDirectory) -Recurse -Filter "TEST-*.xml"
+            if ($testFiles) {
+              Write-Host "Test result files found:"
+              $testFiles | ForEach-Object { Write-Host $_.FullName }
+            } else {
+              Write-Host "##vso[task.logissue type=warning]No test result files found."
+            }
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
@@ -165,6 +186,7 @@ jobs:
          searchFolder: '$(System.DefaultWorkingDirectory)'
          mergeTestResults: true
          testRunTitle: 'Maven TestNG Results'
+         failTaskOnFailedTests: false
 
       - task: CopyFiles@2
         displayName: 'Copy Test Resources'
