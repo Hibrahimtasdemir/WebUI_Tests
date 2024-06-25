@@ -183,6 +183,7 @@ jobs:
           **/TEST-*.xml
           **/surefire-reports/TEST-*.xml
           **/target/surefire-reports/TEST-*.xml
+          **/target/surefire-reports/junitreports/TEST-*.xml
          searchFolder: '$(System.DefaultWorkingDirectory)'
          mergeTestResults: true
          testRunTitle: 'Maven TestNG Results'
@@ -212,7 +213,7 @@ jobs:
           goals: 'clean test'
           options: '-B -X'  # Adds debug output
           publishJUnitResults: true
-          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           testRunTitle: 'Maven TestNG Results'
         continueOnError: true
 
