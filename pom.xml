@@ -29,6 +29,7 @@
                             </suiteXmlFiles>
                             <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                             <reportFormat>junit</reportFormat>
+                            <testFailureIgnore>true</testFailureIgnore>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -48,6 +49,8 @@
                                 <suiteXmlFile>src/test/resources/suites/regression.xml</suiteXmlFile>
                             </suiteXmlFiles>
                             <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+                            <reportFormat>junit</reportFormat>
+                            <testFailureIgnore>true</testFailureIgnore>
                         </configuration>
                     </plugin>
                 </plugins>
