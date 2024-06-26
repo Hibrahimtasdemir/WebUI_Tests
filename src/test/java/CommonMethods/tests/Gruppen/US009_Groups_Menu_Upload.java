@@ -20,6 +20,7 @@ public class US009_Groups_Menu_Upload extends POManager {
         for (char c :searchString.toCharArray()){
             getGruppenPage().keywordFilter(c);
         }
+        getGruppenPage().clickFirstCheckBox();
         getGruppenPage().clickGroupUpload();
         getGruppenPage().uploadFile("C:\\Users\\a365t_regz\\Documents\\Upload.xlsx");
     }

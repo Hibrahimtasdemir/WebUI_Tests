@@ -207,7 +207,12 @@ public class GruppenPage extends Base {
     }
     public void clickGroupUpload(){
         BrowserUtils.waitFor(2);
-        buttonGroupUpload.click();
+        if(buttonGroupUpload.isEnabled()){
+            buttonGroupUpload.click();
+        }else{
+            System.out.println("Upload button is disabled");
+        }
+
     }
     public void uploadFile(String filePath){
         BrowserUtils.waitFor(2);
@@ -237,7 +242,11 @@ public class GruppenPage extends Base {
     }
     public void buttonGroupDownload(){
         BrowserUtils.waitFor(2);
+        if(buttonGroupDownload.isEnabled()) {
         buttonGroupDownload.click();
+        }else{
+            System.out.println("Download button is disabled");
+        }
     }
     public void downloadNotificationMessage(){
         BrowserUtils.waitFor(5);

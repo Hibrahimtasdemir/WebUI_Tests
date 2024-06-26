@@ -135,7 +135,7 @@ public class BenutzerPage extends Base {
     //Btn Bearbeiten
     @FindBy(xpath = "//span[text()='Bearbeiten']")
     private WebElement btnBearbeiten;
-    @FindBy(xpath = "(//div[text()='100 Lesen'])[2]")
+    @FindBy(xpath = "//div[text()='100 Lesen']")
     private WebElement btn100Lesen;
     @FindBy(xpath = "//div[text()='104 Aktenplan']")
     private WebElement btn104AktenPlan;
