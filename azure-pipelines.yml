@@ -3,12 +3,38 @@ trigger:
     include:
       - refs/heads/master
 
+parameters:
+  - name: MavenVersion
+    type: string
+    default: 3.9.8
+  - name: JavaVersion
+    type: string
+    default: 14
+  - name: JavaMinorVersion
+    type: string
+    default: latest
+  - name: Profile
+    type: string
+    default: Regression
+    values:
+      - Regression
+  - name: targets
+    type: object
+    default: []
+  - name: components
+    type: object
+    default: []
+  
+
+variables:
+  MAVEN_OPTS: '-Xmx3072m'
+
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
 pool: 
   name: 'A365STAGE'
   demands:
-    - agent.name -equals STAGETESTEXEC01
+    - agent.name -equals W10CL04
     - maven
     - Agent.Version -gtVersion 3.240.1
 
@@ -19,19 +45,59 @@ jobs:
     cancelTimeoutInMinutes: 1
 
     steps:
+      - task: adopt-openjdk-installer@1
+        displayName: "Install OpenJDK in Version ${{parameters.JavaVersion}} with MinorVersion ${{parameters.JavaMinorVersion}}"
+        inputs:
+          majorVersion: ${{parameters.JavaVersion}}
+          useLatestOption: ${{parameters.JavaMinorVersion}}
+          jdkArchitectureOption: 'x64'
+          jvmOption: 'hotspot'
+
       - task: PowerShell@2
+        displayName: "Set Maven environment variables"
         inputs:
           targetType: 'inline'
           script: |
-            Write-Output "Verifying Maven Installation..."
-            $env:M2_HOME="C:\Program Files (x86)\apache-maven-3.9.8-bin"
-            $env:JAVA_HOME="C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22"
-            $env:PATH="$env:PATH;C:\Program Files (x86)\apache-maven-3.9.8-bin\bin;C:\Program Files (x86)\jdk-11.0.22_windows-x64_bin\jdk-11.0.22\bin"
+            $M2_HOME = "$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}"
+            Write-Host "##vso[task.setvariable variable=M2_HOME]$M2_HOME"
+            Write-Host "##vso[task.setvariable variable=PATH]$(PATH);$M2_HOME/bin"
+            Write-Host "M2_HOME set to $M2_HOME"
+            Write-Host "PATH set to $env:PATH"
+
+      - task: PowerShell@2
+        displayName: "Install Maven in Version ${{parameters.MavenVersion}}"
+        inputs:
+          targetType: 'inline'
+          script: |
+            $M2_HOME = "$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}"
+            if ($M2_HOME -eq $null -or $M2_HOME -eq "") {
+              Write-Error "M2_HOME is not set. Exiting."
+              exit 1
+            }
+            if (Test-Path "$M2_HOME") {
+              Write-Host "Cleaning up existing directory $M2_HOME"
+              Remove-Item -Recurse -Force "$M2_HOME/*"
+            }
+            Invoke-WebRequest "https://dlcdn.apache.org/maven/maven-3/${{parameters.MavenVersion}}/binaries/apache-maven-${{parameters.MavenVersion}}-bin.zip" -OutFile apache-maven.zip
+            Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $M2_HOME -Force
+            Move-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}/*" -Destination $M2_HOME -Force
+            Remove-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}" -Recurse -Force
+
+      - task: PowerShell@2
+        displayName: 'Verify Maven Installation'
+        inputs:
+          targetType: 'inline'
+          script: |
+            $env:M2_HOME = "$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}"
+            $env:PATH += ";$env:M2_HOME/bin"
             Write-Output "Maven Home: $env:M2_HOME"
             Write-Output "Java Home: $env:JAVA_HOME"
             Write-Output "PATH: $env:PATH"
             mvn -version
-        displayName: 'Verify Maven Installation'
+            if ($LASTEXITCODE -ne 0) {
+              Write-Error "Maven verification failed. Exit code: $LASTEXITCODE"
+              exit 1
+            }
 
       - task: PowerShell@2
         inputs:
@@ -39,7 +105,18 @@ jobs:
           script: |
             Write-Output "Verifying Java Installation..."
             java -version
+            if ($LASTEXITCODE -ne 0) {
+              Write-Error "Java verification failed. Exit code: $LASTEXITCODE"
+              exit 1
+            }
         displayName: 'Verify Java Installation'
+
+      - task: PowerShell@2
+        displayName: 'Print Environment Variables'
+        inputs:
+          targetType: 'inline'
+          script: |
+            Get-ChildItem Env: | Format-Table -AutoSize
 
       - task: Cache@2
         displayName: 'Cache Maven local repo'
@@ -50,29 +127,125 @@ jobs:
             maven
           path: $(Pipeline.Workspace)/.m2/repository
 
+      - task: PowerShell@2
+        displayName: 'Prepare for Maven Execution'
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Current directory: $(Get-Location)"
+            Write-Output "Contents of current directory:"
+            Get-ChildItem
+            
+            if (Test-Path pom.xml) {
+              Write-Output "pom.xml found. Contents:"
+              Get-Content pom.xml
+            } else {
+              Write-Error "pom.xml not found in the current directory."
+              exit 1
+            }
+      - task: Maven@4
+        displayName: 'Run Maven Tests'
+        inputs:
+         mavenPomFile: 'pom.xml'
+         goals: 'clean test'
+         options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
+         publishJUnitResults: false  # We'll publish results in a separate step
+      - task: PowerShell@2
+        displayName: 'List target directory contents'
+        condition: always()
+        inputs:
+         targetType: 'inline'
+         script:
+          Write-Output "Listing contents of the target directory..."
+          Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
+
+      - task: PowerShell@2
+        displayName: 'Check for Test Result Files'
+        condition: always()
+        inputs:
+          targetType: 'inline'
+          script: |
+            $testFiles = Get-ChildItem -Path $(System.DefaultWorkingDirectory) -Recurse -Filter "TEST-*.xml"
+            if ($testFiles) {
+              Write-Host "Test result files found:"
+              $testFiles | ForEach-Object { Write-Host $_.FullName }
+            } else {
+              Write-Host "##vso[task.logissue type=warning]No test result files found."
+            }
+
+      - task: PublishTestResults@2
+        displayName: 'Publish Test Results'
+        condition: always()
+        inputs:
+         testResultsFormat: 'JUnit'
+         testResultsFiles: |
+          **/TEST-*.xml
+          **/surefire-reports/TEST-*.xml
+          **/target/surefire-reports/TEST-*.xml
+          **/target/surefire-reports/junitreports/TEST-*.xml
+         searchFolder: '$(System.DefaultWorkingDirectory)'
+         mergeTestResults: true
+         testRunTitle: 'Maven TestNG Results'
+         failTaskOnFailedTests: false
+
+      - task: CopyFiles@2
+        displayName: 'Copy Test Resources'
+        condition: always()
+        inputs:
+          contents: |
+            **/surefire-reports/**
+            **/target/allure-results/**
+          targetFolder: '$(Build.ArtifactStagingDirectory)/TestResults'
+          flattenFolders: false
+
+      - task: PublishBuildArtifacts@1
+        displayName: 'Publish Test Results'
+        condition: always()
+        inputs:
+          pathToPublish: '$(Build.ArtifactStagingDirectory)/TestResults'
+          artifactName: 'TestResults'    
+  
       - task: Maven@4
         displayName: 'Execute Web-UI-Tests'
         inputs:
           mavenPomFile: 'pom.xml'
-          mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
-          goals: 'test'
+          goals: 'clean test'
+          options: '-B -X'  # Adds debug output
           publishJUnitResults: true
-          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+          testResultsFiles: |
+           **/TEST-*.xml
+           **/surefire-reports/TEST-*.xml
+           **/target/surefire-reports/TEST-*.xml
+           **/target/surefire-reports/junitreports/TEST-*.xml
           testRunTitle: 'Maven TestNG Results'
-
-      - task: PublishTestResults@2
-        displayName: 'Publish Test Results'
+        continueOnError: true
+        condition: 
+      - task: PowerShell@2
+        displayName: 'List Test Result Files'
+        condition: always()
         inputs:
-          testResultsFormat: 'JUnit'
-          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
-          testRunTitle: 'Maven TestNG Results'
-          mergeTestResults: true
+         targetType: 'inline'
+         script: |
+          Write-Output "Searching for test result files..."
+          Get-ChildItem -Path $(System.DefaultWorkingDirectory) -Recurse -Filter "TEST-*.xml" | ForEach-Object {
+           Write-Output $_.FullName
+          }
+
+      - task: PowerShell@2
+        displayName: 'List target directory contents'
+        condition: always()
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Listing contents of the target directory..."
+            Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
 
       - task: MavenAuthenticate@0
         inputs:
           artifactsFeeds: 'A365'
 
       - task: PowerShell@2
+        condition: always()
         inputs:
           targetType: 'inline'
           script: |
@@ -85,6 +258,7 @@ jobs:
         displayName: 'List Surefire Reports Directory Contents'
 
       - task: PowerShell@2
+        condition: always()
         inputs:
           targetType: 'inline'
           script: |
@@ -102,12 +276,14 @@ jobs:
 
       - task: CopyFiles@2
         displayName: 'Copy Files to Staging Directory'
+        condition: always()
         inputs:
           Contents: '**'
           TargetFolder: '$(Build.ArtifactStagingDirectory)'
 
       - task: PublishBuildArtifacts@1
         displayName: 'Publish Staging Directory Artifacts'
+        condition: always()
         inputs:
           PathtoPublish: '$(Build.ArtifactStagingDirectory)'
           ArtifactName: 'drop'
