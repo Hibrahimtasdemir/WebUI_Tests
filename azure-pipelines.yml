@@ -35,7 +35,7 @@ name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 pool: 
   name: 'A365STAGE'
   demands:
-    - agent.name -equals STAGETESTEXEC01
+    - agent.name -equals W10CL04
     - maven
     - Agent.Version -gtVersion 3.240.1
 
@@ -213,9 +213,24 @@ jobs:
           goals: 'clean test'
           options: '-B -X'  # Adds debug output
           publishJUnitResults: true
-          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
+          testResultsFiles: |
+           **/TEST-*.xml
+           **/surefire-reports/TEST-*.xml
+           **/target/surefire-reports/TEST-*.xml
+           **/target/surefire-reports/junitreports/TEST-*.xml
           testRunTitle: 'Maven TestNG Results'
         continueOnError: true
+        condition: 
+      - task: PowerShell@2
+        displayName: 'List Test Result Files'
+        condition: always()
+        inputs:
+         targetType: 'inline'
+         script: |
+          Write-Output "Searching for test result files..."
+          Get-ChildItem -Path $(System.DefaultWorkingDirectory) -Recurse -Filter "TEST-*.xml" | ForEach-Object {
+           Write-Output $_.FullName
+          }
 
       - task: PowerShell@2
         displayName: 'List target directory contents'
