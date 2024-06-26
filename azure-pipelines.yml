@@ -18,7 +18,6 @@ parameters:
     default: Regression
     values:
       - Regression
-      - Smoke
   - name: targets
     type: object
     default: []
