@@ -17,7 +17,7 @@ public class Organizationseinheiten extends Base {
     private WebElement btnOrganisationsEinheiten;
     @FindBy(css = "#commandBarContainer")
     private WebElement mainMenuBar;
-    @FindBy(css = "#rowf4655d95-13b1-4096-a5a2-100fb8c42e4b")
+    @FindBy(xpath = "(//i[@data-icon-name='ChevronRight'])[2]")
     private WebElement BonneaOETree;
     @FindBy(css = ".mainContent")
     private WebElement listOfOE;
@@ -37,8 +37,20 @@ public class Organizationseinheiten extends Base {
     private WebElement btnFullScreen;
     @FindBy(css = ".navbarContent")
     private List<WebElement> sideBarControlElement;
+    @FindBy(xpath = "//span[contains(text(),'Liste')]")
+    private WebElement buttonListe;
+    @FindBy(xpath = "//span[contains(text(),'Kompakt')]")
+    private WebElement buttonKompakt;
 
 
+    public void buttonKompaktView(){
+        BrowserUtils.waitFor(2);
+        buttonKompakt.click();
+    }
+    public void buttonListeView(){
+        BrowserUtils.waitFor(2);
+        buttonListe.click();
+    }
     public boolean isSideBarDisplayed() {
 //        BrowserUtils.waitForVisibility(sideBarControlElement,10);
         BrowserUtils.waitFor(2);
