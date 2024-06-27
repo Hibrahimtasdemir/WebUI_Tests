@@ -309,7 +309,7 @@ public class BenutzerPage extends Base {
     private WebElement btnLoschen2;
     @FindBy(xpath = "//div[@data-testid='membershipList']") ////div[@data-testid='membershipList']
     private WebElement totalZuweisung;
-    @FindBy(xpath = "//div[@class='ms-DetailsList-contentWrapper']")
+    @FindBy(xpath = "(//i[@data-icon-name='StatusCircleCheckmark'])[1]")//????
     private WebElement areaBenutzerPage;
     @FindBy(xpath = "//div[text()='999 Lesen']")
     private WebElement addNeueGruppen;
