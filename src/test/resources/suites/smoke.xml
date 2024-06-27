@@ -23,7 +23,12 @@
 
     <test name="BenutzerPage">
         <classes>
-            <class name="CommonMethods.tests.Benutzer.US001_User_Fullscreen"></class>
+            <class name="CommonMethods.tests.Benutzer.US003_User_Breadcrumb_Navigation"></class>
+            <class name="CommonMethods.tests.Benutzer.US008_User_Edit_Functions"></class>
+            <class name="CommonMethods.tests.Benutzer.US009_User_Edit_Groups"></class>
+            <class name="CommonMethods.tests.Benutzer.US010_User_Edit_Modules"></class>
+            <class name="CommonMethods.tests.Benutzer.US014_User_Edit"></class>
+            <class name="CommonMethods.tests.Benutzer.US019_User_Edit_New_Assignment"></class>
         </classes>
     </test>
 
