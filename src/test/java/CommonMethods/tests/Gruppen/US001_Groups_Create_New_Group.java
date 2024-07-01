@@ -29,7 +29,7 @@ public class US001_Groups_Create_New_Group extends POManager {
         Assert.assertTrue(getGruppenPage().getCreateButtonDisabled().getAttribute("class").contains("is-disabled"));
         String groupName = "GroupTest" + new SimpleDateFormat("yyyyMMddHHmmss").format(new Date());
         getGruppenPage().enterGroupName(groupName);
-        getGruppenPage().gruppenMitgliederField("A365T_REGZ");
+        getGruppenPage().gruppenMitgliederField("Ibrahim.Tasdemir");
         Assert.assertTrue(getGruppenPage().getSelectedMitglieder().isDisplayed());
         getGruppenPage().selectedMitglieder();
         getGruppenPage().clickCreateButton();

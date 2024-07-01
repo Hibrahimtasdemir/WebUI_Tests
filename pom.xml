@@ -22,8 +22,8 @@
                         <version>3.0.0-M6</version>
                         <configuration>
                             <suiteXmlFiles>
-                                <suiteXmlFile>src/test/resources/suites/smoke.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/regression.xml</suiteXmlFile>
+                                <suiteXmlFile>src/test/resources/suites/organizationeinheiten.xml</suiteXmlFile>
+                                <suiteXmlFile>src/test/resources/suites/benutzer.xml</suiteXmlFile>
                                 <suiteXmlFile>src/test/resources/suites/gruppen.xml</suiteXmlFile>
                                 <suiteXmlFile>src/test/resources/suites/funktionen.xml</suiteXmlFile>
                             </suiteXmlFiles>

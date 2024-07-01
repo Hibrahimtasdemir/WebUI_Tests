@@ -152,7 +152,7 @@ public class FunctionPage extends Base {
     private WebElement BearbeitenUndLoschenDisplay;
 
     public void setClickAbbrechen() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         btnAbbrechen.click();
     }
 
@@ -166,7 +166,7 @@ public class FunctionPage extends Base {
     }
 
     public WebElement getContentWrapper() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         return contentWrapper;
     }
 
@@ -179,7 +179,7 @@ public class FunctionPage extends Base {
     }
 
     public List<WebElement> clickCheckBoxOrganizationEinheit() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         for (WebElement checkbox : checkboxOrganizationEinheit) {
             checkbox.click();
         }
@@ -228,7 +228,7 @@ public class FunctionPage extends Base {
     }
 
     public WebElement getBlueRibbon() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         return blueRibbon;
     }
 
@@ -261,24 +261,24 @@ public class FunctionPage extends Base {
     }
 
     public WebElement getNewCreatedAssignment() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         System.out.println(newCreatedAssignment.getText());
         return newCreatedAssignment;
     }
 
     public WebElement getNotificationPanel() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         System.out.println(notificationPanel.getText());
         return notificationPanel;
     }
 
     public void getClickBreadcrumb() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         BrowserUtils.clickWithJS(clickBreadcrumb);
     }
 
     public String getListOfOrganizationStruktur() {
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(2);
         StringBuilder actualStruktur = new StringBuilder();
         for (WebElement breadcrumb : listOfOrganizationStruktur) {
             actualStruktur.append(breadcrumb.getText()).append(", ");
@@ -312,7 +312,7 @@ public class FunctionPage extends Base {
     }
 
     public WebElement getBtnEdit() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         btnEdit.click();
         return btnEdit;
     }
@@ -323,7 +323,7 @@ public class FunctionPage extends Base {
     }
 
     public void setFilterIcon() {
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(3);
         filterIcon.click();
     }
 
@@ -333,7 +333,7 @@ public class FunctionPage extends Base {
     }
 
     public WebElement filteredList() {
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(3);
         if (filteredList.isDisplayed()) {
             System.out.println(filteredList.getText());
         }
@@ -400,7 +400,7 @@ public class FunctionPage extends Base {
     }
 
     public void clickSpeichernButton() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         clickSpeichern.click();
     }
 
@@ -442,7 +442,7 @@ public class FunctionPage extends Base {
     Select the 10th checkbox in the function list
      */
     public void functionCheckBoxClick() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         functionCheckBox.click();
     }
 
@@ -450,7 +450,7 @@ public class FunctionPage extends Base {
     Select the 4th checkbox in the function list (for removing)
      */
     public void setFunctionCheckBoxForRemove() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         functionCheckBoxForRemove.click();
     }
 
@@ -463,7 +463,7 @@ public class FunctionPage extends Base {
     }
 
     public WebElement getBtnLoschen() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         return btnLoschen;
     }
     public void clickButtonLöschenMainBar() {
@@ -475,14 +475,14 @@ public class FunctionPage extends Base {
         return functionRoleList;
     }
     public WebElement getBtnHinzufugen() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         if (btnHinzufugen.isEnabled()) {
             btnHinzufugen.click();
         }
         return btnHinzufugen;
     }
     public WebElement getCbbRoleLesen() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         cbbRoleLesen.click();
         return cbbRoleLesen;
     }
@@ -503,12 +503,12 @@ public class FunctionPage extends Base {
     }
 
     public void selectOrganisation(WebElement cbbOption) {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         selectCbb(comboBoxOrganisation, cbbOption);
     }
 
     public void selectRole(WebElement cbbOption) {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         selectCbb(comboBoxRole, cbbOption);
     }
 
@@ -526,13 +526,13 @@ public class FunctionPage extends Base {
 
         if (listView.isEnabled()) {
             listView.click();
-            BrowserUtils.waitForVisibility(listTable, 7);
+            BrowserUtils.waitForVisibility(listTable, 3);
         }
     }
 
     public void openBrowser(String url) {
         driver.get(url);
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
     }
 
     public void selectCompactView() {
@@ -556,7 +556,7 @@ public class FunctionPage extends Base {
             System.out.println("Can not click element: " + ex.getMessage());
             element.click();
         }
-        BrowserUtils.waitForVisibility(control, 4);
+        BrowserUtils.waitForVisibility(control, 2);
     }
 
     public void writeSearchText(String searchText) {
@@ -568,13 +568,13 @@ public class FunctionPage extends Base {
         BrowserUtils.waitFor(2);
         if (btnFunction.isEnabled()) {
             btnFunction.click();
-            BrowserUtils.waitForVisibility(mainMenuBar, 10);
+            BrowserUtils.waitForVisibility(mainMenuBar, 5);
         }
 
     }
 
     public WebElement getComboBoxOrganizationEinheit(String Einheit) {
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(2);
         comboBoxOrganizationEinheit.click();
         comboBoxOrganizationEinheit.sendKeys(Einheit);
         clickOrganization.click();
@@ -585,7 +585,7 @@ public class FunctionPage extends Base {
     private WebElement comboBoxOrganizationEinheit;
 
     public WebElement getSelectOrganization(String Role) {
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(2);
         selectOrganization.click();
         selectOrganization.sendKeys(Role);
         clickOrganization.click();

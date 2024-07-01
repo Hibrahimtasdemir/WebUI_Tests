@@ -70,7 +70,7 @@ public class GruppenPage extends Base {
     private WebElement gruppenMitglieder;
 
     //This is for selecting the user from the list
-    @FindBy(xpath = "(//span[text()='A365T_REGZ'])[1]")
+    @FindBy(xpath = "(//span[text()='Ibrahim.Tasdemir'])[1]")
     private WebElement selectedMitglieder;
 
     //This locator will select the first checkbox of the list
@@ -142,7 +142,7 @@ public class GruppenPage extends Base {
     private WebElement groupUserAddPanel;
     @FindBy(css = "div.ms-BasePicker-text input.ms-BasePicker-input")
     private WebElement addGroupInput;
-    @FindBy(xpath = "//div[contains(text(),'120 Lesen')]")
+    @FindBy(xpath = "//div[contains(text(),'100 Lesen')]")
     private WebElement groupNameVerify;
     @FindBy(css = ".ms-Suggestions-itemButton")
     private WebElement clickOnGroup;
@@ -281,7 +281,7 @@ public class GruppenPage extends Base {
 
     //Click everytime the first assignment in Gruppen-Benutzer to delete it
     public void buttonLöschenAssignment(){
-        BrowserUtils.waitFor(8);
+        BrowserUtils.waitFor(3);
         Actions action = new Actions(driver);
         action.click(btnLoschenAssignment).build().perform();
     }
