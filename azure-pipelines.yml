@@ -3,6 +3,14 @@ trigger:
     include:
       - refs/heads/master
 
+schedules:
+  - cron: "0 2 * * *" # This cron expression means the pipeline will run every day at 2 AM UTC
+    displayName: "Nightly Build"
+    branches:
+      include:
+        - master
+    always: true
+
 parameters:
   - name: MavenVersion
     type: string
@@ -24,7 +32,6 @@ parameters:
   - name: components
     type: object
     default: []
-  
 
 variables:
   MAVEN_OPTS: '-Xmx3072m'
@@ -150,12 +157,13 @@ jobs:
          goals: 'clean test'
          options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
          publishJUnitResults: false  # We'll publish results in a separate step
+
       - task: PowerShell@2
         displayName: 'List target directory contents'
         condition: always()
         inputs:
          targetType: 'inline'
-         script:
+         script: |
           Write-Output "Listing contents of the target directory..."
           Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
 
@@ -205,21 +213,6 @@ jobs:
           pathToPublish: '$(Build.ArtifactStagingDirectory)/TestResults'
           artifactName: 'TestResults'    
   
-      - task: Maven@4
-        displayName: 'Execute Web-UI-Tests'
-        inputs:
-          mavenPomFile: 'pom.xml'
-          goals: 'clean test'
-          options: '-B -X'  # Adds debug output
-          publishJUnitResults: true
-          testResultsFiles: |
-           **/TEST-*.xml
-           **/surefire-reports/TEST-*.xml
-           **/target/surefire-reports/TEST-*.xml
-           **/target/surefire-reports/junitreports/TEST-*.xml
-          testRunTitle: 'Maven TestNG Results'
-        continueOnError: true
-        condition: 
       - task: PowerShell@2
         displayName: 'List Test Result Files'
         condition: always()
