@@ -31,7 +31,7 @@ public class US016_User_Content_Display_Name extends POManager {
                 .getElementAufsteigendSortieren();
         getBenutzerPage()
                 .clickFilter();
-        String btnStichwortFilter = "Selim.Durmus";
+        String btnStichwortFilter = "Selim";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));
