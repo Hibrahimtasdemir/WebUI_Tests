@@ -22,7 +22,7 @@ public class US012_Function_Content_Drop_Down_List extends POManager {
         getFunctionPage().getBtnEdit();
         Assert.assertTrue(getFunctionPage().getFunctionEditPanel().isDisplayed());
         getFunctionPage().clickNeuZuweisung();
-        getFunctionPage().selectBenutzer("123@123.de");
+        getFunctionPage().selectBenutzer("Ibrahim.Tasdemir");
         getFunctionPage().setGultigkeitArea();
         getFunctionPage().setAktuelleWoche();
         Assert.assertTrue(getFunctionPage().getButtonUbernehmen().isEnabled());

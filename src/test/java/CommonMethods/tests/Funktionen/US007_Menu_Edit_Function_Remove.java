@@ -44,7 +44,7 @@ public class US007_Menu_Edit_Function_Remove extends POManager {
             getFunctionPage().clickNeuZuweisung();
 
             logger.debug("Select a user from the list");
-            getFunctionPage().selectBenutzer("123@123.de");
+            getFunctionPage().selectBenutzer("ibrahim.tasdemir");
 
             logger.debug("Click on the dropdown for choosing a time");
             getFunctionPage().setGultigkeitArea();

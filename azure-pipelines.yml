@@ -107,6 +107,7 @@ jobs:
             }
 
       - task: PowerShell@2
+        displayName: 'Verify Java Installation'
         inputs:
           targetType: 'inline'
           script: |
@@ -116,7 +117,6 @@ jobs:
               Write-Error "Java verification failed. Exit code: $LASTEXITCODE"
               exit 1
             }
-        displayName: 'Verify Java Installation'
 
       - task: PowerShell@2
         displayName: 'Print Environment Variables'
@@ -124,15 +124,6 @@ jobs:
           targetType: 'inline'
           script: |
             Get-ChildItem Env: | Format-Table -AutoSize
-
-      - task: Cache@2
-        displayName: 'Cache Maven local repo'
-        inputs:
-          key: 'maven | "$(Agent.OS)" | **/pom.xml'
-          restoreKeys: |
-            maven | "$(Agent.OS)"
-            maven
-          path: $(Pipeline.Workspace)/.m2/repository
 
       - task: PowerShell@2
         displayName: 'Prepare for Maven Execution'
@@ -150,6 +141,15 @@ jobs:
               Write-Error "pom.xml not found in the current directory."
               exit 1
             }
+
+      - task: Cache@2
+        displayName: 'Cache Maven local repo'
+        inputs:
+          key: 'maven | "$(Agent.OS)" | **/pom.xml'
+          restoreKeys: |
+            maven | "$(Agent.OS)"
+            maven
+          path: $(Pipeline.Workspace)/.m2/repository
       - task: Maven@4
         displayName: 'Run Maven Tests'
         inputs:

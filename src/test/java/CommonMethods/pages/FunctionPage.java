@@ -4,6 +4,7 @@ import CommonMethods.pagefactory.Base;
 import CommonMethods.utils.BrowserUtils;
 import io.qameta.allure.Step;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.Browser;
 import org.openqa.selenium.support.FindBy;
 import org.testng.Assert;
@@ -56,7 +57,7 @@ public class FunctionPage extends Base {
     private WebElement btnHinzufugen;
     @FindBy(xpath = "(//div[@role='radio'])[1]")
     private WebElement functionCheckBox;
-    @FindBy(xpath = "(//div[@role='radio'])[4]")
+    @FindBy(xpath = "(//div[@role='radio'])[2]")
     private WebElement functionCheckBoxForRemove;
     @FindBy(xpath = "(//div[@role='radio'])[7]")
     private WebElement functionCheckBoxForDropdown;
@@ -90,7 +91,7 @@ public class FunctionPage extends Base {
     private WebElement nächsteWoche;
     @FindBy(xpath = "//span[contains(text(),'Nächster Monat')]")
     private WebElement nächsterMonat;
-    @FindBy(xpath = "//div[contains(text(),'123@123.de')]")
+    @FindBy(xpath = "//div[contains(text(),'Ibrahim.Tasdemir')]")
     private WebElement userNameVerify;
     @FindBy(css = ".ms-Dropdown")
     private WebElement gultigkeitArea;
@@ -256,8 +257,9 @@ public class FunctionPage extends Base {
     }
 
     public void btnsecondLoschen() {
-        BrowserUtils.waitFor(4);
-        BrowserUtils.clickWithJS(btnLoschen2);
+        BrowserUtils.waitFor(5);
+        Actions action = new Actions(driver);
+        action.click(btnLoschen2).build().perform();
     }
 
     public WebElement getNewCreatedAssignment() {
@@ -267,7 +269,7 @@ public class FunctionPage extends Base {
     }
 
     public WebElement getNotificationPanel() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(5);
         System.out.println(notificationPanel.getText());
         return notificationPanel;
     }
@@ -312,7 +314,7 @@ public class FunctionPage extends Base {
     }
 
     public WebElement getBtnEdit() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(5);
         btnEdit.click();
         return btnEdit;
     }
@@ -400,7 +402,7 @@ public class FunctionPage extends Base {
     }
 
     public void clickSpeichernButton() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(3);
         clickSpeichern.click();
     }
 
@@ -560,12 +562,13 @@ public class FunctionPage extends Base {
     }
 
     public void writeSearchText(String searchText) {
+        BrowserUtils.waitFor(2);
         txtSearchbox.click();
         txtSearchbox.sendKeys(searchText);
     }
 
     public void clickFunctionBtn() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(3);
         if (btnFunction.isEnabled()) {
             btnFunction.click();
             BrowserUtils.waitForVisibility(mainMenuBar, 5);

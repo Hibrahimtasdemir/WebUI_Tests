@@ -22,10 +22,7 @@
                         <version>3.0.0-M6</version>
                         <configuration>
                             <suiteXmlFiles>
-                                <suiteXmlFile>src/test/resources/suites/organizationeinheiten.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/benutzer.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/gruppen.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/funktionen.xml</suiteXmlFile>
+                                <suiteXmlFile>src/test/resources/suites/regression.xml</suiteXmlFile>
                             </suiteXmlFiles>
                             <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                             <reportFormat>junit</reportFormat>
@@ -46,7 +43,6 @@
                         <configuration>
                             <suiteXmlFiles>
                                 <suiteXmlFile>src/test/resources/suites/smoke.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/regression.xml</suiteXmlFile>
                             </suiteXmlFiles>
                             <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                             <reportFormat>junit</reportFormat>
@@ -101,7 +97,7 @@
         </dependency>
 
         <!-- Log4j -->
-        <dependency>
+      <!--  <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
             <version>2.20.0</version>
@@ -116,7 +112,7 @@
             <artifactId>log4j-slf4j-impl</artifactId>
             <version>2.20.0</version>
         </dependency>
-
+                                -->
         <!-- Java Faker -->
         <dependency>
             <groupId>com.github.javafaker</groupId>
