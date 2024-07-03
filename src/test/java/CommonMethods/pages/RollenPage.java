@@ -45,7 +45,7 @@ public class RollenPage extends Base {
     @FindBy(css = ".navbarContent")
     private List<WebElement> sideBarControlElement;
 
-    @FindBy(css = ".ms-BaseButton-menuhost")
+    @FindBy(xpath = "(//div[contains(@class, 'ms-Callout')])[2]")
     private WebElement listeOptionMenu;
 
     @FindBy(xpath = "(//button[@role='menuitem'])[1]")

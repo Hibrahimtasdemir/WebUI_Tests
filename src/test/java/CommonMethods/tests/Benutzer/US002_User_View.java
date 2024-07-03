@@ -9,7 +9,7 @@ public class US002_User_View extends POManager {
 
     @Test(description = "To test to verify user view Kompakt or Liste")
 
-    public void TC_01_USerView_Kompakt_Liste(){
+    public void TC_01_User_View_Kompakt_Liste(){
 
         getBenutzerPage().openBrowser(Config.getProperty("url"));
         getBenutzerPage().writeSearchText("Benutzer");

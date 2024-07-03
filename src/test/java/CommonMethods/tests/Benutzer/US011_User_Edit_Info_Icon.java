@@ -17,13 +17,10 @@ public class US011_User_Edit_Info_Icon extends POManager {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
         getBenutzerPage().clickFirstCheckBox();
-        getBenutzerPage()
-                .clickBtnBearbeiten();
+        getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
         getBenutzerPage().getBtnInfo();
         getBenutzerPage().verifyDialogBoxName();

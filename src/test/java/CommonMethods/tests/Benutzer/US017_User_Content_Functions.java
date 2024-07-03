@@ -32,7 +32,7 @@ public class US017_User_Content_Functions extends POManager {
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
         getBenutzerPage().clickNeueZuweisung();
 
-        getBenutzerPage().selectBenutzerFunktionen("Bechtle Administration");
+        getBenutzerPage().selectBenutzerFunktionen("220 Prüfer");
         getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
         getBenutzerPage().clickBtnBearbeiten();

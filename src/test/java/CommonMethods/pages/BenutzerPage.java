@@ -37,7 +37,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//div[@id='detailsContainer']")
     private List<WebElement> breadcrumbControlElement;
 
-    @FindBy(css = ".ms-BaseButton-menuhost")
+    @FindBy(xpath = "(//div[contains(@class, 'ms-Callout')])[2]")
     private WebElement listeOptionMenu;
 
     @FindBy(xpath = "(//button[@role='menuitem'])[2]")
@@ -145,7 +145,7 @@ public class BenutzerPage extends Base {
     //Btn Funktionen
     @FindBy(xpath = "//span[text()='Funktionen']")
     private WebElement btnFunktionen;
-    @FindBy(xpath = "(//i[@data-icon-name='edit'])[2]")
+    @FindBy(xpath = "(//button[@aria-label='Bearbeiten'])[2]")
     private WebElement btnEdit;
     @FindBy(xpath = "//div[@aria-haspopup='listbox']")
     private WebElement btnListBox;
@@ -171,7 +171,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "(//button[@data-is-focusable='false'])[2]")
     WebElement btnFalse;
 
-    @FindBy(css = ".ms-Panel-main")
+    @FindBy(xpath = "//div[contains(@class, 'listWrapper')]")
     private WebElement benutzerEditPanel;
     @FindBy(xpath = "//span[text()='Gruppen']")
     private WebElement btnGruppen;
@@ -258,7 +258,7 @@ public class BenutzerPage extends Base {
     private WebElement clickNachStichWortSuchen;
     @FindBy(xpath = "//input[@aria-haspopup='listbox']")
     private WebElement addUserFunktionenInput;
-    @FindBy(xpath = "//div[contains(text(),'Bechtle Administration')]")
+    @FindBy(xpath = "//div[contains(text(),'220 Prüfer')]")
     private WebElement userNameFunktionenVerify;
     @FindBy(xpath = "//div[text()='999test']")
     private WebElement userNameGruppenVerify;
@@ -593,11 +593,11 @@ public class BenutzerPage extends Base {
     }
 
    public void clickBtnCheckMark() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(3);
         areaBenutzerPage.click();
         BrowserUtils.waitFor(2);
         clickErsteUserName.click();
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(3);
         //btnCheckMark.click();
     }
 
@@ -862,7 +862,7 @@ public class BenutzerPage extends Base {
         addNeueGruppen.click();
         btnUbernehmen.click();
         btnSpeichern.click();
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(4);
     }
 
     public void sendGruppenDelete() {
@@ -1173,7 +1173,7 @@ public class BenutzerPage extends Base {
     public void clickFunktionenDelete(String text){
         BrowserUtils.waitFor(2);
         clickFunktionenSuchen.click();
-        clickFunktionenSuchen.sendKeys("Bechtle Administration");
+        clickFunktionenSuchen.sendKeys("220 Prüfer");
         BrowserUtils.waitFor(2);
         totalZuweisung.click();
         BrowserUtils.waitFor(2);
