@@ -23,7 +23,7 @@ public class US004_Menu_Edit_Function_Add_User extends POManager {
         getFunctionPage().clickNeuZuweisung();
         Assert.assertTrue(getFunctionPage().getFunctionUserAddPanel().isDisplayed());
 
-        getFunctionPage().selectBenutzer("123@123.de");
+        getFunctionPage().selectBenutzer("Ibrahim.Tasdemir");
         getFunctionPage().setGultigkeitArea();
         String[] expectedValues = {"Unbeschränkt gültig", "Benutzerdefiniert", "Aktuelle Woche",
                 "Aktueller Monat", "Nächste Woche", "Nächster Monat"};
@@ -65,6 +65,8 @@ public class US004_Menu_Edit_Function_Add_User extends POManager {
 
         getFunctionPage().getBtnEdit();
         Assert.assertTrue(getFunctionPage().getNewCreatedAssignment().isDisplayed());
+
+        getFunctionPage().searchAssignmentField("Ibrahim.Tasdemir");
 
         getFunctionPage().btnsecondLoschen();
         getFunctionPage().clickSpeichernButton();

@@ -142,7 +142,7 @@ public class GruppenPage extends Base {
     private WebElement groupUserAddPanel;
     @FindBy(css = "div.ms-BasePicker-text input.ms-BasePicker-input")
     private WebElement addGroupInput;
-    @FindBy(xpath = "//div[contains(text(),'100 Lesen')]")
+    @FindBy(xpath = "//div[contains(text(),'120 Lesen')]")
     private WebElement groupNameVerify;
     @FindBy(css = ".ms-Suggestions-itemButton")
     private WebElement clickOnGroup;
@@ -281,7 +281,7 @@ public class GruppenPage extends Base {
 
     //Click everytime the first assignment in Gruppen-Benutzer to delete it
     public void buttonLöschenAssignment(){
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(5);
         Actions action = new Actions(driver);
         action.click(btnLoschenAssignment).build().perform();
     }
@@ -409,7 +409,7 @@ public class GruppenPage extends Base {
         return groupPanelNavigation;
     }
     public WebElement getEditButton(){
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(5);
         buttonEdit.click();
         return buttonEdit;
     }

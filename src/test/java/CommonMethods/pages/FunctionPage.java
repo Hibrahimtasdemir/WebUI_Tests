@@ -26,7 +26,7 @@ public class FunctionPage extends Base {
     private WebElement btnUser;
     @FindBy(css = "#commandBarContainer")
     private WebElement mainMenuBar;
-    @FindBy(xpath = "//*[text()='Liste']")
+    @FindBy(xpath = "(//button[@role='menuitem'])[4]")   //*[text()='Liste']
     private WebElement listMenu;
     @FindBy(css = "ul.ms-ContextualMenu-list")
     private WebElement listPanel;
@@ -151,7 +151,17 @@ public class FunctionPage extends Base {
     private WebElement btnAbbrechen;
     @FindBy(css = "ul.ms-ContextualMenu-list")
     private WebElement BearbeitenUndLoschenDisplay;
+    @FindBy(xpath = "(//input[contains(@class,'ms-SearchBox-field')])[2]")
+    private WebElement searchAssignment;
 
+    public void searchAssignmentField(String searchUser){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchUser);
+
+
+
+    }
     public void setClickAbbrechen() {
         BrowserUtils.waitFor(2);
         btnAbbrechen.click();
@@ -538,9 +548,9 @@ public class FunctionPage extends Base {
     }
 
     public void selectCompactView() {
-        // BrowserUtils.clickWithJS(listMenu);
+       BrowserUtils.waitFor(3);
         controlledClick(listMenu, listPanel);
-        BrowserUtils.waitForVisibility(listPanel, 2);
+        BrowserUtils.waitForVisibility(listPanel, 3);
         if (compactView.isEnabled()) {
             compactView.click();
             BrowserUtils.waitForVisibility(compactTable, 5);
@@ -558,7 +568,7 @@ public class FunctionPage extends Base {
             System.out.println("Can not click element: " + ex.getMessage());
             element.click();
         }
-        BrowserUtils.waitForVisibility(control, 2);
+        BrowserUtils.waitForVisibility(control, 5);
     }
 
     public void writeSearchText(String searchText) {

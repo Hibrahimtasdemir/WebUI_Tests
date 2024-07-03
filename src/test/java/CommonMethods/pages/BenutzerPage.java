@@ -468,7 +468,7 @@ public class BenutzerPage extends Base {
     }
 
     public WebElement getUserListBtn() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(5);
         userListBtn.click();
         return userListBtn;
     }
