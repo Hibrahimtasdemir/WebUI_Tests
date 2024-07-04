@@ -65,7 +65,7 @@ public class BenutzerPage extends Base {
     private WebElement btnDropDownBenutzer;
 
     // Filter
-    @FindBy(xpath = "//i[contains(text(),'\uE71C')]")
+    @FindBy(xpath = "//i[contains(text(),'\uE71C')]") ////button[@aria-label='Filter']
     private WebElement btnFilter;
 
     //Status
@@ -135,7 +135,7 @@ public class BenutzerPage extends Base {
     //Btn Bearbeiten
     @FindBy(xpath = "//span[text()='Bearbeiten']")
     private WebElement btnBearbeiten;
-    @FindBy(xpath = "//div[text()='100 Lesen']")
+    @FindBy(xpath = "//div[text()='220 Lesen']")
     private WebElement btn100Lesen;
     @FindBy(xpath = "//div[text()='104 Aktenplan']")
     private WebElement btn104AktenPlan;
@@ -171,7 +171,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "(//button[@data-is-focusable='false'])[2]")
     WebElement btnFalse;
 
-    @FindBy(xpath = "//div[contains(@class, 'listWrapper')]")
+    @FindBy(xpath = "(//div[@class='ms-List-surface'])[2]")
     private WebElement benutzerEditPanel;
     @FindBy(xpath = "//span[text()='Gruppen']")
     private WebElement btnGruppen;
@@ -1021,27 +1021,6 @@ public class BenutzerPage extends Base {
 
         return false;
     }
-    /*public void selectBenutzerFunktionen(String AddUser){
-        clickFunktionenSuchen.click();
-        addUserInput.sendKeys(AddUser);
-        BrowserUtils.waitForVisibility(userNameVerify, 8);
-
-    }
-
-     */
-
-   /* public void verifyAnyResult() {
-        boolean isDisabled = !anyResult.isEnabled();
-        if (isDisabled) {
-            System.out.println("button is Enabled");
-        } else {
-            System.out.println("button is Disabled");
-        }
-
-    }
-
-    */
-
 
     public void  selectMultiBenutzerAdd(String AddUser1, String AddUser2) {
         addMultiUserFunktionenInput.sendKeys(AddUser1);

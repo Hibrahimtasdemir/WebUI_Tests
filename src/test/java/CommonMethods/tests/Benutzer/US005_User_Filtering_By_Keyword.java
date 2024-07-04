@@ -24,7 +24,7 @@ public class US005_User_Filtering_By_Keyword extends POManager {
                 .clickBenutzerBtn();
         getBenutzerPage()
                 .clickFilter();
-        String btnStichwortFilter = "Selim.Durmus";
+        String btnStichwortFilter = "Selim";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));

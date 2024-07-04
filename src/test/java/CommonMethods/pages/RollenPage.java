@@ -17,13 +17,10 @@ import static CommonMethods.pagefactory.Annotations.driver;
 public class RollenPage extends Base {
 
 
-    @FindBy(css = ".highlighted.highlighted-211")
-    private WebElement btnFunction;
-
     @FindBy(css = "#SearchBox17")
     private WebElement txtSearchbox;
 
-    @FindBy(css = ".highlighted.highlighted-211")
+    @FindBy(xpath = "//div[@name='Rollen']")
     private WebElement btnRollen;
 
     @FindBy(xpath = "(//div[@class='ms-TooltipHost root-288'])[8]")
@@ -45,7 +42,7 @@ public class RollenPage extends Base {
     @FindBy(css = ".navbarContent")
     private List<WebElement> sideBarControlElement;
 
-    @FindBy(xpath = "(//div[contains(@class, 'ms-Callout')])[2]")
+    @FindBy(xpath = "//div[contains(@class, 'ms-Callout-main')]")
     private WebElement listeOptionMenu;
 
     @FindBy(xpath = "(//button[@role='menuitem'])[1]")
