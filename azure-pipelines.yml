@@ -55,7 +55,7 @@ jobs:
       - script: |
             echo Cleaning up test results...
             rm -rf $(Agent.TempDirectory)/surefire-reports
-          displayName: 'Clean up Maven test results'
+        displayName: 'Clean up Maven test results'
       - task: adopt-openjdk-installer@1
         displayName: "Install OpenJDK in Version ${{parameters.JavaVersion}} with MinorVersion ${{parameters.JavaMinorVersion}}"
         inputs:
