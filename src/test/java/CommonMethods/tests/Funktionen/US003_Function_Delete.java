@@ -16,6 +16,16 @@ public class US003_Function_Delete extends POManager {
         getFunctionPage().openBrowser(Config.getProperty("url"));
         getFunctionPage().writeSearchText("Funktionen");
         getFunctionPage().clickFunctionBtn();
+        Assert.assertTrue(getFunctionPage().getBtnHinzufugen().isEnabled());
+        getFunctionPage().getComboBoxOrganizationEinheit("Bechtle");
+        getFunctionPage().getSelectOrganization("Mitarbeit");
+        getFunctionPage().getBtnCreateFunction();
+        getFunctionPage().setFilterIcon();
+
+        String searchString = "Bechtle M";
+        for (char c :searchString.toCharArray()){
+            getFunctionPage().keywordFilter(c);
+        }
         Assert.assertTrue(getFunctionPage().getBtnLoschen().getAttribute("aria-disabled").contains("true"));
         getFunctionPage().functionCheckBoxClick();
         Assert.assertTrue(getFunctionPage().getBtnLoschen().isEnabled());

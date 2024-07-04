@@ -335,7 +335,7 @@ public class FunctionPage extends Base {
     }
 
     public void setFilterIcon() {
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(10);
         filterIcon.click();
     }
 

@@ -47,7 +47,7 @@ public class BenutzerPage extends Base {
     private WebElement clickKompakte;
 
     public List<WebElement> getList() {
-        BrowserUtils.takeScreenshot("Kompakte");
+      //  BrowserUtils.takeScreenshot("Kompakte");
         return list;
     }
 

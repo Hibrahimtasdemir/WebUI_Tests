@@ -5,6 +5,7 @@ import CommonMethods.utils.BrowserUtils;
 import CommonMethods.utils.Driver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.Browser;
@@ -18,6 +19,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static CommonMethods.pagefactory.Annotations.driver;
 
@@ -144,6 +146,9 @@ public class GruppenPage extends Base {
     private WebElement addGroupInput;
     @FindBy(xpath = "//div[contains(text(),'120 Lesen')]")
     private WebElement groupNameVerify;
+
+    @FindBy(xpath = "(//div[contains(text(),'120 Lesen')])[1]")
+    private WebElement groupNameVerifyAssignment;
     @FindBy(css = ".ms-Suggestions-itemButton")
     private WebElement clickOnGroup;
     @FindBy(xpath = "//div[contains(@class, \"ms-Stack headerSubText\")]/span[contains(@class, \"css-\")]")
@@ -172,6 +177,8 @@ public class GruppenPage extends Base {
     private WebElement btnFullScreen;
     @FindBy(css = ".navbarContent")
     private List<WebElement> sideBarControlElement;
+    @FindBy(xpath = "(//input[contains(@class,'ms-SearchBox-field')])[2]")
+    private WebElement searchAssignment;
 
     public boolean isSideBarDisplayed() {
 //        BrowserUtils.waitForVisibility(sideBarControlElement,10);
@@ -277,6 +284,22 @@ public class GruppenPage extends Base {
         BrowserUtils.waitForVisibility(groupNameVerify, 3);
         System.out.println(groupNameVerify.getText());
         clickOnGroup.click();
+    }
+
+    public void searchAssignmentField(String searchGroup){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchGroup);
+        try {
+            if (groupNameVerifyAssignment.isDisplayed()) {
+                buttonLöschenAssignment();
+            } else {
+                System.out.println("Group name " + searchGroup + "not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Group name " + searchGroup + "not found");
+
+        }
     }
 
     //Click everytime the first assignment in Gruppen-Benutzer to delete it

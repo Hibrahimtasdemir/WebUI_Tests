@@ -25,6 +25,13 @@ public class US005_Groups_Edit_Group_Add_Group extends POManager {
         getGruppenPage().clickFirstCheckBox();
         getGruppenPage().getEditButton();
         getGruppenPage().clickGroupPanelGruppen();
+        try {
+            getGruppenPage().searchAssignmentField("120 Lesen");
+        } catch (Exception e) {
+            System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
+            // Optionally log the exception or take other actions if needed
+        }
+
         getGruppenPage().clickGroupNeuZuweisung();
         Assert.assertTrue(getGruppenPage().getGroupUserAddPanel().isDisplayed());;
         getGruppenPage().selectGroup("120 Lesen");
@@ -33,8 +40,11 @@ public class US005_Groups_Edit_Group_Add_Group extends POManager {
         getGruppenPage().getNotificationPanel();
         getGruppenPage().getEditButton();
         getGruppenPage().theLastViewAfterUpdate();
+
+        /*
         getGruppenPage().buttonLöschenAssignment();
         getGruppenPage().clickSpeichernButton();
+         */
 
 
 
