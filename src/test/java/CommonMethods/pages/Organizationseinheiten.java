@@ -62,7 +62,7 @@ public class Organizationseinheiten extends Base {
         }
     }
     public void OE_Fullscreen_Button() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(4);
         btnFullScreen.click();
     }
     public WebElement getSideBar() {

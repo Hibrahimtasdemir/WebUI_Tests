@@ -443,7 +443,8 @@ public class BrowserUtils {
 
         File src = ts.getScreenshotAs(OutputType.FILE);
 
-        String destination = "C:\\Users\\a365t_regz\\Pictures\\Camera Roll" + screenshotName + ".png";
+        String destination = "C:\\Users\\a365t_regz\\Pictures\\Screenshot HD" + screenshotName + ".png";
+
 
         try {
             FileUtils.copyFile(src, new File(destination));

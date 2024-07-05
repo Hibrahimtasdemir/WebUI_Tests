@@ -15,8 +15,7 @@ public class US011_User_Edit_Info_Icon extends POManager {
 
     public void TC001_User_Edit_Info_Icon() {
 
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
         getBenutzerPage().writeSearchText("Benutzer");
         getBenutzerPage().clickBenutzerBtn();
         getBenutzerPage().clickFirstCheckBox();

@@ -26,8 +26,13 @@ public class US002_Menu_Create_New_Function extends POManager {
         getFunctionPage().getBtnCreateFunction();
         String[] rows = {"500"};
         getFunctionPage().allRowsInLine(rows);
-        Assert.assertTrue(getFunctionPage().getHinzugefügtAm().isDisplayed());
-        getFunctionPage().clickHinzugefugtAmSortieren();
+        //getFunctionPage().clickHinzugefugtAmSortieren();
+        getFunctionPage().setFilterIcon();
+        String searchString = "500";
+        for (char c :searchString.toCharArray()){
+            getFunctionPage().keywordFilter(c);
+        }
+        //Assert.assertTrue(getFunctionPage().getAscendingAndDescendingPanel().isDisplayed());
         Assert.assertTrue(getFunctionPage().getAscendingAndDescendingPanel().isDisplayed());
         getFunctionPage().functionCheckBoxForCreate();
         getFunctionPage().clickButtonLöschenMainBar();

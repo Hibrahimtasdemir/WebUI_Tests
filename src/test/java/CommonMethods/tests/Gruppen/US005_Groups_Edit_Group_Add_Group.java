@@ -31,10 +31,11 @@ public class US005_Groups_Edit_Group_Add_Group extends POManager {
             System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
             // Optionally log the exception or take other actions if needed
         }
-
+        getGruppenPage().clickGroupPanelBenutzer();
+        getGruppenPage().clickGroupPanelGruppen();
         getGruppenPage().clickGroupNeuZuweisung();
         Assert.assertTrue(getGruppenPage().getGroupUserAddPanel().isDisplayed());;
-        getGruppenPage().selectGroup("120 Lesen");
+        getGruppenPage().selectGroupAdd("120 Lesen");
         getGruppenPage().clickUbernehmenButton();
         getGruppenPage().clickSpeichernButton();
         getGruppenPage().getNotificationPanel();

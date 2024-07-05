@@ -144,8 +144,10 @@ public class GruppenPage extends Base {
     private WebElement groupUserAddPanel;
     @FindBy(css = "div.ms-BasePicker-text input.ms-BasePicker-input")
     private WebElement addGroupInput;
-    @FindBy(xpath = "//div[contains(text(),'120 Lesen')]")
+    @FindBy(xpath = "//div[contains(text(),'100 Lesen')]")
     private WebElement groupNameVerify;
+    @FindBy(xpath = "//div[contains(text(),'120 Lesen')]")
+    private WebElement groupNameSecondVerify;
 
     @FindBy(xpath = "(//div[contains(text(),'120 Lesen')])[1]")
     private WebElement groupNameVerifyAssignment;
@@ -283,6 +285,12 @@ public class GruppenPage extends Base {
         addGroupInput.sendKeys(AddGroup);
         BrowserUtils.waitForVisibility(groupNameVerify, 3);
         System.out.println(groupNameVerify.getText());
+        clickOnGroup.click();
+    }
+    public void selectGroupAdd(String AddGroup){
+        addGroupInput.sendKeys(AddGroup);
+        BrowserUtils.waitForVisibility(groupNameSecondVerify, 3);
+        System.out.println(groupNameSecondVerify.getText());
         clickOnGroup.click();
     }
 
@@ -446,7 +454,7 @@ public class GruppenPage extends Base {
         stichwortFilternArea.sendKeys(String.valueOf(keyword));
     }
     public void clickFilterIcon() {
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(15);
         filterIcon.click();
     }
     public WebElement getNotificationPanel() {

@@ -42,9 +42,11 @@ public class BenutzerPage extends Base {
 
     @FindBy(xpath = "(//button[@role='menuitem'])[2]")
     private WebElement userListBtn;
-
     @FindBy(xpath = "(//button[@role='menuitemcheckbox'])[2]")
     private WebElement clickKompakte;
+
+    @FindBy(xpath = "//span[contains(text(),'Liste')]")
+    private WebElement userButtonListe2;
 
     public List<WebElement> getList() {
       //  BrowserUtils.takeScreenshot("Kompakte");

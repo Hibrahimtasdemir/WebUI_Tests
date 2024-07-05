@@ -335,7 +335,7 @@ public class FunctionPage extends Base {
     }
 
     public void setFilterIcon() {
-        BrowserUtils.waitFor(10);
+        BrowserUtils.waitFor(15);
         filterIcon.click();
     }
 
@@ -487,7 +487,7 @@ public class FunctionPage extends Base {
         return functionRoleList;
     }
     public WebElement getBtnHinzufugen() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(4);
         if (btnHinzufugen.isEnabled()) {
             btnHinzufugen.click();
         }
