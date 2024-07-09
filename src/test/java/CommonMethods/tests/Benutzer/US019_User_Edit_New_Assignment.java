@@ -69,7 +69,7 @@ public class US019_User_Edit_New_Assignment extends POManager {
         getBenutzerPage().setBenutzerDefiniert();
         getBenutzerPage().getChooseEndDatum("31.12.2024");
         getBenutzerPage().btnUbernehmen().click();
-        Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
+        Assert.assertTrue(getBenutzerPage().getZuweisungenEditPanel().isDisplayed());
 
         getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
@@ -77,7 +77,7 @@ public class US019_User_Edit_New_Assignment extends POManager {
 
         getBenutzerPage().clickBtnCheckMark();
         getBenutzerPage().clickBtnBearbeiten();
-        Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
+        Assert.assertTrue(getBenutzerPage().getZuweisungenEditPanel().isDisplayed());
 
         getBenutzerPage().clickFunktionenSuchen("");
         getBenutzerPage().clickBtnSpeichern();

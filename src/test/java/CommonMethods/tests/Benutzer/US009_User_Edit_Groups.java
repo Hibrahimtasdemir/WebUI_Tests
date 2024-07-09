@@ -18,12 +18,9 @@ public class US009_User_Edit_Groups extends POManager {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
-        getBenutzerPage()
-                .clickFilter();
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage().clickFilter();
         String btnStichwortFilter = "Selim";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
@@ -36,7 +33,7 @@ public class US009_User_Edit_Groups extends POManager {
         getBenutzerPage().
                 clickBtnGruppen();
         getBenutzerPage()
-                .clickBtn100Lesen();
+                .clickBtn220Lesen();
         getBenutzerPage()
                 .clickBtnEditGruppen();
         getBenutzerPage()
@@ -52,7 +49,7 @@ public class US009_User_Edit_Groups extends POManager {
         getBenutzerPage()
                 .clickBtnAbbrechen();
         getBenutzerPage()
-                .clickBtn100Lesen();
+                .clickBtn220Lesen();
         getBenutzerPage()
                 .clickBtnLöschenGruppen();
         getBenutzerPage()

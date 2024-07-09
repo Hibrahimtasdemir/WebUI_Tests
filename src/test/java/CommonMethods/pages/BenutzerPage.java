@@ -37,7 +37,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//div[@id='detailsContainer']")
     private List<WebElement> breadcrumbControlElement;
 
-    @FindBy(xpath = "(//div[contains(@class, 'ms-Callout')])[2]")
+    @FindBy(css = ".ms-Callout-main")
     private WebElement listeOptionMenu;
 
     @FindBy(xpath = "(//button[@role='menuitem'])[2]")
@@ -67,7 +67,7 @@ public class BenutzerPage extends Base {
     private WebElement btnDropDownBenutzer;
 
     // Filter
-    @FindBy(xpath = "//i[contains(text(),'\uE71C')]") ////button[@aria-label='Filter']
+    @FindBy(xpath = "//button[@aria-label='Filter']")
     private WebElement btnFilter;
 
     //Status
@@ -138,7 +138,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//span[text()='Bearbeiten']")
     private WebElement btnBearbeiten;
     @FindBy(xpath = "//div[text()='220 Lesen']")
-    private WebElement btn100Lesen;
+    private WebElement btn220Lesen;
     @FindBy(xpath = "//div[text()='104 Aktenplan']")
     private WebElement btn104AktenPlan;
     @FindBy(xpath = "//div[text()='220 Mitarbeit']")
@@ -173,9 +173,11 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "(//button[@data-is-focusable='false'])[2]")
     WebElement btnFalse;
 
-    @FindBy(xpath = "(//div[@class='ms-List-surface'])[2]")
+    @FindBy(css = ".ms-Panel-contentInner")
     private WebElement benutzerEditPanel;
-    @FindBy(xpath = "//span[text()='Gruppen']")
+    @FindBy(css = ".listWrapper")
+    private WebElement zuweisungenEditPanel;
+    @FindBy(xpath = "//button[@name='Gruppen']")
     private WebElement btnGruppen;
     @FindBy(xpath = "(//button[@data-testid='membershipEditButton'])[1]")
     private WebElement btnEditGruppen;
@@ -470,7 +472,7 @@ public class BenutzerPage extends Base {
     }
 
     public WebElement getUserListBtn() {
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(4);
         userListBtn.click();
         return userListBtn;
     }
@@ -505,9 +507,9 @@ public class BenutzerPage extends Base {
         btnSubMenuZugewiesen.click();
         BrowserUtils.waitFor(4);
         btnSubMenuZugewiesen1.click();
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(3);
         btnSubMenuLoschen.click();
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(3);
         btnSubMenuOffen.click();
 
     }
@@ -613,8 +615,8 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
     }
 
-    public void clickBtn100Lesen() {
-        btn100Lesen.click();
+    public void clickBtn220Lesen() {
+        btn220Lesen.click();
         BrowserUtils.waitFor(4);
     }
     public void clickBtn104AktenPlan() {
@@ -698,6 +700,10 @@ public class BenutzerPage extends Base {
 
     public WebElement getBenutzerEditPanel() {
         return benutzerEditPanel;
+    }
+
+    public WebElement getZuweisungenEditPanel() {
+        return zuweisungenEditPanel;
     }
 
     public void clickBtnGruppen() {
@@ -1023,6 +1029,27 @@ public class BenutzerPage extends Base {
 
         return false;
     }
+    /*public void selectBenutzerFunktionen(String AddUser){
+        clickFunktionenSuchen.click();
+        addUserInput.sendKeys(AddUser);
+        BrowserUtils.waitForVisibility(userNameVerify, 8);
+
+    }
+
+     */
+
+   /* public void verifyAnyResult() {
+        boolean isDisabled = !anyResult.isEnabled();
+        if (isDisabled) {
+            System.out.println("button is Enabled");
+        } else {
+            System.out.println("button is Disabled");
+        }
+
+    }
+
+    */
+
 
     public void  selectMultiBenutzerAdd(String AddUser1, String AddUser2) {
         addMultiUserFunktionenInput.sendKeys(AddUser1);

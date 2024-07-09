@@ -40,8 +40,7 @@ public class US010_User_Edit_Modules extends POManager {
         getBenutzerPage().clickBtnModuleSpeichern();
         getBenutzerPage().getPopUpMessage();
         getBenutzerPage().clickBtnCheckMark();
-        getBenutzerPage()
-                .clickBtnBearbeiten();
+        getBenutzerPage().clickBtnBearbeiten();
         //getBenutzerPage().getNotificationPanel();
         //getBenutzerPage().getUserA365TRegz();
         //getBenutzerPage().getBtnBearbeiten();
