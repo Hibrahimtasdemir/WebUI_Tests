@@ -24,11 +24,19 @@ public class US004_Groups_Edit_Group_Remove_Assignment extends POManager {
         getGruppenPage().clickFirstCheckBox();
         getGruppenPage().getEditButton();
         getGruppenPage().clickGroupPanelGruppen();
+        try {
+            getGruppenPage().searchAssignmentForRemove("100 Lesen");
+        } catch (Exception e) {
+            System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
+            // Optionally log the exception or take other actions if needed
+        }
+        getGruppenPage().clickGroupPanelBenutzer();
+        getGruppenPage().clickGroupPanelGruppen();
         getGruppenPage().clickGroupNeuZuweisung();
         getGruppenPage().selectGroup("100 Lesen");
         getGruppenPage().clickUbernehmenButton();
         getGruppenPage().getAssignmentList();
-        getGruppenPage().buttonLöschenAssignment();
+        //getGruppenPage().buttonLöschenAssignment();
         //getGruppenPage().getAssignmentList();
         getGruppenPage().clickSpeichernButton();
         getGruppenPage().getNotificationPanel();

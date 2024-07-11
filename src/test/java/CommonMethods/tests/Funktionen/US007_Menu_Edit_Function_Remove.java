@@ -40,11 +40,20 @@ public class US007_Menu_Edit_Function_Remove extends POManager {
             logger.debug("Write the member and updated info");
             getFunctionPage().getMemberAndUpdate();
 
+            try {
+                getFunctionPage().löschenFunctionUser("Ibrahim.Tasdemir");
+            } catch (Exception e) {
+                System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
+                // Optionally log the exception or take other actions if needed
+            }
+            getFunctionPage().clickSpeichernButton();
+            getFunctionPage().getClickOn104();
+
             logger.debug("Clicking on 'Neu Zuweisungen' to select a user");
             getFunctionPage().clickNeuZuweisung();
 
             logger.debug("Select a user from the list");
-            getFunctionPage().selectBenutzer("ibrahim.tasdemir");
+            getFunctionPage().selectBenutzer("ibrahim.Tasdemir");
 
             logger.debug("Click on the dropdown for choosing a time");
             getFunctionPage().setGultigkeitArea();

@@ -23,7 +23,7 @@ public class US010_User_Edit_Modules extends POManager {
                 .clickBenutzerBtn();
         getBenutzerPage()
                 .clickFilter();
-        String btnStichwortFilter = "Selim";
+        String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));
@@ -34,16 +34,11 @@ public class US010_User_Edit_Modules extends POManager {
         getBenutzerPage().clickBtnModule();
         getBenutzerPage().getBtnSwitchModuleinstellungen();
         getBenutzerPage().clickButtonAktiveModule();
-        //getBenutzerPage().getDeactivateFirstToggleSwitchAndActivateSecondToggleSwitch();
-        //getBenutzerPage().verifyDialogBoxName();
         getBenutzerPage().setCheckBoxeVorgangsbearbeitung();
         getBenutzerPage().clickBtnModuleSpeichern();
         getBenutzerPage().getPopUpMessage();
         getBenutzerPage().clickBtnCheckMark();
         getBenutzerPage().clickBtnBearbeiten();
-        //getBenutzerPage().getNotificationPanel();
-        //getBenutzerPage().getUserA365TRegz();
-        //getBenutzerPage().getBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
     }
 }

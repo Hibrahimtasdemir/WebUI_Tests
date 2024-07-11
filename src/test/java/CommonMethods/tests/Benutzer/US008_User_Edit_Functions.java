@@ -24,7 +24,7 @@ public class US008_User_Edit_Functions extends POManager {
                 .clickBenutzerBtn();
         getBenutzerPage()
                 .clickFilter();
-        String btnStichwortFilter = "Selim";
+        String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));
@@ -35,7 +35,7 @@ public class US008_User_Edit_Functions extends POManager {
         getBenutzerPage().
                 clickBtnFunktionen();
         getBenutzerPage()
-                 .clickBtn220Mitarbeit();
+                .clickBtn220Mitarbeit();
         getBenutzerPage()
                 .clickBtnEdit();
         getBenutzerPage()

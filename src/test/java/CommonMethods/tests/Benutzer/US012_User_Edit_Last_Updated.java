@@ -23,7 +23,7 @@ public class US012_User_Edit_Last_Updated extends POManager {
                 .clickBenutzerBtn();
         getBenutzerPage()
                 .clickFilter();
-        String btnStichwortFilter = "Selim";
+        String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));

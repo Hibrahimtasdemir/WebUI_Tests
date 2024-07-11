@@ -4,12 +4,14 @@ import CommonMethods.pagefactory.Base;
 import CommonMethods.utils.BrowserUtils;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.testng.Assert;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static CommonMethods.pagefactory.Annotations.driver;
 
@@ -37,7 +39,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//div[@id='detailsContainer']")
     private List<WebElement> breadcrumbControlElement;
 
-    @FindBy(css = ".ms-Callout-main")
+    @FindBy(xpath = "(//div[contains(@class, 'ms-Callout')])[2]")
     private WebElement listeOptionMenu;
 
     @FindBy(xpath = "(//button[@role='menuitem'])[2]")
@@ -49,7 +51,7 @@ public class BenutzerPage extends Base {
     private WebElement userButtonListe2;
 
     public List<WebElement> getList() {
-      //  BrowserUtils.takeScreenshot("Kompakte");
+        //  BrowserUtils.takeScreenshot("Kompakte");
         return list;
     }
 
@@ -67,7 +69,7 @@ public class BenutzerPage extends Base {
     private WebElement btnDropDownBenutzer;
 
     // Filter
-    @FindBy(xpath = "//button[@aria-label='Filter']")
+    @FindBy(xpath = "//i[contains(text(),'\uE71C')]") ////button[@aria-label='Filter']
     private WebElement btnFilter;
 
     //Status
@@ -173,11 +175,9 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "(//button[@data-is-focusable='false'])[2]")
     WebElement btnFalse;
 
-    @FindBy(css = ".ms-Panel-contentInner")
-    private WebElement benutzerEditPanel;
     @FindBy(css = ".listWrapper")
-    private WebElement zuweisungenEditPanel;
-    @FindBy(xpath = "//button[@name='Gruppen']")
+    private WebElement benutzerEditPanel;
+    @FindBy(xpath = "//span[text()='Gruppen']")
     private WebElement btnGruppen;
     @FindBy(xpath = "(//button[@data-testid='membershipEditButton'])[1]")
     private WebElement btnEditGruppen;
@@ -204,7 +204,8 @@ public class BenutzerPage extends Base {
     private WebElement checkBoxMeinBereich;
     @FindBy(xpath = "//i[@data-icon-name='info']")
     private WebElement btnInfo;
-    @FindBy(xpath = "//span[contains(@class,'iDContentTextId')]") ////span[contains(@class,'iDContentTextId')]  //span[text()='Interne ID']
+    @FindBy(xpath = "//span[contains(@class,'iDContentTextId')]")
+    ////span[contains(@class,'iDContentTextId')]  //span[text()='Interne ID']
     private WebElement internalIdElement;
     @FindBy(xpath = "(//i[@data-icon-name='copy'])[1]")
     private WebElement coppyButton;
@@ -325,7 +326,7 @@ public class BenutzerPage extends Base {
     private WebElement btnFunktionenSuchen;
     @FindBy(xpath = "(//i[@data-icon-name='Clear'])[2]")
     private WebElement clearSuchennBox;
-    @FindBy(xpath = "//div[@role='radio']")
+    @FindBy(xpath = "//span[contains(text(),'Selim.Durmus')]")////div[@data-automationid='ListCell'
     private WebElement firstCheckBox;
     @FindBy(xpath = "//button[@aria-checked='true']")
     private WebElement btnModuleTrue;
@@ -333,19 +334,17 @@ public class BenutzerPage extends Base {
     private WebElement btnModuleFalse;
 
 
-
-
     public void clickButtonAktiveModule() {
-            try {
-                btnModuleFalse.click();
-                BrowserUtils.waitFor(driver, btnModuleTrue, 2, "aria-checked", "true");
-                System.out.println("Button is now true. Continuing with other actions.");
-            } catch (Exception e) {
-                System.out.println("Button could not be set to true. Trying again.");
-                btnModuleFalse.click();
-                BrowserUtils.waitFor(driver, btnModuleTrue, 2, "aria-checked", "true");
-                System.out.println("Button is now true. Continuing with other actions.");
-            }
+        try {
+            btnModuleFalse.click();
+            BrowserUtils.waitFor(driver, btnModuleTrue, 2, "aria-checked", "true");
+            System.out.println("Button is now true. Continuing with other actions.");
+        } catch (Exception e) {
+            System.out.println("Button could not be set to true. Trying again.");
+            btnModuleFalse.click();
+            BrowserUtils.waitFor(driver, btnModuleTrue, 2, "aria-checked", "true");
+            System.out.println("Button is now true. Continuing with other actions.");
+        }
     }
 
 
@@ -353,6 +352,7 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
         firstCheckBox.click();
     }
+
     public void openBrowser(String url) {
         driver.get(url);
         BrowserUtils.waitFor(4);
@@ -374,6 +374,7 @@ public class BenutzerPage extends Base {
             return true;
         }
     }
+
     public boolean isBreadcrumbDisplayed() {
 //        BrowserUtils.waitForVisibility(sideBarControlElement,10);
         BrowserUtils.waitFor(2);
@@ -429,11 +430,11 @@ public class BenutzerPage extends Base {
          */
 
     }
-    public void verifyDatePicker(){
+
+    public void verifyDatePicker() {
         BrowserUtils.waitFor(2);
         Assert.assertTrue(datePicker.isEnabled());
     }
-
 
 
     public void writeSearchText(String searchText) {
@@ -472,7 +473,7 @@ public class BenutzerPage extends Base {
     }
 
     public WebElement getUserListBtn() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(5);
         userListBtn.click();
         return userListBtn;
     }
@@ -496,7 +497,7 @@ public class BenutzerPage extends Base {
     }
 
     public void clickFilter() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(4);
         btnFilter.click();
     }
 
@@ -507,19 +508,17 @@ public class BenutzerPage extends Base {
         btnSubMenuZugewiesen.click();
         BrowserUtils.waitFor(4);
         btnSubMenuZugewiesen1.click();
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         btnSubMenuLoschen.click();
-        BrowserUtils.waitFor(3);
+        BrowserUtils.waitFor(2);
         btnSubMenuOffen.click();
 
     }
 
     public void getClickFilterText(String searchText) {
 
-        btnStichwortFilter.click();
         BrowserUtils.waitFor(2);
         btnStichwortFilter.sendKeys(searchText);
-        BrowserUtils.waitFor(5);
 
     }
 
@@ -540,7 +539,6 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(5);
 
     }
-
 
 
     private List<WebElement> getAnzeigenameSuchErgebniss() {
@@ -596,47 +594,55 @@ public class BenutzerPage extends Base {
         }
     }
 
-   public void clickBtnCheckMark() {
+    public void clickBtnCheckMark() {
         BrowserUtils.waitFor(3);
         areaBenutzerPage.click();
         BrowserUtils.waitFor(2);
         clickErsteUserName.click();
-        BrowserUtils.waitFor(3);
+        //BrowserUtils.waitFor(3);
         //btnCheckMark.click();
     }
 
     public void clickBtnBearbeiten() {
-        btnBearbeiten.click();
         BrowserUtils.waitFor(2);
+        btnBearbeiten.click();
+
     }
 
     public void clickBtnFunktionen() {
-        btnFunktionen.click();
         BrowserUtils.waitFor(2);
+        btnFunktionen.click();
+
     }
 
     public void clickBtn220Lesen() {
+        BrowserUtils.waitFor(2);
         btn220Lesen.click();
-        BrowserUtils.waitFor(4);
+
     }
+
     public void clickBtn104AktenPlan() {
+        BrowserUtils.waitFor(2);
         btn104AktenPlan.click();
-        BrowserUtils.waitFor(4);
+
     }
+
     public void clickBtn220Mitarbeit() {
+        BrowserUtils.waitFor(2);
         btn220Mitarbeit.click();
-        BrowserUtils.waitFor(4);
+
     }
 
 
     public void clickBtnEdit() {
+        BrowserUtils.waitFor(2);
         btnEdit.click();
-        BrowserUtils.waitFor(4);
     }
 
     public void getBtnListBox() {
-        btnListBox.click();
         BrowserUtils.waitFor(2);
+        btnListBox.click();
+
     }
 
     public boolean getBtnDropDownList(String[] expectedValues) {
@@ -658,33 +664,33 @@ public class BenutzerPage extends Base {
     }
 
     public void clickBtnAbbrechen() {
-        btnAbbrechen.click();
         BrowserUtils.waitFor(2);
+        btnAbbrechen.click();
     }
 
     public void clickBtnLöschen() {
+        BrowserUtils.waitFor(2);
         btnLöschen.click();
-        BrowserUtils.waitFor(2);
     }
+
     public void getBtnUserLöschen() {
-        btnUserLöschen.click();
         BrowserUtils.waitFor(2);
+        btnUserLöschen.click();
     }
-    public void btnFunktionenSuchen(){
+
+    public void btnFunktionenSuchen() {
         BrowserUtils.waitFor(2);
         btnFunktionenSuchen.click();
-
-
     }
 
     public void clickBtnAbbrechen1() {
-        btnAbbrechen1.click();
         BrowserUtils.waitFor(2);
+        btnAbbrechen1.click();
     }
 
     public void clickBtnVerwerfen() {
-        btnVerwerfen.click();
         BrowserUtils.waitFor(2);
+        btnVerwerfen.click();
     }
 
     @FindBy(css = ".ms-List-page")
@@ -702,28 +708,24 @@ public class BenutzerPage extends Base {
         return benutzerEditPanel;
     }
 
-    public WebElement getZuweisungenEditPanel() {
-        return zuweisungenEditPanel;
-    }
-
     public void clickBtnGruppen() {
-        btnGruppen.click();
         BrowserUtils.waitFor(2);
+        btnGruppen.click();
     }
 
     public void clickBtnEditGruppen() {
-        btnEditGruppen.click();
         BrowserUtils.waitFor(2);
+        btnEditGruppen.click();
     }
 
     public void clickBtnLöschenGruppen() {
-        btnLöschenGruppen.click();
         BrowserUtils.waitFor(2);
+        btnLöschenGruppen.click();
     }
 
     public void clickBtnModule() {
-        btnModule.click();
         BrowserUtils.waitFor(2);
+        btnModule.click();
     }
 
 
@@ -841,7 +843,7 @@ public class BenutzerPage extends Base {
     public void clickCopyButton() {
         coppyButton.click();
         System.out.println("coppyButton" + coppyButton);
-        System.out.println("ID"+internalIdElement);
+        System.out.println("ID" + internalIdElement);
 
     }
 
@@ -869,8 +871,8 @@ public class BenutzerPage extends Base {
         neueGruppen.sendKeys("999 Lesen");
         addNeueGruppen.click();
         btnUbernehmen.click();
+        BrowserUtils.waitFor(2);
         btnSpeichern.click();
-        BrowserUtils.waitFor(4);
     }
 
     public void sendGruppenDelete() {
@@ -952,25 +954,26 @@ public class BenutzerPage extends Base {
     public void testMenuWidth() {
         Actions action = new Actions(driver);
         BrowserUtils.waitFor(2);
-        action.dragAndDropBy(elementPageScroll, 500,0).perform();
+        action.dragAndDropBy(elementPageScroll, 500, 0).perform();
         BrowserUtils.waitFor(2);
-        action.dragAndDropBy(elementPageNewScroll, -400,0).perform();
+        action.dragAndDropBy(elementPageNewScroll, -400, 0).perform();
         BrowserUtils.waitFor(2);
     }
 
-    public void getClickAnzeigeName(){
+    public void getClickAnzeigeName() {
         clickAnzeigeName.click();
         BrowserUtils.waitFor(2);
     }
 
 
-    public void getElementAbsteigendSortieren(){
+    public void getElementAbsteigendSortieren() {
         BrowserUtils.waitFor(2);
 
         absteigendSortieren.click();
         BrowserUtils.waitFor(2);
     }
-    public void getElementAufsteigendSortieren(){
+
+    public void getElementAufsteigendSortieren() {
         clickAnzeigeName.click();
         BrowserUtils.waitFor(2);
 
@@ -978,7 +981,8 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
 
     }
-    public void getClickNachStichWortSuchen(){
+
+    public void getClickNachStichWortSuchen() {
         clickNachStichWortSuchen.click();
         BrowserUtils.waitFor(2);
         clickNachStichWortSuchen.sendKeys("123@123.de");
@@ -986,7 +990,7 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
     }
 
-    public void  selectBenutzerFunktionen(String AddUser){
+    public void selectBenutzerFunktionen(String AddUser) {
         addUserFunktionenInput.sendKeys(AddUser);
         BrowserUtils.waitForVisibility(userNameFunktionenVerify, 8);
         clickOnUser.click();
@@ -994,7 +998,8 @@ public class BenutzerPage extends Base {
         btnUbernehmen.click();
         BrowserUtils.waitFor(4);
     }
-    public void  selectBenutzerGruppen(String AddUser) {
+
+    public void selectBenutzerGruppen(String AddUser) {
         addUserFunktionenInput.sendKeys(AddUser);
         BrowserUtils.waitForVisibility(userNameGruppenVerify, 8);
         clickOnUser.click();
@@ -1002,7 +1007,8 @@ public class BenutzerPage extends Base {
         btnUbernehmen.click();
         BrowserUtils.waitFor(2);
     }
-    public void selectOnFunktionen(){
+
+    public void selectOnFunktionen() {
         BrowserUtils.waitFor(2);
         clickOnFunktionen.click();
         btnLöschen.click();
@@ -1010,7 +1016,8 @@ public class BenutzerPage extends Base {
         btnSpeichern.click();
         BrowserUtils.waitFor(2);
     }
-    public void selectOnGruppen(){
+
+    public void selectOnGruppen() {
         BrowserUtils.waitFor(2);
         clickOnGruppen.click();
         btnGruppenLöschen.click();
@@ -1018,7 +1025,6 @@ public class BenutzerPage extends Base {
         btnSpeichern.click();
         BrowserUtils.waitFor(2);
     }
-
 
 
     public String getClipboardText() {
@@ -1029,29 +1035,8 @@ public class BenutzerPage extends Base {
 
         return false;
     }
-    /*public void selectBenutzerFunktionen(String AddUser){
-        clickFunktionenSuchen.click();
-        addUserInput.sendKeys(AddUser);
-        BrowserUtils.waitForVisibility(userNameVerify, 8);
 
-    }
-
-     */
-
-   /* public void verifyAnyResult() {
-        boolean isDisabled = !anyResult.isEnabled();
-        if (isDisabled) {
-            System.out.println("button is Enabled");
-        } else {
-            System.out.println("button is Disabled");
-        }
-
-    }
-
-    */
-
-
-    public void  selectMultiBenutzerAdd(String AddUser1, String AddUser2) {
+    public void selectMultiBenutzerAdd(String AddUser1, String AddUser2) {
         addMultiUserFunktionenInput.sendKeys(AddUser1);
         BrowserUtils.waitForVisibility(userNameAdd1Verify, 6);
         clickOnUser.click();
@@ -1063,22 +1048,24 @@ public class BenutzerPage extends Base {
         clickOnUser1.click();
 
     }
+
     public void setGultigkeitArea() {
         BrowserUtils.waitFor(2);
         BrowserUtils.clickWithJS(gültigkeitArea);
     }
+
     public boolean getListOfAll(String[] expectedValues) {
         BrowserUtils.waitFor(2);
 
         for (String expectedValue : expectedValues) {
             boolean found = false;
-            for (WebElement option : listOfTimeAssignments){
-                if (option.getText().equals(expectedValue)){
+            for (WebElement option : listOfTimeAssignments) {
+                if (option.getText().equals(expectedValue)) {
                     found = true;
                     break;
                 }
             }
-            if (!found){
+            if (!found) {
                 return false;
             }
         }
@@ -1091,13 +1078,15 @@ public class BenutzerPage extends Base {
 
         return unbeschranktGultig;
     }
-    public void setBenutzerDefiniert(){
+
+    public void setBenutzerDefiniert() {
         BrowserUtils.waitFor(2);
 
         benutzerDefiniert.click();
     }
-    public WebElement getDatePickerControl(){
-    return datePickerControl;
+
+    public WebElement getDatePickerControl() {
+        return datePickerControl;
     }
 
     public void setAktuelleWoche() {
@@ -1109,18 +1098,22 @@ public class BenutzerPage extends Base {
 
         return btnUbernehmen;
     }
-    public void setAktuellerMonat(){
+
+    public void setAktuellerMonat() {
         BrowserUtils.waitFor(2);
         aktuellerMonat.click();
     }
-    public void setNächsteWoche(){
+
+    public void setNächsteWoche() {
         BrowserUtils.waitFor(2);
         nächsteWoche.click();
     }
-    public void setNächsterMonat(){
+
+    public void setNächsterMonat() {
         BrowserUtils.waitFor(2);
         nächsterMonat.click();
     }
+
     public WebElement getFunctionUserAddPanel() {
 
         return functionUserAddPanel;
@@ -1131,16 +1124,19 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
         Assert.assertTrue(btnUbernehmen().isEnabled());
     }
-    public void clickSpeichernButton(){
+
+    public void clickSpeichernButton() {
         BrowserUtils.waitFor(4);
         btnSpeichern.click();
     }
+
     public WebElement getTotalZuweisung() {
         BrowserUtils.waitFor(4);
         System.out.println(totalZuweisung.getText());
         return totalZuweisung;
     }
-    public void clickFunktionenSuchen(String text){
+
+    public void clickFunktionenSuchen(String text) {
         BrowserUtils.waitFor(2);
         //clickFunktionenSuchen.click();
         clickFunktionenSuchen.sendKeys("Bechtle Administration");
@@ -1159,15 +1155,18 @@ public class BenutzerPage extends Base {
         btnUserLöschen.click();
 
     }
-    public void addNeueGruppen(){
+
+    public void addNeueGruppen() {
         addNeueGruppen.click();
         BrowserUtils.waitFor(2);
     }
-    public void clickGruppenRolle(){
+
+    public void clickGruppenRolle() {
         clickGruppenRolle.click();
         BrowserUtils.waitFor(2);
     }
-    public void clickGruppenSuchen(String text){
+
+    public void clickGruppenSuchen(String text) {
         BrowserUtils.waitFor(2);
         clickGruppenSuchen.click();
         clickGruppenSuchen.sendKeys("999test");
@@ -1178,7 +1177,8 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
         btnSpeichern.click();
     }
-    public void clickFunktionenDelete(String text){
+
+    public void clickFunktionenDelete(String text) {
         BrowserUtils.waitFor(2);
         clickFunktionenSuchen.click();
         clickFunktionenSuchen.sendKeys("220 Prüfer");
@@ -1189,8 +1189,13 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
         btnSpeichern.click();
     }
-
+    public void clickBtnUbernehmen(){
+        BrowserUtils.waitFor(2);
+        btnUbernehmen.click();
+    }
 }
+
+
 
 
 

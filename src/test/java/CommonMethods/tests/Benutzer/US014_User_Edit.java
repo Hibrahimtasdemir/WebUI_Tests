@@ -23,7 +23,7 @@ public class US014_User_Edit extends POManager {
                 .clickBenutzerBtn();
         getBenutzerPage()
                 .clickFilter();
-        String btnStichwortFilter = "Selim";
+        String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));

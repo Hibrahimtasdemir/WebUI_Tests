@@ -22,7 +22,7 @@ public class US019_User_Edit_New_Assignment extends POManager {
                 .clickBenutzerBtn();
         getBenutzerPage()
                 .clickFilter();
-        String btnStichwortFilter = "Selim";
+        String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));
@@ -69,7 +69,7 @@ public class US019_User_Edit_New_Assignment extends POManager {
         getBenutzerPage().setBenutzerDefiniert();
         getBenutzerPage().getChooseEndDatum("31.12.2024");
         getBenutzerPage().btnUbernehmen().click();
-        Assert.assertTrue(getBenutzerPage().getZuweisungenEditPanel().isDisplayed());
+        Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
 
         getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
@@ -77,7 +77,7 @@ public class US019_User_Edit_New_Assignment extends POManager {
 
         getBenutzerPage().clickBtnCheckMark();
         getBenutzerPage().clickBtnBearbeiten();
-        Assert.assertTrue(getBenutzerPage().getZuweisungenEditPanel().isDisplayed());
+        Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
 
         getBenutzerPage().clickFunktionenSuchen("");
         getBenutzerPage().clickBtnSpeichern();

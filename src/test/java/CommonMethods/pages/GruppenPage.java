@@ -146,6 +146,8 @@ public class GruppenPage extends Base {
     private WebElement addGroupInput;
     @FindBy(xpath = "//div[contains(text(),'100 Lesen')]")
     private WebElement groupNameVerify;
+    @FindBy(xpath = "//div[contains(text(),'100 Lesen')]")
+    private WebElement groupNameRemoveAssignment;
     @FindBy(xpath = "//div[contains(text(),'120 Lesen')]")
     private WebElement groupNameSecondVerify;
 
@@ -307,6 +309,20 @@ public class GruppenPage extends Base {
         }catch(NoSuchElementException | TimeoutException e){
             System.out.println("Group name " + searchGroup + "not found");
 
+        }
+    }
+    public void searchAssignmentForRemove(String searchGroup){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchGroup);
+        try{
+            if(groupNameRemoveAssignment.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Group name " + searchGroup + "not found");
+            }
+        }catch (NoSuchElementException | TimeoutException e){
+            System.out.println("Group name " + searchGroup + "not found");
         }
     }
 

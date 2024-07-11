@@ -18,10 +18,13 @@ public class US009_User_Edit_Groups extends POManager {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));
-        getBenutzerPage().writeSearchText("Benutzer");
-        getBenutzerPage().clickBenutzerBtn();
-        getBenutzerPage().clickFilter();
-        String btnStichwortFilter = "Selim";
+        getBenutzerPage()
+                .writeSearchText("Benutzer");
+        getBenutzerPage()
+                .clickBenutzerBtn();
+        getBenutzerPage()
+                .clickFilter();
+        String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));

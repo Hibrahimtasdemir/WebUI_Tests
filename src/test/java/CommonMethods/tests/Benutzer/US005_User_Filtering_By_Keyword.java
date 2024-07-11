@@ -24,7 +24,7 @@ public class US005_User_Filtering_By_Keyword extends POManager {
                 .clickBenutzerBtn();
         getBenutzerPage()
                 .clickFilter();
-        String btnStichwortFilter = "Selim";
+        String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));
@@ -32,7 +32,5 @@ public class US005_User_Filtering_By_Keyword extends POManager {
         getBenutzerPage().
                 getFilterErgebnis();
         Assert.assertTrue(getBenutzerPage().getUserMainPage().isDisplayed());
-
-
     }
 }

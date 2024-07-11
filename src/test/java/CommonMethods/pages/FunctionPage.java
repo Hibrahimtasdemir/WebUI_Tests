@@ -3,6 +3,7 @@ package CommonMethods.pages;
 import CommonMethods.pagefactory.Base;
 import CommonMethods.utils.BrowserUtils;
 import io.qameta.allure.Step;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.Browser;
@@ -10,6 +11,7 @@ import org.openqa.selenium.support.FindBy;
 import org.testng.Assert;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static CommonMethods.pagefactory.Annotations.driver;
 
@@ -93,6 +95,15 @@ public class FunctionPage extends Base {
     private WebElement nächsterMonat;
     @FindBy(xpath = "//div[contains(text(),'Ibrahim.Tasdemir')]")
     private WebElement userNameVerify;
+
+    public WebElement getClickOn104() {
+        BrowserUtils.waitFor(2);
+        clickOn104.click();
+        return clickOn104;
+    }
+
+    @FindBy(xpath = "//div[contains(text(),'104')]")
+    private WebElement clickOn104;
     @FindBy(css = ".ms-Dropdown")
     private WebElement gultigkeitArea;
     @FindBy(css = ".ms-Suggestions-itemButton")
@@ -227,7 +238,6 @@ public class FunctionPage extends Base {
     /**
      * User click Fullscreen button
      */
-    @Step("User clicks Full Screen Button")
     public void function_Fullscreen_Button() {
         BrowserUtils.waitFor(2);
         btnFullScreen.click();
@@ -335,8 +345,47 @@ public class FunctionPage extends Base {
     }
 
     public void setFilterIcon() {
-        BrowserUtils.waitFor(15);
+        BrowserUtils.waitFor(10);
         filterIcon.click();
+    }
+    /*public void searchAssignmentField(String searchGroup){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchGroup);
+        try {
+            if (groupNameVerifyAssignment.isDisplayed()) {
+                buttonLöschenAssignment();
+            } else {
+                System.out.println("Group name " + searchGroup + "not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Group name " + searchGroup + "not found");
+
+        }
+    }*/
+    @FindBy(xpath = "(//button[@title='Löschen'])[2]")
+    private WebElement btnLoschenAssignment;
+    public void buttonLöschenAssignment(){
+        BrowserUtils.waitFor(5);
+        Actions action = new Actions(driver);
+        action.click(btnLoschenAssignment).build().perform();
+    }
+    @FindBy(xpath = "(//div[contains(text(),'Ibrahim.Tasdemir')])[1]")
+    private WebElement functionUserVerify;
+    public void löschenFunctionUser(String searchUser){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchUser);
+        try{
+            if(functionUserVerify.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Function User " + searchUser + "not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Function User " + searchUser + "not found");
+        }
+
     }
 
     public void keywordFilter(char keyword){
