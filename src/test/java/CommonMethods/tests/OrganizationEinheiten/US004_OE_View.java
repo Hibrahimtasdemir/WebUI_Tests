@@ -16,7 +16,7 @@ public class US004_OE_View extends POManager {
     @Test
     @Description("22997 OE View")
     @Severity(SeverityLevel.MINOR)
-    public void TC_01_OE_View() {
+    public void OE_View() {
         logger.info("Starting test case TC_01_OE_View");
 
         try {
@@ -27,7 +27,7 @@ public class US004_OE_View extends POManager {
             getOrganizationseinheiten().writeSearchText("Organisationseinheiten");
 
             logger.debug("Clicking OE button");
-            getOrganizationseinheiten().clickOE_Btn();
+            getOrganizationseinheiten().click_OE_Btn();
 
             Assert.assertTrue(getOrganizationseinheiten().getListOfOE().isDisplayed(), "List of OE is not displayed");
             logger.info("List of OE is displayed successfully");

@@ -13,7 +13,7 @@ public class US002_Groups_Delete_Group extends POManager {
     @Test
     @Description  ("23059 Groups_Delete_Group")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC001_Groups_Delete_Group(){
+    public void GruppenPage_Delete_Group(){
         getGruppenPage().openBrowser(Config.getProperty("url"));
         getGruppenPage().writeSearchText("Gruppen");
         getGruppenPage().clickGruppenBtn();

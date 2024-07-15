@@ -13,7 +13,7 @@ public class US016_User_Content_Display_Name extends POManager {
     @Description("23267 User Content Display Name")
     @Severity(SeverityLevel.NORMAL)
 
-    public void TC001_User_Content_Display_Name() {
+    public void BenutzerPage_User_Content_Display_Name() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

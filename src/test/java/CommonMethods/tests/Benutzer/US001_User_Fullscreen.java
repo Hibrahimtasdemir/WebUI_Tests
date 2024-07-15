@@ -8,7 +8,7 @@ import org.testng.annotations.Test;
 public class US001_User_Fullscreen extends POManager {
 
     @Test(description = "Test to verify showing fullscreen of user page")
-    public void TC001_User_FullScreen() {
+    public void BenutzerPage_User_FullScreen() {
 
         getBenutzerPage().openBrowser(Config.getProperty("url"));
         getBenutzerPage().writeSearchText("Benutzer");

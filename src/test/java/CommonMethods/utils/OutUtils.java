@@ -82,7 +82,7 @@ public class OutUtils {
 
         ExtentReports extent = new ExtentReports();
         extent.attachReporter(reporter);
-        extent.setSystemInfo("Tester", "Halil Ibrahim TASDEMIR");
+        extent.setSystemInfo("Software Automation Tester", "Halil Ibrahim TASDEMIR");
 
         return extent;
     }

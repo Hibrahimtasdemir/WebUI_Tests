@@ -11,7 +11,7 @@ public class US013_Function_Content_View extends POManager {
 
     @Test(description = "23303 Function_Content_View" )
     @Severity(SeverityLevel.CRITICAL)
-    public void TC_001_Function_Content_View(){
+    public void FunctionPage_Content_View(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));
         getFunctionPage().writeSearchText("Funktionen");

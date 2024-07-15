@@ -8,7 +8,7 @@ import org.testng.annotations.Test;
 public class US010_Function_Content_Organinizational_Filter extends POManager {
 
     @Test(description = "23298 Function_Content Organizational_Filter" )
-        public void TC_001_Function_Content_Organizational_Filter(){
+        public void FunctionPage_Content_Organizational_Filter(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));
         getFunctionPage().writeSearchText("Funktionen");

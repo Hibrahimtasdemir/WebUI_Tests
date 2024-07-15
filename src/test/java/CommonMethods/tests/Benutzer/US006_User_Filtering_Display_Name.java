@@ -14,7 +14,7 @@ public class US006_User_Filtering_Display_Name extends POManager {
     @Description("23037 User Filtering 'By Display Name'")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Filtering_By_Display_Name() {
+    public void BenutzerPage_User_Filtering_By_Display_Name() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

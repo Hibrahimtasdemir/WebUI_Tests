@@ -13,7 +13,7 @@ public class US018_User_Content_Groups extends POManager {
     @Description("23270 User Content Groups")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Content_Groups() {
+    public void BenutzerPage_User_Content_Groups() {
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));
         getBenutzerPage()

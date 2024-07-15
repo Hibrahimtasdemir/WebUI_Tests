@@ -15,7 +15,7 @@ public class US008_Function_Menu_Download extends POManager {
 
     @Test(description = "23290 Functions_Menu_Download")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC001_Menu_Download(){
+    public void FunctionPage_Menu_Download(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));
         getFunctionPage().writeSearchText("Funktionen");

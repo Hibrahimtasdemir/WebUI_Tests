@@ -14,7 +14,7 @@ public class US009_User_Edit_Groups extends POManager {
     @Description("23144 User Edit Groups")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Edit_Groups() {
+    public void BenutzerPage_User_Edit_Groups() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

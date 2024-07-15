@@ -14,16 +14,12 @@ public class US008_User_Edit_Functions extends POManager {
     @Description("23143 User Edit Functions")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Edit_Functions() {
+    public void BenutzerPage_User_Edit_Functions() {
 
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
-        getBenutzerPage()
-                .clickFilter();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage().clickFilter();
         String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
@@ -32,33 +28,20 @@ public class US008_User_Edit_Functions extends POManager {
         getBenutzerPage().clickFirstCheckBox();
         getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
-        getBenutzerPage().
-                clickBtnFunktionen();
-        getBenutzerPage()
-                .clickBtn220Mitarbeit();
-        getBenutzerPage()
-                .clickBtnEdit();
-        getBenutzerPage()
-                .verifyDialogBoxName();
-        //getBenutzerPage().getTextDialogBox();
-        getBenutzerPage()
-                .getBtnListBox();
+        getBenutzerPage().clickBtnFunktionen();
+        getBenutzerPage().clickBtn220Mitarbeit();
+        getBenutzerPage().clickBtnEdit();
+        getBenutzerPage().verifyDialogBoxName();
+        getBenutzerPage().getBtnListBox();
         String[] expectedValues ={"Unbeschränkt gültig","Benutzerdefiniert","Aktuelle Woche","Aktueller Monat","Nächste Woche","Nächster Monat"};
         Assert.assertTrue(getBenutzerPage().getBtnDropDownList(expectedValues),"One or more of the expected values are not available.");
-        getBenutzerPage().
-                getBtnListBox();
-        getBenutzerPage()
-                .clickBtnAbbrechen();
-        getBenutzerPage()
-                .clickBtn220Lesen();
-        getBenutzerPage()
-                .clickBtnLöschen();
-        getBenutzerPage()
-                .clickBtnAbbrechen1();
-        getBenutzerPage()
-                .verifyDialogBoxName();
-        getBenutzerPage()
-                .clickBtnVerwerfen();
+        getBenutzerPage().getBtnListBox();
+        getBenutzerPage().clickBtnAbbrechen();
+        getBenutzerPage().clickBtn220Lesen();
+        getBenutzerPage().clickBtnLöschen();
+        getBenutzerPage().clickBtnAbbrechen1();
+        getBenutzerPage().verifyDialogBoxName();
+        getBenutzerPage().clickBtnVerwerfen();
 
     }
 }

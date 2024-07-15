@@ -14,7 +14,7 @@ public class US005_User_Filtering_By_Keyword extends POManager {
     @Description("23023 User_Filtering 'By Keyword'")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Filtering_By_Keyword() {
+    public void BenutzerPage_User_Filtering_By_Keyword() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

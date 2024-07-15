@@ -15,7 +15,7 @@ public class US003_User_Breadcrumb_Navigation extends POManager {
     @Description("23096 User_Breadcrumb_Navigation")
     @Severity(SeverityLevel.MINOR)
 
-    public void TC001_User_Breadcrumb_Navigation() {
+    public void BenutzerPage_User_Breadcrumb_Navigation() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

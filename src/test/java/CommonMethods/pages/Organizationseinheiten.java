@@ -118,7 +118,7 @@ public class Organizationseinheiten extends Base {
         txtSearchbox.click();
         txtSearchbox.sendKeys(searchText);
     }
-    public void clickOE_Btn() {
+    public void click_OE_Btn() {
         BrowserUtils.waitFor(2);
         if (btnOrganisationsEinheiten.isEnabled()) {
             btnOrganisationsEinheiten.click();

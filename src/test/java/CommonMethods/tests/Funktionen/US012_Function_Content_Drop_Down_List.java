@@ -11,7 +11,7 @@ public class US012_Function_Content_Drop_Down_List extends POManager {
 
     @Test(description = "23323 Function_Content_Drop_Down_List" )
     @Severity(SeverityLevel.CRITICAL)
-    public void TC01_Function_Content_Drop_Down_List(){
+    public void FunctionPage_Content_Drop_Down_List(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));;
         getFunctionPage().writeSearchText("Funktionen");

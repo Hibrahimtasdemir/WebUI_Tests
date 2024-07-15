@@ -12,7 +12,7 @@ public class US003_Groups_Edit_Group_Add_Users extends POManager {
     @Test
     @Description("23056 Groups_Edit_Group_Add_Users")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC01_Group_Edit_Add_User(){
+    public void GruppenPage_Edit_Add_User(){
         getGruppenPage().openBrowser(Config.getProperty("url"));
         getGruppenPage().writeSearchText("Gruppen");
         getGruppenPage().clickGruppenBtn();

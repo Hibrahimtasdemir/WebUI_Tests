@@ -13,7 +13,7 @@ public class US013_User_Content_Last_Change extends POManager {
     @Description("23271 User Content Last Change")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Content_Last_Change() {
+    public void BenutzerPage_User_Content_Last_Change() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

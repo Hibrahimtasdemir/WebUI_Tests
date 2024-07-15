@@ -12,7 +12,7 @@ public class US007_User_Filtering_Last_Change extends POManager {
     @Description("23038 User_Filtering 'Last Change'")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Filtering_Last_Change() {
+    public void BenutzerPage_User_Filtering_Last_Change() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

@@ -11,7 +11,7 @@ public class US009_Function_Menu_Fullscreen extends POManager {
 
     @Test(description = "23294 Functions_Menu_Fullscreen)")
     @Severity(SeverityLevel.NORMAL)
-    public void TC_Function_Menu_Fullscreen(){
+    public void FunctionPage_Menu_Fullscreen(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));
         getFunctionPage().writeSearchText("Funktionen");

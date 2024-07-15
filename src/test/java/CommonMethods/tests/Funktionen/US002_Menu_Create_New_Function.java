@@ -12,7 +12,7 @@ public class US002_Menu_Create_New_Function extends POManager {
 
     @Test(description = "23048 Functions_Menu_Create new Function")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC001_Menu_New_Creation() {
+    public void FunctionPage_Menu_New_Creation() {
 
         getFunctionPage().openBrowser(Config.getProperty("url"));
         getFunctionPage().writeSearchText("Funktionen");

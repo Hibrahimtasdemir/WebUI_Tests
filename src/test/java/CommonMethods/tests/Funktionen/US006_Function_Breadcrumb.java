@@ -11,7 +11,7 @@ public class US006_Function_Breadcrumb extends POManager {
 
     @Test(description = "23296 Functions_Breadcrumb_Navigation")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC001_Breadcrumb_Navigation(){
+    public void FunctionPage_Breadcrumb_Navigation(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));;
         getFunctionPage().writeSearchText("Funktionen");

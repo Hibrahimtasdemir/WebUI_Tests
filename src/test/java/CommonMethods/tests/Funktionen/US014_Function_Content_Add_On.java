@@ -10,7 +10,7 @@ public class US014_Function_Content_Add_On extends POManager {
 
     @Test(description = "23301 Function_Content_Add_On" )
     @Severity(SeverityLevel.CRITICAL)
-    public void TC_001_Function_Content_Add_On(){
+    public void FunctionPage_Content_Add_On(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));;
         getFunctionPage().writeSearchText("Funktionen");

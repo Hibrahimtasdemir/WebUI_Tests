@@ -20,7 +20,7 @@ public class RollenPage extends Base {
     @FindBy(css = "#SearchBox17")
     private WebElement txtSearchbox;
 
-    @FindBy(xpath = "//div[@name='Rollen']")
+    @FindBy(css = ".highlighted.highlighted-211")
     private WebElement btnRollen;
 
     @FindBy(xpath = "(//div[@class='ms-TooltipHost root-288'])[8]")
@@ -42,7 +42,7 @@ public class RollenPage extends Base {
     @FindBy(css = ".navbarContent")
     private List<WebElement> sideBarControlElement;
 
-    @FindBy(xpath = "//div[contains(@class, 'ms-Callout-main')]")
+    @FindBy(xpath = "//ul[contains(@class, 'ms-ContextualMenu-list')]")
     private WebElement listeOptionMenu;
 
     @FindBy(xpath = "(//button[@role='menuitem'])[1]")
@@ -65,7 +65,7 @@ public class RollenPage extends Base {
 
 
     public List<WebElement> getList() {
-        BrowserUtils.takeScreenshot("Kompakte");
+       // BrowserUtils.takeScreenshot("Kompakte");
         return list;
     }
 
@@ -103,7 +103,7 @@ public class RollenPage extends Base {
         BrowserUtils.waitFor(2);
         if (btnRollen.isEnabled()) {
             btnRollen.click();
-            BrowserUtils.waitForVisibility(mainMenuBar, 4);
+            BrowserUtils.waitForVisibility(mainMenuBar, 5);
         }
     }
 
@@ -139,7 +139,7 @@ public class RollenPage extends Base {
     }
 
     public WebElement getUserListBtn() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(3);
         userListBtn.click();
         return userListBtn;
     }

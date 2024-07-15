@@ -11,7 +11,7 @@ public class US003_Function_Delete extends POManager {
 
     @Test(description = "23052 Functions_Delete_Functions")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC001_Function_Delete(){
+    public void FunctionPage_Function_Delete(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));
         getFunctionPage().writeSearchText("Funktionen");

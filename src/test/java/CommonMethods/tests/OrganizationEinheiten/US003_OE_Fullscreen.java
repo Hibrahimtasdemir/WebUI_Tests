@@ -12,11 +12,11 @@ public class US003_OE_Fullscreen extends POManager {
     @Test
     @Description("22995 OE Full Screen")
     @Severity(SeverityLevel.MINOR)
-    public void TC_01_OE_Tree_Expand(){
+    public void OE_Fullscreen(){
 
         getOrganizationseinheiten().openBrowser(Config.getProperty("url"));
         getOrganizationseinheiten().writeSearchText("Organisationseinheiten");
-        getOrganizationseinheiten().clickOE_Btn();
+        getOrganizationseinheiten().click_OE_Btn();
         Assert.assertTrue(getOrganizationseinheiten().getBlueRibbon().isDisplayed());
         Assert.assertTrue(getOrganizationseinheiten().getSideBar().isDisplayed());
         getOrganizationseinheiten().OE_Fullscreen_Button();

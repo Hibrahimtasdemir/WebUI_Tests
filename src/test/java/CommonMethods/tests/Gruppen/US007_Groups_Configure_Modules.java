@@ -12,7 +12,7 @@ public class US007_Groups_Configure_Modules extends POManager {
     @Test
     @Description("23069 Group Configure Modules: Inherited modules")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC01_Group_Configure_Module(){
+    public void GruppenPage_Configure_Module(){
 
         getGruppenPage().openBrowser(Config.getProperty("url"));
         getGruppenPage().writeSearchText("Gruppen");

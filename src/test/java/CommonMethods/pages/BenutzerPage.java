@@ -147,8 +147,10 @@ public class BenutzerPage extends Base {
     private WebElement btn220Mitarbeit;
 
     //Btn Funktionen
-    @FindBy(xpath = "//span[text()='Funktionen']")
+    @FindBy(xpath = "//button[@name='Funktionen']")
     private WebElement btnFunktionen;
+    @FindBy(xpath = "//button[@name='Gruppen']")
+    private WebElement btnGruppenForEdit;
     @FindBy(xpath = "(//button[@aria-label='Bearbeiten'])[2]")
     private WebElement btnEdit;
     @FindBy(xpath = "//div[@aria-haspopup='listbox']")
@@ -184,7 +186,6 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "(//button[@aria-label='Löschen'])[1]")
     private WebElement btnLöschenGruppen;
     @FindBy(xpath = "//button[@data-testid='defaultModulesToggle']")
-    //@FindBy(xpath = "//label[text()='Vererbte Moduleinstellungen aktiviert']")
     private WebElement btnSwitchModuleinstellungen;
     @FindBy(xpath = "//button[@data-testid='maverickActivateToggle']")
     private WebElement btnSwitchMaverick;
@@ -205,7 +206,6 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//i[@data-icon-name='info']")
     private WebElement btnInfo;
     @FindBy(xpath = "//span[contains(@class,'iDContentTextId')]")
-    ////span[contains(@class,'iDContentTextId')]  //span[text()='Interne ID']
     private WebElement internalIdElement;
     @FindBy(xpath = "(//i[@data-icon-name='copy'])[1]")
     private WebElement coppyButton;
@@ -245,7 +245,7 @@ public class BenutzerPage extends Base {
     private WebElement verifyAbfsteigendSortieren;
     @FindBy(xpath = "(//i[@data-icon-name='MoreVertical'])[1]")
     private WebElement clickAktionen;
-    @FindBy(xpath = "(//div[@class='ms-List-cell'])[1]")
+    @FindBy(xpath = "//span[contains(text(),'Selim.Durmus')]")
     private WebElement clickErsteUserName;
     @FindBy(xpath = "(//span[text()='Bearbeiten'])[2]")
     private WebElement verifyBtnBearbeiten;
@@ -254,7 +254,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//div[@id='detailsContainer']")
     private WebElement userMainPage;
     @FindBy(xpath = "(//div[@data-automationid='ColumnsHeaderColumn'])[3]")
-    private WebElement elementPageScroll; //div[contains(@class,'ms-DetailsHeader')])[16]
+    private WebElement elementPageScroll;
     @FindBy(xpath = "(//div[@data-automationid='ColumnsHeaderColumn'])[5]")
     private WebElement elementPageNewScroll;
     @FindBy(xpath = "//span[text()='Anzeigename']")
@@ -281,12 +281,7 @@ public class BenutzerPage extends Base {
     private WebElement anyResult;
     @FindBy(xpath = "//input[@aria-haspopup='listbox']")
     private WebElement addMultiUserFunktionenInput;
-    @FindBy(xpath = "//div[text()='999 Prüfer']")
-    private WebElement userNameAdd2Verify;
-    @FindBy(xpath = "//div[text()='Bechtle Administration']")
-    private WebElement clickOnUser1;
-    @FindBy(xpath = "//div[text()='Bechtle Administration']")
-    private WebElement userNameAdd1Verify;
+
     @FindBy(css = ".ms-Dropdown")
     private WebElement gültigkeitArea;
     @FindBy(xpath = ".//button[@role='option']")
@@ -517,7 +512,7 @@ public class BenutzerPage extends Base {
 
     public void getClickFilterText(String searchText) {
 
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(1);
         btnStichwortFilter.sendKeys(searchText);
 
     }
@@ -595,12 +590,9 @@ public class BenutzerPage extends Base {
     }
 
     public void clickBtnCheckMark() {
-        BrowserUtils.waitFor(3);
-        areaBenutzerPage.click();
         BrowserUtils.waitFor(2);
         clickErsteUserName.click();
-        //BrowserUtils.waitFor(3);
-        //btnCheckMark.click();
+
     }
 
     public void clickBtnBearbeiten() {
@@ -613,6 +605,10 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
         btnFunktionen.click();
 
+    }
+    public void clickBtnGruppenForEdit(){
+        BrowserUtils.waitFor(3);
+        btnGruppenForEdit.click();
     }
 
     public void clickBtn220Lesen() {
@@ -1037,16 +1033,65 @@ public class BenutzerPage extends Base {
     }
 
     public void selectMultiBenutzerAdd(String AddUser1, String AddUser2) {
+        BrowserUtils.waitFor(2);
         addMultiUserFunktionenInput.sendKeys(AddUser1);
-        BrowserUtils.waitForVisibility(userNameAdd1Verify, 6);
+
         clickOnUser.click();
         BrowserUtils.waitFor(2);
-
-
         addMultiUserFunktionenInput.sendKeys(AddUser2);
-        BrowserUtils.waitForVisibility(userNameAdd2Verify, 6);
-        clickOnUser1.click();
+        BrowserUtils.waitFor(2);
+        clickOnUser.click();
 
+    }
+    @FindBy(xpath = "//button[@title='Löschen']")
+    private WebElement btnLoschenAssignment;
+    public void buttonLöschenAssignment(){
+        BrowserUtils.waitFor(3);
+        Actions action = new Actions(driver);
+        action.click(btnLoschenAssignment).build().perform();
+    }
+    @FindBy(xpath = "(//input[contains(@class,'ms-SearchBox-field')])[2]")
+    private WebElement searchAssignment;
+    @FindBy(xpath = "//input[@value='Bechtle Administration']")
+    private WebElement functionUserVerify;
+    public void löschenFunctionUser(String searchUser){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchUser);
+        try{
+            if(functionUserVerify.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Function User " + searchUser + "not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Function User " + searchUser + "not found");
+        }
+
+    }
+    @FindBy(xpath = "//input[@value='999 Prüfer']")
+    private WebElement functionUserVerify2;
+    public void löschenFunctionUser2(String searchUser){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchUser);
+        try{
+            if(functionUserVerify2.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Function User " + searchUser + "not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Function User " + searchUser + "not found");
+        }
+
+    }
+    @FindBy(xpath = "(//i[@data-icon-name='Clear'])[2]")
+    private  WebElement clearSearchBox;
+    public void clearSearchBox(){
+        BrowserUtils.waitFor(3);
+        Actions action = new Actions(driver);
+        action.click(clearSearchBox).build().perform();
     }
 
     public void setGultigkeitArea() {

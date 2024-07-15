@@ -61,9 +61,9 @@ public class FunctionPage extends Base {
     private WebElement functionCheckBox;
     @FindBy(xpath = "(//div[@role='radio'])[2]")
     private WebElement functionCheckBoxForRemove;
-    @FindBy(xpath = "(//div[@role='radio'])[7]")
+    @FindBy(xpath = "(//div[@role='radio'])[3]")
     private WebElement functionCheckBoxForDropdown;
-    @FindBy(xpath = "(//i[@data-icon-name='MoreVertical'])[7]")
+    @FindBy(xpath = "(//i[@data-icon-name='MoreVertical'])[3]")
     private WebElement functionDropdown;
     @FindBy(xpath = "//button[@title='Löschen']")
     private WebElement btnLoschen;
@@ -97,7 +97,7 @@ public class FunctionPage extends Base {
     private WebElement userNameVerify;
 
     public WebElement getClickOn104() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(5);
         clickOn104.click();
         return clickOn104;
     }
@@ -366,11 +366,11 @@ public class FunctionPage extends Base {
     @FindBy(xpath = "(//button[@title='Löschen'])[2]")
     private WebElement btnLoschenAssignment;
     public void buttonLöschenAssignment(){
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(3);
         Actions action = new Actions(driver);
         action.click(btnLoschenAssignment).build().perform();
     }
-    @FindBy(xpath = "(//div[contains(text(),'Ibrahim.Tasdemir')])[1]")
+    @FindBy(xpath = "//div[contains(text(),'Ibrahim.Tasdemir')]")
     private WebElement functionUserVerify;
     public void löschenFunctionUser(String searchUser){
         BrowserUtils.waitFor(2);
@@ -387,6 +387,8 @@ public class FunctionPage extends Base {
         }
 
     }
+
+
 
     public void keywordFilter(char keyword){
         BrowserUtils.waitFor(2);

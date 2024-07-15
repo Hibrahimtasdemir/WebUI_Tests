@@ -13,7 +13,7 @@ public class US012_User_Edit_Last_Updated extends POManager {
     @Description("23145 User Edit Last Updated")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Edit_Last_Updated() {
+    public void BenutzerPage_User_Edit_Last_Updated() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

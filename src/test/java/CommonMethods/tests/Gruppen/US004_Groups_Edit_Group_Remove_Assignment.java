@@ -11,7 +11,7 @@ public class US004_Groups_Edit_Group_Remove_Assignment extends POManager {
     @Test
     @Description("23058 Groups_Edit_Group_Remove_Assignment")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC01_Group_Edit_Group_Remove_Assignment(){
+    public void GruppenPage_Edit_Group_Remove_Assignment(){
 
         getGruppenPage().openBrowser(Config.getProperty("url"));
         getGruppenPage().writeSearchText("Gruppen");

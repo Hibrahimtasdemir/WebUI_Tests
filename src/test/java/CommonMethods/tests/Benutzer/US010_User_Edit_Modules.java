@@ -13,7 +13,7 @@ public class US010_User_Edit_Modules extends POManager {
     @Description("23150 User Edit Modules")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Edit_Modules() {
+    public void BenutzerPage_User_Edit_Modules() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));
@@ -38,7 +38,7 @@ public class US010_User_Edit_Modules extends POManager {
         getBenutzerPage().clickBtnModuleSpeichern();
         getBenutzerPage().getPopUpMessage();
         getBenutzerPage().clickBtnCheckMark();
-        getBenutzerPage().clickBtnBearbeiten();
+      //  getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
     }
 }

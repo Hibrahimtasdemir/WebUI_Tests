@@ -11,7 +11,7 @@ public class US011_Function_Content_Role_Filter extends POManager {
 
     @Test(description = "23299 Function_Content_Role_Filter" )
     @Severity(SeverityLevel.NORMAL)
-    public void TC_001_Function_Content_Organizational_Filter(){
+    public void FunctionPage_Content_Organizational_Filter(){
 
         getFunctionPage().openBrowser(Config.getProperty("url"));;
         getFunctionPage().writeSearchText("Funktionen");

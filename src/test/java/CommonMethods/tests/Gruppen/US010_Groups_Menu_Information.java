@@ -12,7 +12,7 @@ public class US010_Groups_Menu_Information extends POManager {
     @Test
     @Description("23338 Groups_Menu_Information")
     @Severity(SeverityLevel.NORMAL)
-    public void TC01_Groups_Menu_Information(){
+    public void GruppenPage_Menu_Information(){
         getGruppenPage().openBrowser(Config.getProperty("url"));
         getGruppenPage().writeSearchText("Gruppen");
         getGruppenPage().clickGruppenBtn();

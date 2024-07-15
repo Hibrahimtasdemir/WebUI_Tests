@@ -12,10 +12,10 @@ public class US002_OE_Breadcrumb_Navigation extends POManager {
     @Test
     @Description("22993 OE Breadcrumb Navigation")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC001_OE_Breadcrumb_Navigation(){
+    public void OE_Breadcrumb_Navigation(){
         getOrganizationseinheiten().openBrowser(Config.getProperty("url"));
         getOrganizationseinheiten().writeSearchText("Organisationseinheiten");
-        getOrganizationseinheiten().clickOE_Btn();
+        getOrganizationseinheiten().click_OE_Btn();
         getOrganizationseinheiten().setBreadcrumbIcon();
         String actualStruktur = getOrganizationseinheiten().getListOfOrganizationStruktur();
         String[] expectedStruktur = {"Benutzer", "Funktionen", "Rollen", "Gruppen", "Organisationseinheiten", "Synchronisierung"};

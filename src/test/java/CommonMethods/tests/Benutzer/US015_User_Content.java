@@ -13,7 +13,7 @@ public class US015_User_Content extends POManager {
     @Description("23246 User Content")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Content() {
+    public void BenutzerPage_User_Content() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

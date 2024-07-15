@@ -15,7 +15,7 @@ public class US004_User_Filter_Status extends POManager {
     @Description("23039 User Filtering Status")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Filtering_Status() {
+    public void BenutzerPage_User_Filtering_Status() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

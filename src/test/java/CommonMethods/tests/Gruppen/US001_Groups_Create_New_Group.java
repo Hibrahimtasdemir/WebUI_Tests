@@ -17,7 +17,7 @@ public class US001_Groups_Create_New_Group extends POManager {
     @Test
     @Description("23055 Groups_Create New Group")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC001_Groups_Create_New_Group(){
+    public void GruppenPage_Create_New_Group(){
 
         getGruppenPage().openBrowser(Config.getProperty("url"));
         getGruppenPage().writeSearchText("Gruppen");

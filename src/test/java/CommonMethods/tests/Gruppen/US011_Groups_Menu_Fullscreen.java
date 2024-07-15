@@ -12,7 +12,7 @@ public class US011_Groups_Menu_Fullscreen extends POManager {
     @Test
     @Description("23339 Groups_Menu_Fullscreen")
     @Severity(SeverityLevel.NORMAL)
-    public void TC01_Groups_Menu_Fullscreen(){
+    public void GruppenPage_Menu_Fullscreen(){
 
         getGruppenPage().openBrowser(Config.getProperty("url"));
         getGruppenPage().writeSearchText("Gruppen");

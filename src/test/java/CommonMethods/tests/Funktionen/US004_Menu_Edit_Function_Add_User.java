@@ -11,7 +11,7 @@ public class US004_Menu_Edit_Function_Add_User extends POManager {
 
     @Test(description = "23049 Functions_Menu_Edit Function: Add User(s)")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC_001_Menu_Edit_Function_Add_User() {
+    public void FunctionPage_Menu_Edit_Function_Add_User() {
 
         getFunctionPage().openBrowser(Config.getProperty("url"));;
         getFunctionPage().writeSearchText("Funktionen");
@@ -20,9 +20,16 @@ public class US004_Menu_Edit_Function_Add_User extends POManager {
         getFunctionPage().getBtnEdit();
         Assert.assertTrue(getFunctionPage().getFunctionEditPanel().isDisplayed());
 
+        try {
+            getFunctionPage().löschenFunctionUser("Ibrahim.Tasdemir");
+        } catch (Exception e) {
+            System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
+            // Optionally log the exception or take other actions if needed
+        }
+        getFunctionPage().clickSpeichernButton();
+        getFunctionPage().getBtnEdit();
         getFunctionPage().clickNeuZuweisung();
         Assert.assertTrue(getFunctionPage().getFunctionUserAddPanel().isDisplayed());
-
         getFunctionPage().selectBenutzer("Ibrahim.Tasdemir");
         getFunctionPage().setGultigkeitArea();
         String[] expectedValues = {"Unbeschränkt gültig", "Benutzerdefiniert", "Aktuelle Woche",

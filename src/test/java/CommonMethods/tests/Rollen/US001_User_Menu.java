@@ -9,7 +9,7 @@ public class US001_User_Menu extends POManager {
 
     @Test(description = "23095 User_Menu")
 
-    public void TC_01_User_Menu() {
+    public void RollenPage_User_Menu() {
 
         getRollenPage().openBrowser(Config.getProperty("url"));
         getRollenPage().writeSearchText("Rollen");

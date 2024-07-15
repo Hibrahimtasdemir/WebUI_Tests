@@ -13,7 +13,7 @@ public class US014_User_Edit extends POManager {
     @Description("23137 User Edit")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Edit() {
+    public void BenutzerPage_User_Edit() {
 
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));

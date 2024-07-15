@@ -13,11 +13,11 @@ public class US001_OE_Tree_Expand extends POManager {
     @Test
     @Description("22836 OE Tree Expand and Collapse")
     @Severity(SeverityLevel.CRITICAL)
-    public void TC_01_OE_Tree_Expand(){
+    public void OE_Tree_Expand(){
 
         getOrganizationseinheiten().openBrowser(Config.getProperty("url"));
         getOrganizationseinheiten().writeSearchText("Organisationseinheiten");
-        getOrganizationseinheiten().clickOE_Btn();
+        getOrganizationseinheiten().click_OE_Btn();
         Assert.assertTrue(getOrganizationseinheiten().getListOfOE().isDisplayed());
         getOrganizationseinheiten().clickBonneaOETree();
         getOrganizationseinheiten().clickBonneaOETree();

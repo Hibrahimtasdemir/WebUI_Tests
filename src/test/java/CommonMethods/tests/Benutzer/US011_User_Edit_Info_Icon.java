@@ -13,7 +13,7 @@ public class US011_User_Edit_Info_Icon extends POManager {
     @Description("23146 User Edit Info Icon")
     @Severity(SeverityLevel.MINOR)
 
-    public void TC001_User_Edit_Info_Icon() {
+    public void BenutzerPage_User_Edit_Info_Icon() {
 
         getBenutzerPage().openBrowser(Config.getProperty("url"));
         getBenutzerPage().writeSearchText("Benutzer");
