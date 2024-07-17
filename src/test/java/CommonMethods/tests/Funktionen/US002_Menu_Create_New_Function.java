@@ -18,8 +18,8 @@ public class US002_Menu_Create_New_Function extends POManager {
         getFunctionPage().writeSearchText("Funktionen");
         getFunctionPage().clickFunctionBtn();
         Assert.assertTrue(getFunctionPage().getBtnHinzufugen().isEnabled());
-       // getFunctionPage().selectOrganisation(getFunctionPage().getComboBoxOrganisation());
-       // getFunctionPage().selectRole(getFunctionPage().getCbbRoleLesen());
+        // getFunctionPage().selectOrganisation(getFunctionPage().getComboBoxOrganisation());
+        // getFunctionPage().selectRole(getFunctionPage().getCbbRoleLesen());
         getFunctionPage().getComboBoxOrganizationEinheit("500");
         getFunctionPage().getSelectOrganization("Mitarbeit");
         //Assert.assertTrue(getFunctionPage().getBtnCreateFunction().getAttribute("class").contains("is-disabled"));
@@ -28,16 +28,12 @@ public class US002_Menu_Create_New_Function extends POManager {
         getFunctionPage().allRowsInLine(rows);
         getFunctionPage().setFilterIcon();
         String searchString = "500";
-        for (char c :searchString.toCharArray()){
+        for (char c : searchString.toCharArray()) {
             getFunctionPage().keywordFilter(c);
         }
         getFunctionPage().functionCheckBoxForCreate();
         getFunctionPage().clickButtonLöschenMainBar();
         getFunctionPage().confirmLöschenButton();
-
-
-
-
 
 
     }

@@ -7,8 +7,6 @@ import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.*;
-
-import java.lang.module.Configuration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,7 +40,7 @@ public class RollenPage extends Base {
     @FindBy(css = ".navbarContent")
     private List<WebElement> sideBarControlElement;
 
-    @FindBy(xpath = "//ul[contains(@class, 'ms-ContextualMenu-list')]")
+    @FindBy(xpath = "//div[contains(@class, 'menuhost')]")
     private WebElement listeOptionMenu;
 
     @FindBy(xpath = "(//button[@role='menuitem'])[1]")
@@ -66,6 +64,7 @@ public class RollenPage extends Base {
 
     public List<WebElement> getList() {
        // BrowserUtils.takeScreenshot("Kompakte");
+        System.out.println(list.size());
         return list;
     }
 

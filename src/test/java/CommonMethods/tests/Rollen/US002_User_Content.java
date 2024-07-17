@@ -10,22 +10,15 @@ public class US002_User_Content extends POManager {
 
     public void RollenPage_User_Content() {
 
-        getRollenPage()
-                .openBrowser(Config.getProperty("url"));
-        getRollenPage()
-                .writeSearchText("Rollen");
-        getRollenPage()
-                .clickRollenBtn();
+        getRollenPage().openBrowser(Config.getProperty("url"));
+        getRollenPage().writeSearchText("Rollen");
+        getRollenPage().clickRollenBtn();
         Assert.assertTrue(getRollenPage().isSideBarDisplayed());
-        getRollenPage()
-                .getRollenName();
-        getRollenPage()
-                .getDropdownMenu();
+        getRollenPage().getRollenName();
+        getRollenPage().getDropdownMenu();
         Assert.assertTrue(getRollenPage().isSideBarDisplayed());
-        getRollenPage().
-                getAbsteigendSortieren();
-        getRollenPage()
-                .getAufsteigendSortieren();
+        getRollenPage().getAbsteigendSortieren();
+        getRollenPage().getAufsteigendSortieren();
         Assert.assertTrue(getRollenPage().isSideBarDisplayed());
 
         }

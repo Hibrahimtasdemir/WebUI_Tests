@@ -79,7 +79,7 @@ public class FunctionPage extends Base {
     private WebElement btnUbernehmen;
     @FindBy(css = "span.ms-Dialog-action:nth-child(1)")
     private WebElement clickUbernehmen;
-    @FindBy(xpath = "//span[contains(text(),'Speichern')]")
+    @FindBy(xpath = "/html/body/div[1]/div/div[3]/div[2]/div[5]/div/div/div/div/div[2]/div/div[3]/div/div/button[1]/span/span/span")   //span[contains(text(),'Speichern')]
     private WebElement clickSpeichern;
     @FindBy(xpath = "//span[contains(text(),'Unbeschränkt gültig')]")
     private WebElement unbeschranktGultig;
@@ -97,7 +97,7 @@ public class FunctionPage extends Base {
     private WebElement userNameVerify;
 
     public WebElement getClickOn104() {
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(6);
         clickOn104.click();
         return clickOn104;
     }
@@ -276,12 +276,6 @@ public class FunctionPage extends Base {
         return memberAndUpdate;
     }
 
-    public void btnsecondLoschen() {
-        BrowserUtils.waitFor(5);
-        Actions action = new Actions(driver);
-        action.click(btnLoschen2).build().perform();
-    }
-
     public WebElement getNewCreatedAssignment() {
         BrowserUtils.waitFor(2);
         System.out.println(newCreatedAssignment.getText());
@@ -334,7 +328,7 @@ public class FunctionPage extends Base {
     }
 
     public WebElement getBtnEdit() {
-        BrowserUtils.waitFor(5);
+        BrowserUtils.waitFor(6);
         btnEdit.click();
         return btnEdit;
     }
@@ -345,7 +339,7 @@ public class FunctionPage extends Base {
     }
 
     public void setFilterIcon() {
-        BrowserUtils.waitFor(10);
+        BrowserUtils.waitFor(15);
         filterIcon.click();
     }
     /*public void searchAssignmentField(String searchGroup){
@@ -363,6 +357,12 @@ public class FunctionPage extends Base {
 
         }
     }*/
+    public void btnsecondLoschen() {
+        BrowserUtils.waitFor(5);
+        Actions action = new Actions(driver);
+        action.click(btnLoschen2).build().perform();
+    }
+
     @FindBy(xpath = "(//button[@title='Löschen'])[2]")
     private WebElement btnLoschenAssignment;
     public void buttonLöschenAssignment(){

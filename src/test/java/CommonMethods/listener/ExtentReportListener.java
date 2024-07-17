@@ -10,46 +10,44 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
-public class ExtentReportListener implements ITestListener { // extends OutUtils
-    ExtentReports extent = OutUtils.getExtentReportObject();
-    ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
+public class ExtentReportListener implements ITestListener {
     private static final Logger log = LogManager.getLogger(ExtentReportListener.class);
+    private static ExtentReports extent = OutUtils.getExtentReportObject();
+    private static ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
 
     @Override
-    public void onTestStart(ITestResult result) {
-
-        ExtentTest test = extent.createTest(result.getMethod().getMethodName()); // test name
+    public synchronized void onTestStart(ITestResult result) {
+        ExtentTest test = extent.createTest(result.getMethod().getMethodName());
         extentTest.set(test);
-        log.info("Testname : "+ result.getName());
+        log.info("Test started: " + result.getMethod().getMethodName());
     }
 
     @Override
-    public void onTestSuccess(ITestResult result) { // public synchronized void
-        extentTest.get().log(Status.PASS, "Test passed successfully..");
-        extentTest.get().assignCategory("Success"); // Adding Category
-
+    public synchronized void onTestSuccess(ITestResult result) {
+        extentTest.get().log(Status.PASS, "Test passed successfully.");
+        extentTest.get().assignCategory("Success");
+        log.info("Test passed: " + result.getMethod().getMethodName());
     }
 
     @Override
-    public void onTestFailure(ITestResult result) {
-
-        log.info("On Test Failure : "+ result.getName());
-        String testName = result.getMethod().getMethodName();
-        String destFilePath = OutUtils.takeScreenShotPage(testName);
-
-        String destFullFilePath = OutUtils.takeFullScreenshot(testName);
-
-        extentTest.get().fail(result.getThrowable());
-        extentTest.get().addScreenCaptureFromPath(destFilePath, testName);
-        extentTest.get().addScreenCaptureFromPath(destFullFilePath, testName);
-
-        extentTest.get().assignCategory("Failed"); // assignAuthor
-
+    public synchronized void onTestFailure(ITestResult result) {
+        log.error("Test failed: " + result.getMethod().getMethodName(), result.getThrowable());
+        try {
+            String testName = result.getMethod().getMethodName();
+            String destFilePath = OutUtils.takeScreenShotPage(testName);
+            String destFullFilePath = OutUtils.takeFullScreenshot(testName);
+            extentTest.get().fail(result.getThrowable());
+            extentTest.get().addScreenCaptureFromPath(destFilePath, testName);
+            extentTest.get().addScreenCaptureFromPath(destFullFilePath, testName);
+            extentTest.get().assignCategory("Failed");
+        } catch (Exception e) {
+            log.error("Failed to capture screenshot for test: " + result.getMethod().getMethodName(), e);
+        }
     }
+
     @Override
-    public void onFinish(ITestContext context) {
+    public synchronized void onFinish(ITestContext context) {
+        log.info("All tests finished.");
         extent.flush();
     }
-
 }
-

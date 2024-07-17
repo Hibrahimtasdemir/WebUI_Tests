@@ -4,7 +4,7 @@ trigger:
       - refs/heads/master
 
 schedules:
-  - cron: "0 2 * * *" # This cron expression means the pipeline will run every day at 2 AM UTC
+  - cron: "0 2 * * *"
     displayName: "Nightly Build"
     branches:
       include:
@@ -26,19 +26,13 @@ parameters:
     default: Regression
     values:
       - Regression
-  - name: targets
-    type: object
-    default: []
-  - name: components
-    type: object
-    default: []
 
 variables:
   MAVEN_OPTS: '-Xmx3072m'
 
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
-pool: 
+pool:
   name: 'A365STAGE'
   demands:
     - agent.name -equals W10CL04
@@ -150,59 +144,29 @@ jobs:
             maven | "$(Agent.OS)"
             maven
           path: $(Pipeline.Workspace)/.m2/repository
+
       - task: Maven@4
         displayName: 'Run Maven Tests'
         inputs:
-         mavenPomFile: 'pom.xml'
-         goals: 'clean test'
-         options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
-         publishJUnitResults: false  # We'll publish results in a separate step
-
-      - task: PowerShell@2
-        displayName: 'List target directory contents'
-        condition: always()
-        inputs:
-         targetType: 'inline'
-         script: |
-          Write-Output "Listing contents of the target directory..."
-          Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
-
-      - task: PowerShell@2
-        displayName: 'Check for Test Result Files'
-        condition: always()
-        inputs:
-          targetType: 'inline'
-          script: |
-            $testFiles = Get-ChildItem -Path $(System.DefaultWorkingDirectory) -Recurse -Filter "TEST-*.xml"
-            if ($testFiles) {
-              Write-Host "Test result files found:"
-              $testFiles | ForEach-Object { Write-Host $_.FullName }
-            } else {
-              Write-Host "##vso[task.logissue type=warning]No test result files found."
-            }
+          mavenPomFile: 'pom.xml'
+          goals: 'clean test'
+          options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
+          publishJUnitResults: false  # We'll publish results in a separate step
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         condition: always()
         inputs:
-         testResultsFormat: 'JUnit'
-         testResultsFiles: |
-          **/TEST-*.xml
-          **/surefire-reports/TEST-*.xml
-          **/target/surefire-reports/TEST-*.xml
-          **/target/surefire-reports/junitreports/TEST-*.xml
-         searchFolder: '$(System.DefaultWorkingDirectory)'
-         mergeTestResults: true
-         testRunTitle: 'Maven TestNG Results'
-         failTaskOnFailedTests: false
+          testResultsFormat: 'JUnit'
+          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+          mergeTestResults: true
+          failTaskOnFailedTests: false
 
       - task: CopyFiles@2
         displayName: 'Copy Test Resources'
         condition: always()
         inputs:
-          contents: |
-            **/surefire-reports/**
-            **/target/allure-results/**
+          contents: '**/target/surefire-reports/**'
           targetFolder: '$(Build.ArtifactStagingDirectory)/TestResults'
           flattenFolders: false
 
@@ -211,71 +175,10 @@ jobs:
         condition: always()
         inputs:
           pathToPublish: '$(Build.ArtifactStagingDirectory)/TestResults'
-          artifactName: 'TestResults'    
-  
-      - task: PowerShell@2
-        displayName: 'List Test Result Files'
-        condition: always()
-        inputs:
-         targetType: 'inline'
-         script: |
-          Write-Output "Searching for test result files..."
-          Get-ChildItem -Path $(System.DefaultWorkingDirectory) -Recurse -Filter "TEST-*.xml" | ForEach-Object {
-           Write-Output $_.FullName
-          }
-
-      - task: PowerShell@2
-        displayName: 'List target directory contents'
-        condition: always()
-        inputs:
-          targetType: 'inline'
-          script: |
-            Write-Output "Listing contents of the target directory..."
-            Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
-
-      - task: MavenAuthenticate@0
-        inputs:
-          artifactsFeeds: 'A365'
-
-      - task: PowerShell@2
-        condition: always()
-        inputs:
-          targetType: 'inline'
-          script: |
-            if (Test-Path "target/surefire-reports/junitreports") {
-              Write-Output "Listing contents of the surefire-reports/junitreports directory..."
-              Get-ChildItem -Recurse target/surefire-reports/junitreports
-            } else {
-              Write-Output "Directory target/surefire-reports/junitreports does not exist."
-            }
-        displayName: 'List Surefire Reports Directory Contents'
-
-      - task: PowerShell@2
-        condition: always()
-        inputs:
-          targetType: 'inline'
-          script: |
-            Write-Output "Listing contents of the build directory..."
-            Get-ChildItem -Recurse $(Agent.BuildDirectory)
-        displayName: 'List Build Directory Contents'
+          artifactName: 'TestResults'
 
       - task: PublishBuildArtifacts@1
         displayName: 'Publish Artifact: drop'
-        condition: always()
-        inputs:
-          PathtoPublish: $(Agent.BuildDirectory)
-          ArtifactName: drop
-          publishLocation: Container
-
-      - task: CopyFiles@2
-        displayName: 'Copy Files to Staging Directory'
-        condition: always()
-        inputs:
-          Contents: '**'
-          TargetFolder: '$(Build.ArtifactStagingDirectory)'
-
-      - task: PublishBuildArtifacts@1
-        displayName: 'Publish Staging Directory Artifacts'
         condition: always()
         inputs:
           PathtoPublish: '$(Build.ArtifactStagingDirectory)'

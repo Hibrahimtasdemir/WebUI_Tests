@@ -12,7 +12,7 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
-public class AllureReportListener implements ITestListener { // extends OutUtils
+public class AllureReportListener implements ITestListener {
 
     private static final Logger log = LogManager.getLogger(AllureReportListener.class);
 
@@ -20,97 +20,65 @@ public class AllureReportListener implements ITestListener { // extends OutUtils
         return result.getMethod().getConstructorOrMethod().getName();
     }
 
-    // Text attachments for Allure
     @Attachment(value = "Page screenshot", type = "image/png")
     public byte[] saveScreenshotPNG(WebDriver driver) {
-        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+        try {
+            return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+        } catch (Exception e) {
+            log.error("Failed to capture screenshot: ", e);
+            return new byte[0];
+        }
     }
 
-    // Text attachments for Allure
     @Attachment(value = "{0}", type = "text/plain")
     public static String saveTextLog(String message) {
         return message;
     }
 
-    // HTML attachments for Allure
     @Attachment(value = "{0}", type = "text/html")
     public static String attachHtml(String html) {
         return html;
     }
 
     @Override
-    public void onStart(ITestContext context) {
-        System.out.println("Starting Test Suite '" + context.getName() + "'.......");
+    public synchronized void onStart(ITestContext context) {
+        log.info("Starting Test Suite: " + context.getName());
         context.setAttribute("WebDriver", Driver.getDriver());
     }
 
     @Override
-    public void onTestStart(ITestResult result) {
-
-        log.info("Testname : " + result.getName());
-        System.out.println("I am in onTestStart method " + getTestMethodName(result) + " start");
+    public synchronized void onTestStart(ITestResult result) {
+        log.info("Test started: " + getTestMethodName(result));
     }
 
     @Override
-    public void onTestSuccess(ITestResult result) { // public synchronized void
-        System.out.println("I am in onTestSuccess method " + getTestMethodName(result) + " succeed");
+    public synchronized void onTestSuccess(ITestResult result) {
+        log.info("Test succeeded: " + getTestMethodName(result));
     }
 
     @Override
-    public void onTestFailure(ITestResult result) {
-
-        log.info("On Test Failure : " + result.getName());
-        String testName = result.getMethod().getMethodName();
-        String destFilePath = OutUtils.takeScreenShotPage(testName);
-        String destFullFilePath = OutUtils.takeFullScreenshot(testName);
-
-        System.out.println("Test Method '" + getTestMethodName(result) + "' is Failed");
-        if (Driver.getDriver() != null) {
-            System.out.println("Screenshot has captured for the Test Method '" + getTestMethodName(result) + "'");
-            saveScreenshotPNG(Driver.getDriver());
+    public synchronized void onTestFailure(ITestResult result) {
+        log.error("Test failed: " + getTestMethodName(result), result.getThrowable());
+        WebDriver driver = Driver.getDriver();
+        if (driver != null) {
+            log.info("Capturing screenshot for failed test: " + getTestMethodName(result));
+            saveScreenshotPNG(driver);
         }
-
-        // Save a log on allure.
         saveTextLog(getTestMethodName(result) + " failed and screenshot taken!");
-
-
     }
 
     @Override
-    public void onTestSkipped(ITestResult result) {
-        System.out.println("Test Method '" + getTestMethodName(result) + "' is Skipped");
+    public synchronized void onTestSkipped(ITestResult result) {
+        log.info("Test skipped: " + getTestMethodName(result));
     }
 
     @Override
-    public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
-        System.out.println("Test failed but it is in defined success ratio " + getTestMethodName(result));
+    public synchronized void onTestFailedButWithinSuccessPercentage(ITestResult result) {
+        log.info("Test failed but is within success percentage: " + getTestMethodName(result));
     }
 
     @Override
-    public void onFinish(ITestContext context) {
-        System.out.println("I am in onFinish method " + context.getName());
-
-
+    public synchronized void onFinish(ITestContext context) {
+        log.info("Finished Test Suite: " + context.getName());
     }
-
 }
-
-/*
-	- TestNg de Listeners methodlarının içinden bir classtaki variable a erişmenin uzun bir yolu var :
-		result.getTestClass().getRealClass().getDeclaredField("fieldName").get(result.getInstance());
-		Yani :
-		result.getTestClass().getRealClass().getDeclaredField("driver").get(result.getInstance());
- */
-// Allure
-/*
-https://github.com/allure-framework/allure2/releases
-Command line server ını pc ye indirip Advanced System Environment da "bin" folder ına kadar olan kismi
-Path e ekle.
-Sonra allure-reports folder ında cmd
-    allure serve
-ya da
-    allure serve allure-reports
-komutları ile açabilrsin.
-
-
- */

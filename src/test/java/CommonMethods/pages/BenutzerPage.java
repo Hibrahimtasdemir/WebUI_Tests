@@ -492,7 +492,7 @@ public class BenutzerPage extends Base {
     }
 
     public void clickFilter() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(10);
         btnFilter.click();
     }
 
@@ -1071,12 +1071,29 @@ public class BenutzerPage extends Base {
     }
     @FindBy(xpath = "//input[@value='999 Prüfer']")
     private WebElement functionUserVerify2;
+    @FindBy(xpath = "//input[@value='999test']")
+    private WebElement functionUserVerify3;
     public void löschenFunctionUser2(String searchUser){
         BrowserUtils.waitFor(2);
         BrowserUtils.clickWithJS(searchAssignment);
         searchAssignment.sendKeys(searchUser);
         try{
             if(functionUserVerify2.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Function User " + searchUser + "not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Function User " + searchUser + "not found");
+        }
+
+    }
+    public void löschenFunctionUser3(String searchUser){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchUser);
+        try{
+            if(functionUserVerify3.isDisplayed()){
                 buttonLöschenAssignment();
             }else{
                 System.out.println("Function User " + searchUser + "not found");

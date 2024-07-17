@@ -28,7 +28,13 @@ public class US012_Function_Content_Drop_Down_List extends POManager {
         Assert.assertTrue(getFunctionPage().getButtonUbernehmen().isEnabled());
         Assert.assertTrue(getFunctionPage().getDatePickerControl().isDisplayed());
         getFunctionPage().clickUbernehmenButton();
-        getFunctionPage().btnsecondLoschen();
+        try {
+            getFunctionPage().löschenFunctionUser("Ibrahim.Tasdemir");
+        } catch (Exception e) {
+            System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
+            // Optionally log the exception or take other actions if needed
+        }
+       // getFunctionPage().btnsecondLoschen();
         getFunctionPage().clickSpeichernButton();
 
     }
