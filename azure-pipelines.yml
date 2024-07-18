@@ -26,6 +26,13 @@ parameters:
     default: Regression
     values:
       - Regression
+  - name: targets
+    type: object
+    default: []
+  - name: components
+    type: object
+    default: []
+
 
 variables:
   MAVEN_OPTS: '-Xmx3072m'
@@ -152,14 +159,24 @@ jobs:
           goals: 'clean test'
           options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
           publishJUnitResults: false  # We'll publish results in a separate step
+      - task: PowerShell@2
+        displayName: 'List target directory contents'
+        condition: always()
+        inputs:
+         targetType: 'inline'
+         script: |
+          Write-Output "Listing contents of the target directory..."
+          Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         condition: always()
         inputs:
           testResultsFormat: 'JUnit'
-          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
+          searchFolder: '$(System.DefaultWorkingDirectory)'
           mergeTestResults: true
+          testRunTitle: 'Maven TestNG Results'
           failTaskOnFailedTests: false
 
       - task: CopyFiles@2
