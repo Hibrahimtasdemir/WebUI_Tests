@@ -14,7 +14,7 @@ import java.util.Date;
 
 public class US001_Groups_Create_New_Group extends POManager {
 
-    @Test
+    @Test(priority = 21)
     @Description("23055 Groups_Create New Group")
     @Severity(SeverityLevel.CRITICAL)
     public void GruppenPage_Create_New_Group(){

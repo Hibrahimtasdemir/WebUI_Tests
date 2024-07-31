@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 
 public class US002_Groups_Delete_Group extends POManager {
 
-    @Test
+    @Test(priority = 22)
     @Description  ("23059 Groups_Delete_Group")
     @Severity(SeverityLevel.CRITICAL)
     public void GruppenPage_Delete_Group(){

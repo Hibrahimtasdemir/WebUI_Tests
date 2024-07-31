@@ -9,7 +9,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class US002_OE_Breadcrumb_Navigation extends POManager {
-    @Test
+    @Test(priority = 16)
     @Description("22993 OE Breadcrumb Navigation")
     @Severity(SeverityLevel.CRITICAL)
     public void OE_Breadcrumb_Navigation(){

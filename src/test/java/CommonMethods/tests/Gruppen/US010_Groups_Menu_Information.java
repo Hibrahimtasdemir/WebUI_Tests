@@ -17,7 +17,7 @@ public class US010_Groups_Menu_Information extends POManager {
         getGruppenPage().writeSearchText("Gruppen");
         getGruppenPage().clickGruppenBtn();
         getGruppenPage().clickFilterIcon();
-        String searchString = "GroupT";
+        String searchString = "500 Lesen";
         for (char c :searchString.toCharArray()){
             getGruppenPage().keywordFilter(c);
         }

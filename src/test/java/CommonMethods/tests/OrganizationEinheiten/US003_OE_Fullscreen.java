@@ -9,7 +9,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class US003_OE_Fullscreen extends POManager {
-    @Test
+    @Test(priority = 17)
     @Description("22995 OE Full Screen")
     @Severity(SeverityLevel.MINOR)
     public void OE_Fullscreen(){

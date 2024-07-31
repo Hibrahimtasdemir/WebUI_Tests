@@ -11,22 +11,17 @@ import org.testng.annotations.Test;
 public class US004_User_Filter_Status extends POManager {
 
 
-    @Test
-    @Description("23039 User Filtering Status")
+    @Test(priority = 4)
     @Severity(SeverityLevel.CRITICAL)
+    @Description("23039 User Filtering Status")
 
     public void BenutzerPage_User_Filtering_Status() {
 
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
-        getBenutzerPage()
-                .clickFilter();
-        getBenutzerPage().
-                clickStatusOptionMenu();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage().clickFilter();
+        getBenutzerPage().clickStatusOptionMenu();
         Assert.assertTrue(getBenutzerPage().filteredList().isDisplayed());
 
     }

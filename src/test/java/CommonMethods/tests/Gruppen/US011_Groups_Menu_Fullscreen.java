@@ -9,7 +9,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class US011_Groups_Menu_Fullscreen extends POManager {
-    @Test
+    @Test(priority = 14)
     @Description("23339 Groups_Menu_Fullscreen")
     @Severity(SeverityLevel.NORMAL)
     public void GruppenPage_Menu_Fullscreen(){

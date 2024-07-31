@@ -2,12 +2,17 @@ package CommonMethods.tests.Rollen;
 
 import CommonMethods.pagefactory.POManager;
 import CommonMethods.utils.Config;
+import io.qameta.allure.Description;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class US001_User_Menu extends POManager {
+public class US001_Rollen_Menu extends POManager {
 
-    @Test(description = "23095 User_Menu")
+    @Test(priority = 19)
+    @Severity(SeverityLevel.MINOR)
+    @Description("23095 Rollen_Menu")
 
     public void RollenPage_User_Menu() {
 

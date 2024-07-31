@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 
 public class US001_OE_Tree_Expand extends POManager {
 
-    @Test
+    @Test(priority = 15)
     @Description("22836 OE Tree Expand and Collapse")
     @Severity(SeverityLevel.CRITICAL)
     public void OE_Tree_Expand(){

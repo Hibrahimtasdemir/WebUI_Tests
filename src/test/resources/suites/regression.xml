@@ -77,8 +77,8 @@
     
     <test name="RollenPage">
         <classes>
-            <class name="CommonMethods.tests.Rollen.US001_User_Menu"></class>
-            <class name="CommonMethods.tests.Rollen.US002_User_Content"></class>
+            <class name="CommonMethods.tests.Rollen.US001_Rollen_Menu"></class>
+            <class name="CommonMethods.tests.Rollen.US002_Rollen_Content"></class>
         </classes>
     </test>
 

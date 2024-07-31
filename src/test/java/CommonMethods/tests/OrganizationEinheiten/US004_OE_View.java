@@ -13,7 +13,7 @@ import org.testng.annotations.Test;
 public class US004_OE_View extends POManager {
     private static final Logger logger = LogManager.getLogger(US004_OE_View.class);
 
-    @Test
+    @Test (priority = 18)
     @Description("22997 OE View")
     @Severity(SeverityLevel.MINOR)
     public void OE_View() {

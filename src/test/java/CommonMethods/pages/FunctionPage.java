@@ -339,7 +339,7 @@ public class FunctionPage extends Base {
     }
 
     public void setFilterIcon() {
-        BrowserUtils.waitFor(15);
+        BrowserUtils.waitFor(10);
         filterIcon.click();
     }
     /*public void searchAssignmentField(String searchGroup){

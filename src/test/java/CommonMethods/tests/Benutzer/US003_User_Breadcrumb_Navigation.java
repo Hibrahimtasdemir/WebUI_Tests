@@ -11,18 +11,15 @@ import org.testng.annotations.Test;
 public class US003_User_Breadcrumb_Navigation extends POManager {
 
 
-    @Test
-    @Description("23096 User_Breadcrumb_Navigation")
+    @Test(priority = 3)
     @Severity(SeverityLevel.MINOR)
+    @Description("23096 User_Breadcrumb_Navigation")
 
     public void BenutzerPage_User_Breadcrumb_Navigation() {
 
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
         getBenutzerPage().clickOrganisationsstruktur();
         Assert.assertTrue(getBenutzerPage().isSideBarDisplayed());
         getBenutzerPage().clickOrganisationsstruktur();
