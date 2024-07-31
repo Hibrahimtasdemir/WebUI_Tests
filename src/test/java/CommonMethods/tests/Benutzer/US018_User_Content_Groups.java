@@ -14,14 +14,11 @@ public class US018_User_Content_Groups extends POManager {
     @Severity(SeverityLevel.CRITICAL)
 
     public void TC001_User_Content_Groups() {
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
-        getBenutzerPage()
-                .clickFilter();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage().clickFilter();
+
         String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
@@ -34,6 +31,7 @@ public class US018_User_Content_Groups extends POManager {
         getBenutzerPage().clickNeueZuweisung();
 
         getBenutzerPage().selectBenutzerGruppen("999test");
+        getBenutzerPage().clickBtnUbernehmen();
         getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
         getBenutzerPage().clickBtnCheckMark();
@@ -41,6 +39,7 @@ public class US018_User_Content_Groups extends POManager {
         getBenutzerPage().clickBtnGruppen();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
         getBenutzerPage().clickGruppenSuchen("");
+        getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
 
     }

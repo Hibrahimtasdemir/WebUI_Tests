@@ -22,25 +22,19 @@ public class US016_User_Content_Display_Name extends POManager {
         getBenutzerPage()
                 .clickBenutzerBtn();
         Assert.assertTrue(getBenutzerPage().getUserMainPage().isDisplayed());
-        getBenutzerPage()
-                .getClickAnzeigeName();
-        getBenutzerPage().
-                getElementAbsteigendSortieren();
+        getBenutzerPage().getClickAnzeigeName();
+        getBenutzerPage().getElementAbsteigendSortieren();
         Assert.assertTrue(getBenutzerPage().getUserMainPage().isDisplayed());
-        getBenutzerPage()
-                .getElementAufsteigendSortieren();
-        getBenutzerPage()
-                .clickFilter();
+        getBenutzerPage().getElementAufsteigendSortieren();
+        getBenutzerPage().clickFilter();
+
         String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));
         }
         //getBenutzerPage().getClickNachStichWortSuchen();
-
         Assert.assertTrue(getBenutzerPage().isSideBarDisplayed());
-
-
     }
 
 }

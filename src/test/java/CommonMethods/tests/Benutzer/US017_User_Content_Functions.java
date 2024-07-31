@@ -18,10 +18,8 @@ public class US017_User_Content_Functions extends POManager {
                 .openBrowser(Config.getProperty("url"));
         getBenutzerPage()
                 .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
-        getBenutzerPage()
-                .clickFilter();
+        getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage().clickFilter();
         String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
@@ -33,11 +31,13 @@ public class US017_User_Content_Functions extends POManager {
         getBenutzerPage().clickNeueZuweisung();
 
         getBenutzerPage().selectBenutzerFunktionen("220 Prüfer");
+        getBenutzerPage().clickBtnUbernehmen();
         getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
         getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
         getBenutzerPage().clickFunktionenDelete("");
+        getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
 
     }
