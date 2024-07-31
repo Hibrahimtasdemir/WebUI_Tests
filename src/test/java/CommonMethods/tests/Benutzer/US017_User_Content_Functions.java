@@ -13,7 +13,7 @@ public class US017_User_Content_Functions extends POManager {
     @Description("23269 User Content Functions")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void BenutzerPage_User_Content_Functions() {
+    public void TC001_User_Content_Functions() {
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));
         getBenutzerPage()
