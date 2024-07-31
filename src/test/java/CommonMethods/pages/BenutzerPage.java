@@ -8,6 +8,7 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 
 import java.util.List;
@@ -147,10 +148,8 @@ public class BenutzerPage extends Base {
     private WebElement btn220Mitarbeit;
 
     //Btn Funktionen
-    @FindBy(xpath = "//button[@name='Funktionen']")
+    @FindBy(xpath = "//span[text()='Funktionen']")
     private WebElement btnFunktionen;
-    @FindBy(xpath = "//button[@name='Gruppen']")
-    private WebElement btnGruppenForEdit;
     @FindBy(xpath = "(//button[@aria-label='Bearbeiten'])[2]")
     private WebElement btnEdit;
     @FindBy(xpath = "//div[@aria-haspopup='listbox']")
@@ -170,14 +169,13 @@ public class BenutzerPage extends Base {
     private WebElement btnAbbrechen1;
     @FindBy(xpath = "//span[text()='Verwerfen']")
     private WebElement btnVerwerfen;
-    @FindBy(xpath = "//div[@aria-level='1']")
+    @FindBy(css = ".Toastify")
     private WebElement dialogName;
     @FindBy(xpath = "//span[text() ='Übernehmen']")
     private WebElement btnUbernehmen;
     @FindBy(xpath = "(//button[@data-is-focusable='false'])[2]")
     WebElement btnFalse;
-
-    @FindBy(css = ".listWrapper")
+    @FindBy(css = ".ms-Panel-main")
     private WebElement benutzerEditPanel;
     @FindBy(xpath = "//span[text()='Gruppen']")
     private WebElement btnGruppen;
@@ -186,6 +184,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "(//button[@aria-label='Löschen'])[1]")
     private WebElement btnLöschenGruppen;
     @FindBy(xpath = "//button[@data-testid='defaultModulesToggle']")
+    //@FindBy(xpath = "//label[text()='Vererbte Moduleinstellungen aktiviert']")
     private WebElement btnSwitchModuleinstellungen;
     @FindBy(xpath = "//button[@data-testid='maverickActivateToggle']")
     private WebElement btnSwitchMaverick;
@@ -193,7 +192,7 @@ public class BenutzerPage extends Base {
     private WebElement btnModule;
     @FindBy(xpath = "//span[text()='Speichern']")
     private WebElement btnModuleSpeichern;
-    @FindBy(css = ".Toastify")
+    @FindBy(css=".ms-ActivityItem-activityText")
     private WebElement popUpMessage;
     @FindBy(css = ".listWrapper")
     private WebElement notificationPanel;
@@ -206,6 +205,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//i[@data-icon-name='info']")
     private WebElement btnInfo;
     @FindBy(xpath = "//span[contains(@class,'iDContentTextId')]")
+    ////span[contains(@class,'iDContentTextId')]  //span[text()='Interne ID']
     private WebElement internalIdElement;
     @FindBy(xpath = "(//i[@data-icon-name='copy'])[1]")
     private WebElement coppyButton;
@@ -245,7 +245,7 @@ public class BenutzerPage extends Base {
     private WebElement verifyAbfsteigendSortieren;
     @FindBy(xpath = "(//i[@data-icon-name='MoreVertical'])[1]")
     private WebElement clickAktionen;
-    @FindBy(xpath = "//span[contains(text(),'Selim.Durmus')]")
+    @FindBy(xpath = "(//div[@class='ms-List-cell'])[1]")
     private WebElement clickErsteUserName;
     @FindBy(xpath = "(//span[text()='Bearbeiten'])[2]")
     private WebElement verifyBtnBearbeiten;
@@ -254,7 +254,7 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//div[@id='detailsContainer']")
     private WebElement userMainPage;
     @FindBy(xpath = "(//div[@data-automationid='ColumnsHeaderColumn'])[3]")
-    private WebElement elementPageScroll;
+    private WebElement elementPageScroll; //div[contains(@class,'ms-DetailsHeader')])[16]
     @FindBy(xpath = "(//div[@data-automationid='ColumnsHeaderColumn'])[5]")
     private WebElement elementPageNewScroll;
     @FindBy(xpath = "//span[text()='Anzeigename']")
@@ -281,7 +281,12 @@ public class BenutzerPage extends Base {
     private WebElement anyResult;
     @FindBy(xpath = "//input[@aria-haspopup='listbox']")
     private WebElement addMultiUserFunktionenInput;
-
+    @FindBy(xpath = "//div[text()='999 Prüfer']")
+    private WebElement userNameAdd2Verify;
+    @FindBy(xpath = "//div[text()='Bechtle Administration']")
+    private WebElement clickOnUser1;
+    @FindBy(xpath = "//div[text()='Bechtle Administration']")
+    private WebElement userNameAdd1Verify;
     @FindBy(css = ".ms-Dropdown")
     private WebElement gültigkeitArea;
     @FindBy(xpath = ".//button[@role='option']")
@@ -413,7 +418,7 @@ public class BenutzerPage extends Base {
     }
 
     public void verifyDialogBoxName() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(5);
         Assert.assertEquals(dialogName.getText(), getTextDialogBox());
         /*
         if (dialogName.getText().contains(getTextDialogBox())){
@@ -492,7 +497,7 @@ public class BenutzerPage extends Base {
     }
 
     public void clickFilter() {
-        BrowserUtils.waitFor(10);
+        BrowserUtils.waitFor(4);
         btnFilter.click();
     }
 
@@ -512,7 +517,7 @@ public class BenutzerPage extends Base {
 
     public void getClickFilterText(String searchText) {
 
-        BrowserUtils.waitFor(1);
+        BrowserUtils.waitFor(2);
         btnStichwortFilter.sendKeys(searchText);
 
     }
@@ -590,31 +595,27 @@ public class BenutzerPage extends Base {
     }
 
     public void clickBtnCheckMark() {
+        //BrowserUtils.waitFor(2);
+        //areaBenutzerPage.click();
         BrowserUtils.waitFor(2);
         clickErsteUserName.click();
-
+        //BrowserUtils.waitFor(3);
+        //btnCheckMark.click();
     }
 
     public void clickBtnBearbeiten() {
         BrowserUtils.waitFor(2);
         btnBearbeiten.click();
-
     }
 
     public void clickBtnFunktionen() {
         BrowserUtils.waitFor(2);
         btnFunktionen.click();
-
-    }
-    public void clickBtnGruppenForEdit(){
-        BrowserUtils.waitFor(3);
-        btnGruppenForEdit.click();
     }
 
     public void clickBtn220Lesen() {
         BrowserUtils.waitFor(2);
         btn220Lesen.click();
-
     }
 
     public void clickBtn104AktenPlan() {
@@ -731,8 +732,8 @@ public class BenutzerPage extends Base {
     }
 
     public void getPopUpMessage() {
-        BrowserUtils.waitFor(8);
-        System.out.println("Der Benutzer Selim.Durmus:" + popUpMessage.getText());
+        BrowserUtils.waitFor(2);
+        System.out.println("Der Benutzer Selim.Durmus " + popUpMessage.getText());
     }
 
     public void getUserA365TRegz() {
@@ -844,6 +845,7 @@ public class BenutzerPage extends Base {
     }
 
     public void getAktuelleInfo() {
+        BrowserUtils.waitFor(2);
         aktuelleInfo.click();
         BrowserUtils.waitFor(8);
         System.out.println("Info:" + aktuelleInfo.getText());
@@ -865,30 +867,31 @@ public class BenutzerPage extends Base {
         neueGruppen.click();
         BrowserUtils.waitFor(2);
         neueGruppen.sendKeys("999 Lesen");
-        addNeueGruppen.click();
-        btnUbernehmen.click();
         BrowserUtils.waitFor(2);
-        btnSpeichern.click();
+        addNeueGruppen.click();
     }
 
     public void sendGruppenDelete() {
-        gruppenDelete.click();
         BrowserUtils.waitFor(2);
+        gruppenDelete.click();
     }
 
     public void getLöschenGruppen() {
-        clickGruppenRolle.click();
-        löschenGruppen.click();
         BrowserUtils.waitFor(2);
+        clickGruppenRolle.click();
+        BrowserUtils.waitFor(2);
+        löschenGruppen.click();
     }
 
     public void clickBtnSpeichern() {
+        BrowserUtils.waitFor(2);
         btnSpeichern.click();
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(5);
+
     }
 
     public void clickLetzteÄnderungMain() {
-
+        BrowserUtils.waitFor(2);
         clickLetzteÄnderung.click();
     }
 
@@ -903,6 +906,7 @@ public class BenutzerPage extends Base {
     }
 
     public void clickAbsteigendSortieren() {
+        BrowserUtils.waitFor(2);
         absteigendSortieren.click();
         BrowserUtils.waitFor(2);
         System.out.println("Erste 5 User:");
@@ -928,8 +932,8 @@ public class BenutzerPage extends Base {
     }
 
     public void getClickAktionen() {
-        clickAktionen.click();
         BrowserUtils.waitFor(2);
+        clickAktionen.click();
     }
 
     public WebElement getVerifyBtnBearbeiten() {
@@ -937,8 +941,9 @@ public class BenutzerPage extends Base {
     }
 
     public void getUserInfo() {
+        BrowserUtils.waitFor(2);
         userInfo.click();
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         System.out.println("Alle" + userInfo.getText());
     }
 
@@ -957,69 +962,49 @@ public class BenutzerPage extends Base {
     }
 
     public void getClickAnzeigeName() {
-        clickAnzeigeName.click();
         BrowserUtils.waitFor(2);
+        clickAnzeigeName.click();
     }
 
 
     public void getElementAbsteigendSortieren() {
         BrowserUtils.waitFor(2);
-
         absteigendSortieren.click();
-        BrowserUtils.waitFor(2);
     }
 
     public void getElementAufsteigendSortieren() {
+        BrowserUtils.waitFor(2);
         clickAnzeigeName.click();
         BrowserUtils.waitFor(2);
-
         aufsteigendSortieren.click();
-        BrowserUtils.waitFor(2);
-
-    }
-
-    public void getClickNachStichWortSuchen() {
-        clickNachStichWortSuchen.click();
-        BrowserUtils.waitFor(2);
-        clickNachStichWortSuchen.sendKeys("123@123.de");
-        clickNachStichWortSuchen.sendKeys(Keys.ENTER);
-        BrowserUtils.waitFor(2);
     }
 
     public void selectBenutzerFunktionen(String AddUser) {
+        BrowserUtils.waitFor(2);
         addUserFunktionenInput.sendKeys(AddUser);
         BrowserUtils.waitForVisibility(userNameFunktionenVerify, 8);
         clickOnUser.click();
         BrowserUtils.waitFor(2);
-        btnUbernehmen.click();
-        BrowserUtils.waitFor(4);
     }
 
     public void selectBenutzerGruppen(String AddUser) {
         addUserFunktionenInput.sendKeys(AddUser);
         BrowserUtils.waitForVisibility(userNameGruppenVerify, 8);
         clickOnUser.click();
-        BrowserUtils.waitFor(2);
-        btnUbernehmen.click();
-        BrowserUtils.waitFor(2);
     }
 
     public void selectOnFunktionen() {
         BrowserUtils.waitFor(2);
         clickOnFunktionen.click();
+        BrowserUtils.waitFor(2);
         btnLöschen.click();
-        BrowserUtils.waitFor(2);
-        btnSpeichern.click();
-        BrowserUtils.waitFor(2);
     }
 
     public void selectOnGruppen() {
         BrowserUtils.waitFor(2);
         clickOnGruppen.click();
+        BrowserUtils.waitFor(2);
         btnGruppenLöschen.click();
-        BrowserUtils.waitFor(2);
-        btnSpeichern.click();
-        BrowserUtils.waitFor(2);
     }
 
 
@@ -1035,80 +1020,13 @@ public class BenutzerPage extends Base {
     public void selectMultiBenutzerAdd(String AddUser1, String AddUser2) {
         BrowserUtils.waitFor(2);
         addMultiUserFunktionenInput.sendKeys(AddUser1);
-
+        BrowserUtils.waitForVisibility(userNameAdd1Verify, 6);
         clickOnUser.click();
+
         BrowserUtils.waitFor(2);
         addMultiUserFunktionenInput.sendKeys(AddUser2);
-        BrowserUtils.waitFor(2);
-        clickOnUser.click();
-
-    }
-    @FindBy(xpath = "//button[@title='Löschen']")
-    private WebElement btnLoschenAssignment;
-    public void buttonLöschenAssignment(){
-        BrowserUtils.waitFor(3);
-        Actions action = new Actions(driver);
-        action.click(btnLoschenAssignment).build().perform();
-    }
-    @FindBy(xpath = "(//input[contains(@class,'ms-SearchBox-field')])[2]")
-    private WebElement searchAssignment;
-    @FindBy(xpath = "//input[@value='Bechtle Administration']")
-    private WebElement functionUserVerify;
-    public void löschenFunctionUser(String searchUser){
-        BrowserUtils.waitFor(2);
-        BrowserUtils.clickWithJS(searchAssignment);
-        searchAssignment.sendKeys(searchUser);
-        try{
-            if(functionUserVerify.isDisplayed()){
-                buttonLöschenAssignment();
-            }else{
-                System.out.println("Function User " + searchUser + "not found");
-            }
-        }catch(NoSuchElementException | TimeoutException e){
-            System.out.println("Function User " + searchUser + "not found");
-        }
-
-    }
-    @FindBy(xpath = "//input[@value='999 Prüfer']")
-    private WebElement functionUserVerify2;
-    @FindBy(xpath = "//input[@value='999test']")
-    private WebElement functionUserVerify3;
-    public void löschenFunctionUser2(String searchUser){
-        BrowserUtils.waitFor(2);
-        BrowserUtils.clickWithJS(searchAssignment);
-        searchAssignment.sendKeys(searchUser);
-        try{
-            if(functionUserVerify2.isDisplayed()){
-                buttonLöschenAssignment();
-            }else{
-                System.out.println("Function User " + searchUser + "not found");
-            }
-        }catch(NoSuchElementException | TimeoutException e){
-            System.out.println("Function User " + searchUser + "not found");
-        }
-
-    }
-    public void löschenFunctionUser3(String searchUser){
-        BrowserUtils.waitFor(2);
-        BrowserUtils.clickWithJS(searchAssignment);
-        searchAssignment.sendKeys(searchUser);
-        try{
-            if(functionUserVerify3.isDisplayed()){
-                buttonLöschenAssignment();
-            }else{
-                System.out.println("Function User " + searchUser + "not found");
-            }
-        }catch(NoSuchElementException | TimeoutException e){
-            System.out.println("Function User " + searchUser + "not found");
-        }
-
-    }
-    @FindBy(xpath = "(//i[@data-icon-name='Clear'])[2]")
-    private  WebElement clearSearchBox;
-    public void clearSearchBox(){
-        BrowserUtils.waitFor(3);
-        Actions action = new Actions(driver);
-        action.click(clearSearchBox).build().perform();
+        BrowserUtils.waitForVisibility(userNameAdd2Verify, 6);
+        clickOnUser1.click();
     }
 
     public void setGultigkeitArea() {
@@ -1182,18 +1100,18 @@ public class BenutzerPage extends Base {
     }
 
     public void getChooseEndDatum(String endDatumAuswahlen) {
-        chooseEndDatum.sendKeys(endDatumAuswahlen);
         BrowserUtils.waitFor(2);
+        chooseEndDatum.sendKeys(endDatumAuswahlen);
         Assert.assertTrue(btnUbernehmen().isEnabled());
     }
 
     public void clickSpeichernButton() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         btnSpeichern.click();
     }
 
     public WebElement getTotalZuweisung() {
-        BrowserUtils.waitFor(4);
+        BrowserUtils.waitFor(2);
         System.out.println(totalZuweisung.getText());
         return totalZuweisung;
     }
@@ -1224,32 +1142,31 @@ public class BenutzerPage extends Base {
     }
 
     public void clickGruppenRolle() {
-        clickGruppenRolle.click();
         BrowserUtils.waitFor(2);
+        clickGruppenRolle.click();
+
     }
 
     public void clickGruppenSuchen(String text) {
         BrowserUtils.waitFor(2);
         clickGruppenSuchen.click();
+        BrowserUtils.waitFor(2);
         clickGruppenSuchen.sendKeys("999test");
         BrowserUtils.waitFor(2);
         totalZuweisung.click();
         BrowserUtils.waitFor(2);
         btnUserLöschen.click();
-        BrowserUtils.waitFor(2);
-        btnSpeichern.click();
     }
 
     public void clickFunktionenDelete(String text) {
         BrowserUtils.waitFor(2);
         clickFunktionenSuchen.click();
+        BrowserUtils.waitFor(2);
         clickFunktionenSuchen.sendKeys("220 Prüfer");
         BrowserUtils.waitFor(2);
         totalZuweisung.click();
         BrowserUtils.waitFor(2);
         btnUserLöschen.click();
-        BrowserUtils.waitFor(2);
-        btnSpeichern.click();
     }
     public void clickBtnUbernehmen(){
         BrowserUtils.waitFor(2);

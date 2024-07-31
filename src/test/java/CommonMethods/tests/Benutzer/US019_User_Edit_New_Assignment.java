@@ -13,7 +13,7 @@ public class US019_User_Edit_New_Assignment extends POManager {
     @Description("23158 User Edit New Assignment")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void BenutzerPage_User_Edit_New_Assignment() {
+    public void TC001_User_Edit_New_Assignment() {
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));
         getBenutzerPage()
@@ -30,22 +30,6 @@ public class US019_User_Edit_New_Assignment extends POManager {
         getBenutzerPage().clickFirstCheckBox();
         getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
-        try {
-            getBenutzerPage().löschenFunctionUser("Bechtle Administration");
-        } catch (Exception e) {
-            System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
-            // Optionally log the exception or take other actions if needed
-        }
-        getBenutzerPage().clearSearchBox();
-        try {
-            getBenutzerPage().löschenFunctionUser2("999 Prüfer");
-        } catch (Exception e) {
-            System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
-            // Optionally log the exception or take other actions if needed
-        }
-        getBenutzerPage().clearSearchBox();
-        getBenutzerPage().clickBtnFunktionen();
-        getBenutzerPage().clickBtnGruppenForEdit();
         getBenutzerPage().clickBtnFunktionen();
         getBenutzerPage().clickNeueZuweisung();
         getBenutzerPage().verifyDialogBoxName();
@@ -90,8 +74,13 @@ public class US019_User_Edit_New_Assignment extends POManager {
         getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
 
+        getBenutzerPage().clickBtnCheckMark();
+        getBenutzerPage().clickBtnBearbeiten();
+        //Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
 
-
+        getBenutzerPage().clickFunktionenSuchen("");
+        getBenutzerPage().clickBtnSpeichern();
+        getBenutzerPage().getPopUpMessage();
 
     }
 

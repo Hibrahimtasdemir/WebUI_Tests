@@ -14,24 +14,20 @@ public class US006_User_Filtering_Display_Name extends POManager {
     @Description("23037 User Filtering 'By Display Name'")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void BenutzerPage_User_Filtering_By_Display_Name() {
+    public void TC001_User_Filtering_By_Display_Name() {
 
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
-        getBenutzerPage()
-                .clickFilter();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage().clickFilter();
         Assert.assertTrue(getBenutzerPage().isSideBarDisplayed());
-        getBenutzerPage()
-                .getClickAnzeigenameFilter();
+        getBenutzerPage().getClickAnzeigenameFilter();
         Assert.assertTrue(getBenutzerPage().isSideBarDisplayed());
         getBenutzerPage().sendSuchenAnzeigename("Selim.Durmus");
         getBenutzerPage().getFilterErgebnis();
         Assert.assertTrue(getBenutzerPage().isSideBarDisplayed()); // update
 
 
-        }
+    }
 }
+
