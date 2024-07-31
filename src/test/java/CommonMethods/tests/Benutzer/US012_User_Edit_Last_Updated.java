@@ -35,10 +35,14 @@ public class US012_User_Edit_Last_Updated extends POManager {
         getBenutzerPage().clickBtnGruppen();
         getBenutzerPage().clickNeueZuweisung();
         getBenutzerPage().sendNeueGruppen();
-        //getBenutzerPage().verifyDialogBoxName();
+        getBenutzerPage().clickBtnUbernehmen();
+        getBenutzerPage().clickBtnSpeichern();
+        getBenutzerPage().verifyDialogBoxName();
         getBenutzerPage().clickBtnCheckMark();
         getBenutzerPage().clickBtnBearbeiten();
-        Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
+        //Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
+        Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed() && getBenutzerPage().getBenutzerEditPanel().isEnabled());
+
         getBenutzerPage().clickBtnGruppen();
         //getBenutzerPage().sendGruppenDelete();
         getBenutzerPage().getLöschenGruppen();
@@ -46,8 +50,7 @@ public class US012_User_Edit_Last_Updated extends POManager {
         getBenutzerPage().clickBtnCheckMark();
         getBenutzerPage().clickBtnBearbeiten();
         getBenutzerPage().getAktuelleInfo();
-        //getBenutzerPage().verifyDialogBoxName();
-
+        getBenutzerPage().verifyDialogBoxName();
 
     }
 }

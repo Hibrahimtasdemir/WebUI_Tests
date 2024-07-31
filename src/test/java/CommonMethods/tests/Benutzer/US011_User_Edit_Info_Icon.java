@@ -18,6 +18,13 @@ public class US011_User_Edit_Info_Icon extends POManager {
         getBenutzerPage().openBrowser(Config.getProperty("url"));
         getBenutzerPage().writeSearchText("Benutzer");
         getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage()
+                .clickFilter();
+        String btnStichwortFilter = "Selim.Durmus";
+        for (int i = 0; i < btnStichwortFilter.length(); i++) {
+            char letter = btnStichwortFilter.charAt(i);
+            getBenutzerPage().getClickFilterText(String.valueOf(letter));
+        }
         getBenutzerPage().clickFirstCheckBox();
         getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
@@ -27,7 +34,6 @@ public class US011_User_Edit_Info_Icon extends POManager {
         getBenutzerPage().clickCopyButton();
         String internalId = getBenutzerPage().getInternalIdText();
         Assert.assertNotNull(internalId, "External ID is not copied successfully");
-        //tekrar bakilmali Id de copyalamada problem var
 
     }
 }
