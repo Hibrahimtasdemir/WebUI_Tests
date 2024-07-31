@@ -24,6 +24,7 @@ public class US018_User_Content_Groups extends POManager {
             char letter = btnStichwortFilter.charAt(i);
             getBenutzerPage().getClickFilterText(String.valueOf(letter));
         }
+
         getBenutzerPage().clickFirstCheckBox();
         getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
