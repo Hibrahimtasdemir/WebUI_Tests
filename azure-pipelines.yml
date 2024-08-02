@@ -23,13 +23,9 @@ parameters:
     default: latest
   - name: Profile
     type: string
-    default: Benutzer
+    default: Regression
     values:
-      - Benutzer
-      - Funktionen
-      - Gruppen
-      - OrganizationEinheiten
-      - Rollen
+      - Regression
   - name: targets
     type: object
     default: []
@@ -50,8 +46,8 @@ pool:
     - Agent.Version -gtVersion 3.240.1
 
 jobs:
-  - job: Build
-    displayName: Dev Agent Phase
+  - job: InstallAndVerify
+    displayName: Install and Verify Environment
     timeoutInMinutes: 60
     cancelTimeoutInMinutes: 1
 
@@ -146,6 +142,24 @@ jobs:
               exit 1
             }
 
+  - job: ExecuteTests
+    displayName: Execute Tests
+    timeoutInMinutes: 120
+    dependsOn: InstallAndVerify
+    strategy:
+      matrix:
+        Benutzer:
+          Profile: 'Benutzer'
+        Funktionen:
+          Profile: 'Funktionen'
+        Gruppen:
+          Profile: 'Gruppen'
+        OrganizationEinheiten:
+          Profile: 'OrganizationEinheiten'
+        Rollen:
+          Profile: 'Rollen'
+
+    steps:
       - task: Cache@2
         displayName: 'Cache Maven local repo'
         inputs:
@@ -160,24 +174,24 @@ jobs:
         inputs:
           mavenPomFile: 'pom.xml'
           goals: 'clean test'
-          options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
+          options: '-B -X -P ${{ variables.Profile }}' # Use the variables context
           publishJUnitResults: false  # We'll publish results in a separate step
 
       - task: PowerShell@2
         displayName: 'List target directory contents'
         condition: always()
         inputs:
-          targetType: 'inline'
-          script: |
-            Write-Output "Listing contents of the target directory..."
-            Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
+         targetType: 'inline'
+         script: |
+          Write-Output "Listing contents of the target directory..."
+          Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         condition: always()
         inputs:
           testResultsFormat: 'JUnit'
-          testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           searchFolder: '$(System.DefaultWorkingDirectory)'
           mergeTestResults: true
           testRunTitle: 'Maven TestNG Results'
