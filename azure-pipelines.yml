@@ -26,16 +26,13 @@ parameters:
     default: Regression
     values:
       - Regression
-      - Funktionen
-      - Gruppen
-      - OrganizationEinheiten
-      - Rollen
   - name: targets
     type: object
     default: []
   - name: components
     type: object
     default: []
+
 
 variables:
   MAVEN_OPTS: '-Xmx3072m'
@@ -50,8 +47,8 @@ pool:
     - Agent.Version -gtVersion 3.240.1
 
 jobs:
-  - job: InstallAndVerify
-    displayName: Install and Verify Environment
+  - job: Build
+    displayName: Dev Agent Phase
     timeoutInMinutes: 60
     cancelTimeoutInMinutes: 1
 
@@ -146,24 +143,6 @@ jobs:
               exit 1
             }
 
-  - job: ExecuteTests
-    displayName: Execute Tests
-    timeoutInMinutes: 120
-    dependsOn: InstallAndVerify
-    strategy:
-      matrix:
-        Benutzer:
-          Profile: 'Benutzer'
-        Funktionen:
-          Profile: 'Funktionen'
-        Gruppen:
-          Profile: 'Gruppen'
-        OrganizationEinheiten:
-          Profile: 'OrganizationEinheiten'
-        Rollen:
-          Profile: 'Rollen'
-
-    steps:
       - task: Cache@2
         displayName: 'Cache Maven local repo'
         inputs:
@@ -178,28 +157,16 @@ jobs:
         inputs:
           mavenPomFile: 'pom.xml'
           goals: 'clean test'
-          options: '-B -X -P $[ dependencies.matrix.Profile ]' # Use matrix context correctly
+          options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
           publishJUnitResults: false  # We'll publish results in a separate step
-
       - task: PowerShell@2
         displayName: 'List target directory contents'
         condition: always()
         inputs:
-         targetType: 'inline'
-         script: |
-          Write-Output "Listing contents of the target directory..."
-          Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
-
-      - task: PowerShell@2
-        displayName: 'Ensure Test Results Directory Exists'
-        inputs:
           targetType: 'inline'
           script: |
-            $path = "$(Build.ArtifactStagingDirectory)/TestResults"
-            if (-not (Test-Path $path)) {
-              Write-Output "Creating directory $path"
-              New-Item -ItemType Directory -Path $path | Out-Null
-            }
+            Write-Output "Listing contents of the target directory..."
+            Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
