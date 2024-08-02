@@ -23,9 +23,13 @@ parameters:
     default: latest
   - name: Profile
     type: string
-    default: Regression
+    default: Benutzer
     values:
-      - Regression
+      - Benutzer
+      - Funktionen
+      - Gruppen
+      - OrganizationEinheiten
+      - Rollen
   - name: targets
     type: object
     default: []
