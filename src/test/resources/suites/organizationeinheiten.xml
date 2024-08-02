@@ -1,23 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
-<suite name=" test suite"  parallel="tests" thread-count="5">
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="test suite" parallel="tests" thread-count="5">
     <!-- parallel="tests" thread-count="3" -->
 
     <listeners>
         <listener class-name="CommonMethods.listener.ExtentReportListener"/>
-        <listener class-name="CommonMethods.listener.AllureReportListener"></listener>
+        <listener class-name="CommonMethods.listener.AllureReportListener"/>
     </listeners>
-
 
     <test name="Organizationseinheiten">
         <classes>
-            <class name="CommonMethods.tests.OrganizationEinheiten.US001_OE_Tree_Expand"></class>
-            <class name="CommonMethods.tests.OrganizationEinheiten.US002_OE_Breadcrumb_Navigation"></class>
-            <class name="CommonMethods.tests.OrganizationEinheiten.US003_OE_Fullscreen"></class>
-            <class name="CommonMethods.tests.OrganizationEinheiten.US004_OE_View"></class>
+            <class name="CommonMethods.tests.OrganizationEinheiten.US001_OE_Tree_Expand"/>
+            <class name="CommonMethods.tests.OrganizationEinheiten.US002_OE_Breadcrumb_Navigation"/>
+            <class name="CommonMethods.tests.OrganizationEinheiten.US003_OE_Fullscreen"/>
+            <class name="CommonMethods.tests.OrganizationEinheiten.US004_OE_View"/>
         </classes>
     </test>
-
-
 </suite>
-

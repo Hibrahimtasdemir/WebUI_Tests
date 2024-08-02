@@ -18,32 +18,71 @@ import static CommonMethods.pagefactory.Annotations.driver;
 public class FunctionPage extends Base {
     @FindBy(css = "#SearchBox17")
     private WebElement txtSearchbox;
+    public void writeSearchText(String searchText) {
+        BrowserUtils.waitFor(2);
+        txtSearchbox.click();
+        txtSearchbox.sendKeys(searchText);
+    }
     @FindBy(css = ".highlighted.highlighted-211")
     private WebElement btnFunction;
-    @FindBy(xpath = "(//div[@class='ms-TooltipHost root-288'])[8]")
-    private WebElement txtEdit;
+    public void clickFunctionBtn() {
+        BrowserUtils.waitFor(3);
+        if (btnFunction.isEnabled()) {
+            btnFunction.click();
+            BrowserUtils.waitForVisibility(mainMenuBar, 5);
+        }
+    }
     @FindBy(xpath = "//button[@title='Bearbeiten']")
     private WebElement btnEdit;
-    @FindBy(xpath = "(//button[@type='button'])[24]")
-    private WebElement btnUser;
+    public WebElement getBtnEdit() {
+        BrowserUtils.waitFor(6);
+        btnEdit.click();
+        return btnEdit;
+    }
     @FindBy(css = "#commandBarContainer")
     private WebElement mainMenuBar;
+    public WebElement getMainMenuBar() {
+        return mainMenuBar;
+    }
     @FindBy(xpath = "(//button[@role='menuitem'])[4]")   //*[text()='Liste']
     private WebElement listMenu;
-    @FindBy(css = "ul.ms-ContextualMenu-list")
-    private WebElement listPanel;
-    @FindBy(xpath = "//li[@role='presentation'][1]")
-    private WebElement listView;
-    @FindBy(xpath = "//li[@role='presentation'][2]")
-    private WebElement compactView;
     @FindBy(css = "div.ms-DetailsList")
     private WebElement listTable;
+    public void selectListView() {
+        listMenu.click();
+        BrowserUtils.waitForVisibility(listPanel, 2);
+
+        if (listView.isEnabled()) {
+            listView.click();
+            BrowserUtils.waitForVisibility(listTable, 3);
+        }
+    }
     @FindBy(css = "div.ms-DetailsList.ms-DetailsList--Compact")
     private WebElement compactTable;
-    @FindBy(css = "div.ms-Modal-scrollableContent")
-    private WebElement functionPanel;
+    @FindBy(xpath = "//li[@role='presentation'][2]")
+    private WebElement compactView;
+    @FindBy(xpath = "//li[@role='presentation'][1]")
+    private WebElement listView;
+    @FindBy(css = "ul.ms-ContextualMenu-list")
+    private WebElement listPanel;
+    public void selectCompactView() {
+        BrowserUtils.waitFor(3);
+        controlledClick(listMenu, listPanel);
+        BrowserUtils.waitForVisibility(listPanel, 3);
+        if (compactView.isEnabled()) {
+            compactView.click();
+            BrowserUtils.waitForVisibility(compactTable, 5);
+        }
+    }
     @FindBy(css = "span.ms-Dialog-action>button")
     private WebElement btnCreateFunction;
+    public WebElement getBtnCreateFunction() {
+        BrowserUtils.waitFor(2);
+        if (btnCreateFunction.isEnabled()) {
+            btnCreateFunction.click();
+        }
+        return btnCreateFunction;
+    }
     @FindBy(xpath = "(//button[contains(@class,'ms-ComboBox-CaretDown-button')])[1]")
     private WebElement comboBoxOrganisation;
     //css = "div.ms-ComboBox-container:nth-child(1)>div"
@@ -253,9 +292,7 @@ public class FunctionPage extends Base {
         return blueRibbon;
     }
 
-    public WebElement getMainMenuBar() {
-        return mainMenuBar;
-    }
+
 
     public WebElement setBtnHerunterladen() {
         BrowserUtils.waitFor(2);
@@ -327,11 +364,7 @@ public class FunctionPage extends Base {
         Assert.assertTrue(getButtonUbernehmen().isEnabled());
     }
 
-    public WebElement getBtnEdit() {
-        BrowserUtils.waitFor(6);
-        btnEdit.click();
-        return btnEdit;
-    }
+
 
     public void setBreadcrumbIcon() {
         BrowserUtils.waitFor(2);
@@ -549,13 +582,7 @@ public class FunctionPage extends Base {
         cbbRoleLesen.click();
         return cbbRoleLesen;
     }
-    public WebElement getBtnCreateFunction() {
-        BrowserUtils.waitFor(2);
-        if (btnCreateFunction.isEnabled()) {
-            btnCreateFunction.click();
-        }
-        return btnCreateFunction;
-    }
+
     public void selectCbb(WebElement cbb, WebElement cbbOption) {
         cbb.click();
         BrowserUtils.clickWithJS(cbb);
@@ -583,30 +610,14 @@ public class FunctionPage extends Base {
         return compactTable;
     }
 
-    public void selectListView() {
-        listMenu.click();
-        BrowserUtils.waitForVisibility(listPanel, 2);
 
-        if (listView.isEnabled()) {
-            listView.click();
-            BrowserUtils.waitForVisibility(listTable, 3);
-        }
-    }
 
     public void openBrowser(String url) {
         driver.get(url);
         BrowserUtils.waitFor(2);
     }
 
-    public void selectCompactView() {
-       BrowserUtils.waitFor(3);
-        controlledClick(listMenu, listPanel);
-        BrowserUtils.waitForVisibility(listPanel, 3);
-        if (compactView.isEnabled()) {
-            compactView.click();
-            BrowserUtils.waitForVisibility(compactTable, 5);
-        }
-    }
+
 
     public void controlledClick(WebElement element, WebElement control) {
         try {
@@ -622,20 +633,9 @@ public class FunctionPage extends Base {
         BrowserUtils.waitForVisibility(control, 5);
     }
 
-    public void writeSearchText(String searchText) {
-        BrowserUtils.waitFor(2);
-        txtSearchbox.click();
-        txtSearchbox.sendKeys(searchText);
-    }
 
-    public void clickFunctionBtn() {
-        BrowserUtils.waitFor(3);
-        if (btnFunction.isEnabled()) {
-            btnFunction.click();
-            BrowserUtils.waitForVisibility(mainMenuBar, 5);
-        }
 
-    }
+
 
     public WebElement getComboBoxOrganizationEinheit(String Einheit) {
         BrowserUtils.waitFor(2);

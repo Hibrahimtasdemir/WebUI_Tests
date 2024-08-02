@@ -1,96 +1,85 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="parallel test suite" parallel="tests" thread-count="15">
 
-
     <listeners>
-        <listener class-name="CommonMethods.listener.AllureReportListener" />
-        <listener class-name="CommonMethods.listener.ExtentReportListener" />
+        <listener class-name="CommonMethods.listener.AllureReportListener"/>
+        <listener class-name="CommonMethods.listener.ExtentReportListener"/>
     </listeners>
 
     <test name="BenutzerPage">
         <classes>
-            <class name="CommonMethods.tests.Benutzer.US001_User_Fullscreen"></class>
-            <class name="CommonMethods.tests.Benutzer.US002_User_View"></class>
-            <class name="CommonMethods.tests.Benutzer.US003_User_Breadcrumb_Navigation"></class>
-            <class name="CommonMethods.tests.Benutzer.US004_User_Filter_Status"></class>
-            <class name="CommonMethods.tests.Benutzer.US005_User_Filtering_By_Keyword"></class>
-            <class name="CommonMethods.tests.Benutzer.US006_User_Filtering_Display_Name"></class>
-            <class name="CommonMethods.tests.Benutzer.US007_User_Filtering_Last_Change"></class>
-            <class name="CommonMethods.tests.Benutzer.US008_User_Edit_Functions"></class>
-            <class name="CommonMethods.tests.Benutzer.US009_User_Edit_Groups"></class>
-            <class name="CommonMethods.tests.Benutzer.US010_User_Edit_Modules"></class>
-            <class name="CommonMethods.tests.Benutzer.US011_User_Edit_Info_Icon"></class>
-            <class name="CommonMethods.tests.Benutzer.US012_User_Edit_Last_Updated"></class>
-            <class name="CommonMethods.tests.Benutzer.US013_User_Content_Last_Change"></class>
-            <class name="CommonMethods.tests.Benutzer.US014_User_Edit"></class>
-            <class name="CommonMethods.tests.Benutzer.US015_User_Content"></class>
-            <class name="CommonMethods.tests.Benutzer.US016_User_Content_Display_Name"></class>
-            <class name="CommonMethods.tests.Benutzer.US017_User_Content_Functions"></class>
-            <class name="CommonMethods.tests.Benutzer.US018_User_Content_Groups"></class>
-            <class name="CommonMethods.tests.Benutzer.US019_User_Edit_New_Assignment"></class>
+            <class name="CommonMethods.tests.Benutzer.US001_User_Fullscreen"/>
+            <class name="CommonMethods.tests.Benutzer.US002_User_View"/>
+            <class name="CommonMethods.tests.Benutzer.US003_User_Breadcrumb_Navigation"/>
+            <class name="CommonMethods.tests.Benutzer.US004_User_Filter_Status"/>
+            <class name="CommonMethods.tests.Benutzer.US005_User_Filtering_By_Keyword"/>
+            <class name="CommonMethods.tests.Benutzer.US006_User_Filtering_Display_Name"/>
+            <class name="CommonMethods.tests.Benutzer.US007_User_Filtering_Last_Change"/>
+            <class name="CommonMethods.tests.Benutzer.US008_User_Edit_Functions"/>
+            <class name="CommonMethods.tests.Benutzer.US009_User_Edit_Groups"/>
+            <class name="CommonMethods.tests.Benutzer.US010_User_Edit_Modules"/>
+            <class name="CommonMethods.tests.Benutzer.US011_User_Edit_Info_Icon"/>
+            <class name="CommonMethods.tests.Benutzer.US012_User_Edit_Last_Updated"/>
+            <class name="CommonMethods.tests.Benutzer.US013_User_Content_Last_Change"/>
+            <class name="CommonMethods.tests.Benutzer.US014_User_Edit"/>
+            <class name="CommonMethods.tests.Benutzer.US015_User_Content"/>
+            <class name="CommonMethods.tests.Benutzer.US016_User_Content_Display_Name"/>
+            <class name="CommonMethods.tests.Benutzer.US017_User_Content_Functions"/>
+            <class name="CommonMethods.tests.Benutzer.US018_User_Content_Groups"/>
+            <class name="CommonMethods.tests.Benutzer.US019_User_Edit_New_Assignment"/>
         </classes>
     </test>
+
     <test name="FunctionPage">
         <classes>
-            <class name="CommonMethods.tests.Funktionen.US001_Show_Functions" ></class>
-            <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"></class>
-            <class name="CommonMethods.tests.Funktionen.US003_Function_Delete"></class>
-            <class name="CommonMethods.tests.Funktionen.US004_Menu_Edit_Function_Add_User"></class>
-            <class name="CommonMethods.tests.Funktionen.US005_Function_Menu_Filter"></class>
-            <class name="CommonMethods.tests.Funktionen.US006_Function_Breadcrumb"></class>
-            <class name="CommonMethods.tests.Funktionen.US007_Menu_Edit_Function_Remove"></class>
-            <class name="CommonMethods.tests.Funktionen.US008_Function_Menu_Download"></class>
-            <class name="CommonMethods.tests.Funktionen.US009_Function_Menu_Fullscreen"></class>
-            <class name="CommonMethods.tests.Funktionen.US010_Function_Content_Organinizational_Filter"></class>
-            <class name="CommonMethods.tests.Funktionen.US011_Function_Content_Role_Filter"></class>
-            <class name="CommonMethods.tests.Funktionen.US012_Function_Content_Drop_Down_List"></class>
-            <class name="CommonMethods.tests.Funktionen.US013_Function_Content_View"></class>
-            <class name="CommonMethods.tests.Funktionen.US014_Function_Content_Add_On"></class>
+            <class name="CommonMethods.tests.Funktionen.US001_Show_Functions"/>
+            <class name="CommonMethods.tests.Funktionen.US002_Menu_Create_New_Function"/>
+            <class name="CommonMethods.tests.Funktionen.US003_Function_Delete"/>
+            <class name="CommonMethods.tests.Funktionen.US004_Menu_Edit_Function_Add_User"/>
+            <class name="CommonMethods.tests.Funktionen.US005_Function_Menu_Filter"/>
+            <class name="CommonMethods.tests.Funktionen.US006_Function_Breadcrumb"/>
+            <class name="CommonMethods.tests.Funktionen.US007_Menu_Edit_Function_Remove"/>
+            <class name="CommonMethods.tests.Funktionen.US008_Function_Menu_Download"/>
+            <class name="CommonMethods.tests.Funktionen.US009_Function_Menu_Fullscreen"/>
+            <class name="CommonMethods.tests.Funktionen.US010_Function_Content_Organinizational_Filter"/>
+            <class name="CommonMethods.tests.Funktionen.US011_Function_Content_Role_Filter"/>
+            <class name="CommonMethods.tests.Funktionen.US012_Function_Content_Drop_Down_List"/>
+            <class name="CommonMethods.tests.Funktionen.US013_Function_Content_View"/>
+            <class name="CommonMethods.tests.Funktionen.US014_Function_Content_Add_On"/>
         </classes>
     </test>
 
     <test name="GruppenPage">
         <classes>
-            <class name="CommonMethods.tests.Gruppen.US001_Groups_Create_New_Group"></class>
-            <class name="CommonMethods.tests.Gruppen.US002_Groups_Delete_Group"></class>
-            <class name="CommonMethods.tests.Gruppen.US003_Groups_Edit_Group_Add_Users"></class>
-            <class name="CommonMethods.tests.Gruppen.US004_Groups_Edit_Group_Remove_Assignment"></class>
-            <class name="CommonMethods.tests.Gruppen.US005_Groups_Edit_Group_Add_Group"></class>
-            <class name="CommonMethods.tests.Gruppen.US006_Groups_Menu_Download"></class>
-            <class name="CommonMethods.tests.Gruppen.US007_Groups_Configure_Modules"></class>
-            <class name="CommonMethods.tests.Gruppen.US008_Groups_Menu_Filter"></class>
-            <class name="CommonMethods.tests.Gruppen.US009_Groups_Menu_Upload"></class>
-            <class name="CommonMethods.tests.Gruppen.US010_Groups_Menu_Information"></class>
-            <class name="CommonMethods.tests.Gruppen.US011_Groups_Menu_Fullscreen"></class>
+            <class name="CommonMethods.tests.Gruppen.US001_Groups_Create_New_Group"/>
+            <class name="CommonMethods.tests.Gruppen.US002_Groups_Delete_Group"/>
+            <class name="CommonMethods.tests.Gruppen.US003_Groups_Edit_Group_Add_Users"/>
+            <class name="CommonMethods.tests.Gruppen.US004_Groups_Edit_Group_Remove_Assignment"/>
+            <class name="CommonMethods.tests.Gruppen.US005_Groups_Edit_Group_Add_Group"/>
+            <class name="CommonMethods.tests.Gruppen.US006_Groups_Menu_Download"/>
+            <class name="CommonMethods.tests.Gruppen.US007_Groups_Configure_Modules"/>
+            <class name="CommonMethods.tests.Gruppen.US008_Groups_Menu_Filter"/>
+            <class name="CommonMethods.tests.Gruppen.US009_Groups_Menu_Upload"/>
+            <class name="CommonMethods.tests.Gruppen.US010_Groups_Menu_Information"/>
+            <class name="CommonMethods.tests.Gruppen.US011_Groups_Menu_Fullscreen"/>
         </classes>
     </test>
-    
+
     <test name="Organizationseinheiten">
         <classes>
-            <class name="CommonMethods.tests.OrganizationEinheiten.US001_OE_Tree_Expand"></class>
-            <class name="CommonMethods.tests.OrganizationEinheiten.US002_OE_Breadcrumb_Navigation"></class>
-            <class name="CommonMethods.tests.OrganizationEinheiten.US003_OE_Fullscreen"></class>
-            <class name="CommonMethods.tests.OrganizationEinheiten.US004_OE_View"></class>
+            <class name="CommonMethods.tests.OrganizationEinheiten.US001_OE_Tree_Expand"/>
+            <class name="CommonMethods.tests.OrganizationEinheiten.US002_OE_Breadcrumb_Navigation"/>
+            <class name="CommonMethods.tests.OrganizationEinheiten.US003_OE_Fullscreen"/>
+            <class name="CommonMethods.tests.OrganizationEinheiten.US004_OE_View"/>
         </classes>
     </test>
-    
+
     <test name="RollenPage">
         <classes>
-            <class name="CommonMethods.tests.Rollen.US001_Rollen_Menu"></class>
-            <class name="CommonMethods.tests.Rollen.US002_Rollen_Content"></class>
+            <class name="CommonMethods.tests.Rollen.US001_Rollen_Menu"/>
+            <class name="CommonMethods.tests.Rollen.US002_Rollen_Content"/>
         </classes>
     </test>
 
 </suite>
-
-<!--
-
- <test name="LoginMain" parallel="classes" >
-        <classes>
-            <class name="testngpractise.WebLogin" />
-            <class name="testngpractise.MainPage" />
-        </classes>
-    </test>
-
--->
