@@ -26,6 +26,10 @@ parameters:
     default: Regression
     values:
       - Regression
+      - Funktionen
+      - Gruppen
+      - OrganizationEinheiten
+      - Rollen
   - name: targets
     type: object
     default: []
@@ -174,7 +178,7 @@ jobs:
         inputs:
           mavenPomFile: 'pom.xml'
           goals: 'clean test'
-          options: '-B -X -P ${{ variables.Profile }}' # Use the variables context
+          options: '-B -X -P $[ dependencies.matrix.Profile ]' # Use matrix context correctly
           publishJUnitResults: false  # We'll publish results in a separate step
 
       - task: PowerShell@2
@@ -185,6 +189,17 @@ jobs:
          script: |
           Write-Output "Listing contents of the target directory..."
           Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
+
+      - task: PowerShell@2
+        displayName: 'Ensure Test Results Directory Exists'
+        inputs:
+          targetType: 'inline'
+          script: |
+            $path = "$(Build.ArtifactStagingDirectory)/TestResults"
+            if (-not (Test-Path $path)) {
+              Write-Output "Creating directory $path"
+              New-Item -ItemType Directory -Path $path | Out-Null
+            }
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
