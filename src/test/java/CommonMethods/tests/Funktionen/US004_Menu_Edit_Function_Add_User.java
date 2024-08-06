@@ -35,7 +35,7 @@ public class US004_Menu_Edit_Function_Add_User extends POManager {
         String[] expectedValues = {"Unbeschränkt gültig", "Benutzerdefiniert", "Aktuelle Woche",
                 "Aktueller Monat", "Nächste Woche", "Nächster Monat"};
         Assert.assertTrue(getFunctionPage().getListOfTimeAssignments(expectedValues), "One or more of the expected values are not available.");
-
+        getFunctionPage().getValidElementText("Unb");
         getFunctionPage().getUnbeschranktGultig();
         getFunctionPage().setGultigkeitArea();
         getFunctionPage().setBenutzerDefiniert();

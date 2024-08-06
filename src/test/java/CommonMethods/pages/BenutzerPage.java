@@ -19,7 +19,6 @@ import static CommonMethods.pagefactory.Annotations.driver;
 public class BenutzerPage extends Base {
     @FindBy(css = "#SearchBox17")
     private WebElement txtSearchbox;
-
     @FindBy(css = ".highlighted.highlighted-211")
     private WebElement btnBenutzer;
     @FindBy(xpath = "//button[@aria-label='Vollbildschirm']")
@@ -28,34 +27,26 @@ public class BenutzerPage extends Base {
     private WebElement mainMenuBar;
     @FindBy(xpath = "//div[@data-focuszone-id='FocusZone2']")
     private WebElement blueRibbon;
-
     @FindBy(css = "#contentContainer")
     private WebElement sideBar;
-
     @FindBy(xpath = "//div[contains(@class,'headerInvisible')]")
     private WebElement blueRibbonControlElement;
-
     @FindBy(css = ".navbarContent")
     private List<WebElement> sideBarControlElement;
     @FindBy(xpath = "//div[@id='detailsContainer']")
     private List<WebElement> breadcrumbControlElement;
-
     @FindBy(xpath = "(//div[contains(@class, 'ms-Callout')])[2]")
     private WebElement listeOptionMenu;
-
     @FindBy(xpath = "(//button[@role='menuitem'])[2]")
     private WebElement userListBtn;
     @FindBy(xpath = "(//button[@role='menuitemcheckbox'])[2]")
     private WebElement clickKompakte;
-
     @FindBy(xpath = "//span[contains(text(),'Liste')]")
     private WebElement userButtonListe2;
-
     public List<WebElement> getList() {
         //  BrowserUtils.takeScreenshot("Kompakte");
         return list;
     }
-
     @FindBy(css = ".ms-List-cell")
     private List<WebElement> list;
 

@@ -13,7 +13,7 @@ public class US019_User_Edit_New_Assignment extends POManager {
     @Description("23158 User Edit New Assignment")
     @Severity(SeverityLevel.CRITICAL)
 
-    public void TC001_User_Edit_New_Assignment() {
+    public void BenutzerPage_User_Edit_New_Assignment() {
         getBenutzerPage()
                 .openBrowser(Config.getProperty("url"));
         getBenutzerPage()

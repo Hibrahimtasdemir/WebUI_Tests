@@ -43,7 +43,7 @@ public class GruppenPage extends Base {
     /*
     This locator provides CSS for "Navigation durchsuchen" to enter any data
      */
-    @FindBy(css = "#SearchBox17")
+    @FindBy(xpath = "//input[@placeholder='Navigation durchsuchen']")
     private WebElement txtSearchbox;
     /*
     This element is for clicking Gruppen after entering any data in search box
@@ -53,7 +53,7 @@ public class GruppenPage extends Base {
     /*
     This element gives us the locator when you want to enter the data in "Gruppenname"
      */
-    @FindBy(xpath = "(//input[@type='text'])[1]")
+    @FindBy(xpath = "//input[@placeholder='Tragen Sie einen Gruppennamen ein']")
     private WebElement createGroupName;
     /*
     The locator for "Erstellen" button when you want to create a new group

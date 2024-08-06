@@ -8,20 +8,26 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.Browser;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.NoSuchElementException;
 
 import static CommonMethods.pagefactory.Annotations.driver;
 
+
 public class FunctionPage extends Base {
-    @FindBy(css = "#SearchBox17")
+
+    @FindBy(xpath = "//input[@placeholder='Navigation durchsuchen']")
     private WebElement txtSearchbox;
     public void writeSearchText(String searchText) {
-        BrowserUtils.waitFor(2);
-        txtSearchbox.click();
-        txtSearchbox.sendKeys(searchText);
+            BrowserUtils.waitFor(3);
+            txtSearchbox.clear();
+            txtSearchbox.sendKeys(searchText);
+
     }
     @FindBy(css = ".highlighted.highlighted-211")
     private WebElement btnFunction;
@@ -35,7 +41,7 @@ public class FunctionPage extends Base {
     @FindBy(xpath = "//button[@title='Bearbeiten']")
     private WebElement btnEdit;
     public WebElement getBtnEdit() {
-        BrowserUtils.waitFor(6);
+        BrowserUtils.waitFor(5);
         btnEdit.click();
         return btnEdit;
     }
@@ -135,14 +141,15 @@ public class FunctionPage extends Base {
     @FindBy(xpath = "//div[contains(text(),'Ibrahim.Tasdemir')]")
     private WebElement userNameVerify;
 
+    @FindBy(xpath = "//div[contains(text(),'104')]")
+    private WebElement clickOn104;
     public WebElement getClickOn104() {
         BrowserUtils.waitFor(6);
         clickOn104.click();
         return clickOn104;
     }
 
-    @FindBy(xpath = "//div[contains(text(),'104')]")
-    private WebElement clickOn104;
+
     @FindBy(css = ".ms-Dropdown")
     private WebElement gultigkeitArea;
     @FindBy(css = ".ms-Suggestions-itemButton")
@@ -155,7 +162,7 @@ public class FunctionPage extends Base {
     private WebElement functionEditPanel;
     @FindBy(xpath = "//i[@data-icon-name='Filter']")
     private WebElement filterIcon;
-    @FindBy(css = "input.ms-TextField-field")
+    @FindBy(xpath = "//input[@placeholder='Nach Stichwort filtern']")
     private WebElement stichwortFilternField;
     @FindBy(css = ".ms-List-page")
     private WebElement filteredList;
@@ -208,9 +215,6 @@ public class FunctionPage extends Base {
         BrowserUtils.waitFor(2);
         BrowserUtils.clickWithJS(searchAssignment);
         searchAssignment.sendKeys(searchUser);
-
-
-
     }
     public void setClickAbbrechen() {
         BrowserUtils.waitFor(2);
@@ -357,6 +361,18 @@ public class FunctionPage extends Base {
         }
         return true;
     }
+    public String getValidElementText(String expectedPrefix) {
+        BrowserUtils.waitFor(2);
+
+        for (WebElement element : listOfTimeAssignments) {
+            String text = element.getText();
+            if (text.startsWith(expectedPrefix)) {
+                return text;
+            }
+        }
+
+        return "No element found with prefix: " + expectedPrefix;
+    }
 
     public void getChooseEndDatum(String endDatumAuswahlen) {
         chooseEndDatum.sendKeys(endDatumAuswahlen);
@@ -390,12 +406,6 @@ public class FunctionPage extends Base {
 
         }
     }*/
-    public void btnsecondLoschen() {
-        BrowserUtils.waitFor(5);
-        Actions action = new Actions(driver);
-        action.click(btnLoschen2).build().perform();
-    }
-
     @FindBy(xpath = "(//button[@title='Löschen'])[2]")
     private WebElement btnLoschenAssignment;
     public void buttonLöschenAssignment(){
@@ -420,8 +430,6 @@ public class FunctionPage extends Base {
         }
 
     }
-
-
 
     public void keywordFilter(char keyword){
         BrowserUtils.waitFor(2);
@@ -632,10 +640,6 @@ public class FunctionPage extends Base {
         }
         BrowserUtils.waitForVisibility(control, 5);
     }
-
-
-
-
 
     public WebElement getComboBoxOrganizationEinheit(String Einheit) {
         BrowserUtils.waitFor(2);

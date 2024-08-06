@@ -23,20 +23,15 @@ parameters:
     default: latest
   - name: Profile
     type: string
-    default: Benutzer
+    default: Regression
     values:
-      - Benutzer
-      - Funktionen
-      - Gruppen
-      - OrganizationEinheiten
-      - Rollen
+      - Regression
   - name: targets
     type: object
     default: []
   - name: components
     type: object
     default: []
-
 
 variables:
   MAVEN_OPTS: '-Xmx3072m'
@@ -161,7 +156,7 @@ jobs:
         inputs:
           mavenPomFile: 'pom.xml'
           goals: 'clean test'
-          options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
+          options: '-B -X -P ${{ parameters.Profile }} -Dsurefire.suiteXmlFiles=src/test/resources/suites/benutzer.xml,src/test/resources/suites/funktionen.xml,src/test/resources/suites/gruppen.xml,src/test/resources/suites/organizationeinheiten.xml,src/test/resources/suites/rollen.xml' # Specify the suite XML files
           publishJUnitResults: false  # We'll publish results in a separate step
       - task: PowerShell@2
         displayName: 'List target directory contents'
