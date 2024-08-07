@@ -61,7 +61,7 @@ public class BenutzerPage extends Base {
     private WebElement btnDropDownBenutzer;
 
     // Filter
-    @FindBy(xpath = "//i[contains(text(),'\uE71C')]") ////button[@aria-label='Filter']
+    @FindBy(css = "button[type='button'][role='menuitem'][aria-label='Filter']")
     private WebElement btnFilter;
 
     //Status
@@ -250,8 +250,6 @@ public class BenutzerPage extends Base {
     private WebElement elementPageNewScroll;
     @FindBy(xpath = "//span[text()='Anzeigename']")
     private WebElement clickAnzeigeName;
-    @FindBy(xpath = "//input[@placeholder='Nach Stichwort filtern']")
-    private WebElement clickNachStichWortSuchen;
     @FindBy(xpath = "//input[@aria-haspopup='listbox']")
     private WebElement addUserFunktionenInput;
     @FindBy(xpath = "//div[contains(text(),'220 Prüfer')]")
@@ -489,7 +487,7 @@ public class BenutzerPage extends Base {
 
     public void clickFilter() {
         BrowserUtils.waitFor(4);
-        btnFilter.click();
+        BrowserUtils.clickWithJS(btnFilter);
     }
 
     public void clickStatusOptionMenu() {

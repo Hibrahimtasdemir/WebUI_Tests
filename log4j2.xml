@@ -1,40 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="WARN">
-
     <Properties>
         <Property name="basePath">./logs</Property>
     </Properties>
     <Appenders>
+        <!-- Console Appender with a consistent pattern -->
         <Console name="Console" target="SYSTEM_OUT">
             <PatternLayout pattern="%d{dd MMM yyyy HH:mm:ss,SSS} [%t] %-5level %logger{36} - %msg%n"/>
         </Console>
 
-        <File name="MyFile" fileName="logs/app.log">
-            <PatternLayout pattern="%d %p %c [%t] %m%n"/>
+        <!-- File Appender with a consistent pattern -->
+        <File name="MyFile" fileName="${basePath}/app.log">
+            <PatternLayout pattern="%d{dd MMM yyyy HH:mm:ss,SSS} [%t] %-5level %logger{36} - %msg%n"/>
         </File>
 
-        <RollingFile name="File" fileName="${basePath}/prints.log"
+        <!-- Rolling File Appender with size and time-based rotation -->
+        <RollingFile name="RollingFile" fileName="${basePath}/prints.log"
                      filePattern="${basePath}/prints-%d{yyyy-MM-dd-HH-mm-ss}.log">
-            <PatternLayout
-                    pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
-            <SizeBasedTriggeringPolicy size="500"/>
+            <PatternLayout pattern="%d{dd MMM yyyy HH:mm:ss,SSS} [%t] %-5level %logger{36} - %msg%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10MB"/>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
         </RollingFile>
 
+        <!-- Async Appender for performance -->
+        <Async name="Async">
+            <AppenderRef ref="RollingFile"/>
+        </Async>
     </Appenders>
     <Loggers>
-
+        <!-- Specific Logger Configuration -->
         <Logger name="alpha.Demo" level="error" additivity="false">
             <AppenderRef ref="Console"/>
         </Logger>
-        <logger name="io.netty" level="error" additivity="false">
+        <Logger name="io.netty" level="error" additivity="false">
             <AppenderRef ref="Console"/>
-        </logger>
+        </Logger>
 
-
+        <!-- Root Logger Configuration -->
         <Root level="info">
             <AppenderRef ref="Console"/>
             <AppenderRef ref="MyFile"/>
-
+            <AppenderRef ref="Async"/>
         </Root>
     </Loggers>
 </Configuration>

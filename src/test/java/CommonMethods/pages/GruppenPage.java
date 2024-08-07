@@ -90,7 +90,7 @@ public class GruppenPage extends Base {
     private WebElement btnLoschenAssignment;
     @FindBy(css = ".Toastify")
     private WebElement notificationPanel;
-    @FindBy(xpath = "//i[@data-icon-name='Filter']")
+    @FindBy(css = "button[type='button'][role='menuitem'][aria-label='Filter']")
     private WebElement filterIcon;
     @FindBy(css = "input.ms-TextField-field")
     private WebElement stichwortFilternArea;
@@ -159,15 +159,14 @@ public class GruppenPage extends Base {
     private WebElement lastUpdate;
     @FindBy(css ="span.ms-MessageBar-innerText > span")
     private WebElement exportFileNotificationMessage;
-    @FindBy(xpath = "//button[@title='Herunterladen']")
-    private WebElement buttonGroupDownload;
+
     @FindBy(xpath = "(//div[contains (@class,'ms-ScrollablePane--contentContainer')])[2]")
     private WebElement moduleConfigurationArea;
     @FindBy(css = "button.ms-Toggle-background[role='switch'][data-testid='defaultModulesToggle']")
     private WebElement buttonVerebteModul;
     @FindBy(xpath = "//span[contains(text(), 'GroupT')]")
     private List <WebElement> filteredNameList;
-    @FindBy(xpath = "//button[@title='Hochladen']")
+    @FindBy(xpath = "//span[@text()='Hochladen']")
     private WebElement buttonGroupUpload;
     @FindBy(xpath = "//i[@data-icon-name='info']")
     private WebElement infoButton;
@@ -251,6 +250,8 @@ public class GruppenPage extends Base {
     public WebElement getModuleConfigurationArea() {
         return moduleConfigurationArea;
     }
+    @FindBy(xpath = "//span[text()='Herunterladen']")
+    private WebElement buttonGroupDownload;
     public void buttonGroupDownload(){
         BrowserUtils.waitFor(2);
         if(buttonGroupDownload.isEnabled()) {
@@ -298,6 +299,7 @@ public class GruppenPage extends Base {
 
     public void searchAssignmentField(String searchGroup){
         BrowserUtils.waitFor(2);
+        String groupName = groupNameVerifyAssignment.getText();
         BrowserUtils.clickWithJS(searchAssignment);
         searchAssignment.sendKeys(searchGroup);
         try {
@@ -471,7 +473,7 @@ public class GruppenPage extends Base {
     }
     public void clickFilterIcon() {
         BrowserUtils.waitFor(15);
-        filterIcon.click();
+        BrowserUtils.clickWithJS(filterIcon);
     }
     public WebElement getNotificationPanel() {
         BrowserUtils.waitFor(4);

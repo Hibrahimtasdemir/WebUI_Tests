@@ -45,15 +45,18 @@ public class FunctionPage extends Base {
         btnEdit.click();
         return btnEdit;
     }
-    @FindBy(css = "#commandBarContainer")
+    @FindBy(css = "div#commandBarContainer")
     private WebElement mainMenuBar;
     public WebElement getMainMenuBar() {
         return mainMenuBar;
     }
-    @FindBy(xpath = "(//button[@role='menuitem'])[4]")   //*[text()='Liste']
+    @FindBy(xpath = "//button[@type='button' and @role='menuitem' and @aria-expanded='false' and @aria-haspopup='true']")   //*[text()='Liste']
     private WebElement listMenu;
     @FindBy(css = "div.ms-DetailsList")
     private WebElement listTable;
+    public WebElement getListTable() {
+        return listTable;
+    }
     public void selectListView() {
         listMenu.click();
         BrowserUtils.waitForVisibility(listPanel, 2);
@@ -79,6 +82,19 @@ public class FunctionPage extends Base {
             compactView.click();
             BrowserUtils.waitForVisibility(compactTable, 5);
         }
+    }
+    public void controlledClick(WebElement element, WebElement control) {
+        try {
+            BrowserUtils.waitForClickability(element, 3);
+            if (element.isEnabled()) {
+                element.click();
+            }
+
+        } catch (Exception ex) {
+            System.out.println("Can not click element: " + ex.getMessage());
+            element.click();
+        }
+        BrowserUtils.waitForVisibility(control, 5);
     }
     @FindBy(css = "span.ms-Dialog-action>button")
     private WebElement btnCreateFunction;
@@ -141,15 +157,13 @@ public class FunctionPage extends Base {
     @FindBy(xpath = "//div[contains(text(),'Ibrahim.Tasdemir')]")
     private WebElement userNameVerify;
 
-    @FindBy(xpath = "//div[contains(text(),'104')]")
+    @FindBy(xpath = "//div[contains(@class, 'root')]/div[text()='104']")
     private WebElement clickOn104;
     public WebElement getClickOn104() {
         BrowserUtils.waitFor(6);
         clickOn104.click();
         return clickOn104;
     }
-
-
     @FindBy(css = ".ms-Dropdown")
     private WebElement gultigkeitArea;
     @FindBy(css = ".ms-Suggestions-itemButton")
@@ -160,7 +174,7 @@ public class FunctionPage extends Base {
     private WebElement functionUserAddPanel;
     @FindBy(css = ".ms-Panel-main")
     private WebElement functionEditPanel;
-    @FindBy(xpath = "//i[@data-icon-name='Filter']")
+    @FindBy(css = "button[type='button'][role='menuitem'][aria-label='Filter']")
     private WebElement filterIcon;
     @FindBy(xpath = "//input[@placeholder='Nach Stichwort filtern']")
     private WebElement stichwortFilternField;
@@ -389,7 +403,7 @@ public class FunctionPage extends Base {
 
     public void setFilterIcon() {
         BrowserUtils.waitFor(10);
-        filterIcon.click();
+        BrowserUtils.clickWithJS(filterIcon);
     }
     /*public void searchAssignmentField(String searchGroup){
         BrowserUtils.waitFor(2);
@@ -610,9 +624,6 @@ public class FunctionPage extends Base {
         selectCbb(comboBoxRole, cbbOption);
     }
 
-    public WebElement getListTable() {
-        return listTable;
-    }
 
     public WebElement getCompactTable() {
         return compactTable;
@@ -627,19 +638,7 @@ public class FunctionPage extends Base {
 
 
 
-    public void controlledClick(WebElement element, WebElement control) {
-        try {
-            BrowserUtils.waitForClickability(element, 3);
-            if (element.isEnabled()) {
-                element.click();
-            }
 
-        } catch (Exception ex) {
-            System.out.println("Can not click element: " + ex.getMessage());
-            element.click();
-        }
-        BrowserUtils.waitForVisibility(control, 5);
-    }
 
     public WebElement getComboBoxOrganizationEinheit(String Einheit) {
         BrowserUtils.waitFor(2);

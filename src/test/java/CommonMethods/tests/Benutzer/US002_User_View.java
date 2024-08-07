@@ -22,7 +22,6 @@ public class US002_User_View extends POManager {
         getBenutzerPage().getUserListBtn();
         Assert.assertTrue(getBenutzerPage().getListeOptionMenu().isDisplayed());
         getBenutzerPage().getClickKompakte();
-        //getBenutzerPage().getList();
         getBenutzerPage().getUserListBtn();
         Assert.assertTrue(getBenutzerPage().getListeOptionMenu().isDisplayed());
 
