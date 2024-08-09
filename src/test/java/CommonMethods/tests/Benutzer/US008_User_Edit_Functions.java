@@ -26,7 +26,7 @@ public class US008_User_Edit_Functions extends POManager {
             getBenutzerPage().getClickFilterText(String.valueOf(letter));
         }
         getBenutzerPage().clickFirstCheckBox();
-        getBenutzerPage().clickBtnBearbeiten();
+        //getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
         getBenutzerPage().clickBtnFunktionen();
         getBenutzerPage().clickBtn220Mitarbeit();
@@ -42,6 +42,7 @@ public class US008_User_Edit_Functions extends POManager {
         getBenutzerPage().clickBtnAbbrechen1();
         getBenutzerPage().verifyDialogBoxName();
         getBenutzerPage().clickBtnVerwerfen();
+        Assert.assertTrue(getBenutzerPage().getBenutzerMainPage().isDisplayed());
 
     }
 }

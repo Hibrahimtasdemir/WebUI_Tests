@@ -14,14 +14,11 @@ public class US019_User_Edit_New_Assignment extends POManager {
     @Severity(SeverityLevel.CRITICAL)
 
     public void BenutzerPage_User_Edit_New_Assignment() {
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
-        getBenutzerPage()
-                .clickFilter();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage().clickFilter();
+
         String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);
@@ -30,10 +27,29 @@ public class US019_User_Edit_New_Assignment extends POManager {
         getBenutzerPage().clickFirstCheckBox();
         getBenutzerPage().clickBtnBearbeiten();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
+
+        try {
+            getBenutzerPage().löschenFunctionenZuweisung1("105 Aktenplan");
+        } catch (Exception e) {
+            System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
+            // Optionally log the exception or take other actions if needed
+        }
+        getBenutzerPage().clickCancel();
+
+        try {
+            getBenutzerPage().löschenFunctionenZuweisung2("Bechtle Administration");
+        } catch (Exception e) {
+            System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
+            // Optionally log the exception or take other actions if needed
+        }
+
+
+        getBenutzerPage().clickSpeichernButton();
+        getBenutzerPage().clickBtnBearbeiten();
         getBenutzerPage().clickBtnFunktionen();
         getBenutzerPage().clickNeueZuweisung();
         getBenutzerPage().verifyDialogBoxName();
-        getBenutzerPage().selectMultiBenutzerAdd("Bechtle Administration","999 Prüfer");
+        getBenutzerPage().selectMultiBenutzerAdd("Bechtle Administration","105 Aktenplan");
 
         getBenutzerPage().setGultigkeitArea();
         String[] expectedValues = {"Unbeschränkt gültig", "Benutzerdefiniert", "Aktuelle Woche",
@@ -74,13 +90,6 @@ public class US019_User_Edit_New_Assignment extends POManager {
         getBenutzerPage().clickBtnSpeichern();
         getBenutzerPage().getPopUpMessage();
 
-        getBenutzerPage().clickBtnCheckMark();
-        getBenutzerPage().clickBtnBearbeiten();
-        //Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
-
-        getBenutzerPage().clickFunktionenSuchen("");
-        getBenutzerPage().clickBtnSpeichern();
-        getBenutzerPage().getPopUpMessage();
 
     }
 

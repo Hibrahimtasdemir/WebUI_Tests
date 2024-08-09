@@ -2,22 +2,15 @@ package CommonMethods.pages;
 
 import CommonMethods.pagefactory.Base;
 import CommonMethods.utils.BrowserUtils;
-import CommonMethods.utils.Driver;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
+import lombok.Getter;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.remote.Browser;
 import org.openqa.selenium.support.FindBy;
 import org.testng.Assert;
-import ru.yandex.qatools.ashot.AShot;
-import ru.yandex.qatools.ashot.Screenshot;
-import ru.yandex.qatools.ashot.shooting.ShootingStrategies;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -80,8 +73,10 @@ public class GruppenPage extends Base {
     private WebElement firstCheckboxForDelete;
     @FindBy(xpath = "//button[@title='Löschen']")
     private WebElement btnLoschen;
+    @Getter
     @FindBy(css = "span.ms-Dialog-action:nth-child(2)")
     private WebElement buttonAbbrechenEnabled;
+    @Getter
     @FindBy(css = "span.ms-Dialog-action:nth-child(1)")
     private WebElement buttonLöschenEnabled;
     @FindBy(css = "span.ms-Dialog-action:nth-child(1)")
@@ -108,6 +103,7 @@ public class GruppenPage extends Base {
     private WebElement groupNeuZuweisung;
     @FindBy(xpath = "//input[@aria-haspopup='listbox']")
     private WebElement addUserInput;
+    @Getter
     @FindBy(css = ".ms-Modal-scrollableContent")
     private WebElement benutzerHinzufügenDisplay;
     @FindBy(xpath = "//div[contains(text(),'123@123.de')]")
@@ -130,6 +126,7 @@ public class GruppenPage extends Base {
     private WebElement nächsteWoche;
     @FindBy(xpath = "//span[contains(text(),'Nächster Monat')]")
     private WebElement nächsterMonat;
+    @Getter
     @FindBy(xpath = "(//div[starts-with(@class,'ms-Stack root')])[4]")
     private WebElement datePickerControl;
     @FindBy(xpath = "(//input[@type='text'])[3]")
@@ -157,16 +154,17 @@ public class GruppenPage extends Base {
     private WebElement clickOnGroup;
     @FindBy(xpath = "//div[contains(@class, \"ms-Stack headerSubText\")]/span[contains(@class, \"css-\")]")
     private WebElement lastUpdate;
-    @FindBy(css ="span.ms-MessageBar-innerText > span")
+    @FindBy(xpath ="//div[contains(@class, 'ms-MessageBar-text')]//span[text()='Der Export war erfolgreich']")
     private WebElement exportFileNotificationMessage;
 
+    @Getter
     @FindBy(xpath = "(//div[contains (@class,'ms-ScrollablePane--contentContainer')])[2]")
     private WebElement moduleConfigurationArea;
     @FindBy(css = "button.ms-Toggle-background[role='switch'][data-testid='defaultModulesToggle']")
     private WebElement buttonVerebteModul;
     @FindBy(xpath = "//span[contains(text(), 'GroupT')]")
     private List <WebElement> filteredNameList;
-    @FindBy(xpath = "//span[@text()='Hochladen']")
+    @FindBy(xpath = "//span[text()='Hochladen']")
     private WebElement buttonGroupUpload;
     @FindBy(xpath = "//i[@data-icon-name='info']")
     private WebElement infoButton;
@@ -224,15 +222,6 @@ public class GruppenPage extends Base {
         }
 
     }
-    public void uploadFile(String filePath){
-        BrowserUtils.waitFor(2);
-        buttonGroupUpload.sendKeys(filePath);
-    }
-    public List<WebElement> getFilteredNameList() {
-        BrowserUtils.waitFor(2);
-        System.out.println(filteredNameList.size());
-        return filteredNameList;
-    }
     public List<WebElement> searchPartialName(String partialName){
 
         List<WebElement> matchingElements = new ArrayList<>();
@@ -247,9 +236,7 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         buttonVerebteModul.click();
     }
-    public WebElement getModuleConfigurationArea() {
-        return moduleConfigurationArea;
-    }
+
     @FindBy(xpath = "//span[text()='Herunterladen']")
     private WebElement buttonGroupDownload;
     public void buttonGroupDownload(){
@@ -269,7 +256,7 @@ public class GruppenPage extends Base {
             System.out.println("Download failed");
         }
     }
-    public WebElement theLastViewAfterUpdate(){
+    public void theLastViewAfterUpdate(){
         BrowserUtils.waitFor(3);
         String lastUpdatedText = lastUpdate.getText();
 
@@ -282,7 +269,6 @@ public class GruppenPage extends Base {
         }else {
             System.out.println("it does not match");
         }
-        return lastUpdate;
     }
     public void selectGroup(String AddGroup){
         addGroupInput.sendKeys(AddGroup);
@@ -299,7 +285,6 @@ public class GruppenPage extends Base {
 
     public void searchAssignmentField(String searchGroup){
         BrowserUtils.waitFor(2);
-        String groupName = groupNameVerifyAssignment.getText();
         BrowserUtils.clickWithJS(searchAssignment);
         searchAssignment.sendKeys(searchGroup);
         try {
@@ -352,11 +337,9 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         return groupUserAddPanel;
     }
-    public WebElement getUnbeschranktGultig() {
+    public void getUnbeschranktGultig() {
         BrowserUtils.waitFor(2);
         unbeschranktGultig.click();
-
-        return unbeschranktGultig;
     }
 
     public void setBenutzerDefiniert() {
@@ -384,9 +367,7 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         nächsterMonat.click();
     }
-    public WebElement getDatePickerControl() {
-        return datePickerControl;
-    }
+
     public void clickUbernehmenButton() {
         BrowserUtils.waitFor(2);
         clickUbernehmen.click();
@@ -433,9 +414,6 @@ public class GruppenPage extends Base {
         BrowserUtils.waitForVisibility(userNameVerify, 4);
         clickOnUser.click();
     }
-    public WebElement getBenutzerHinzufügenDisplay() {
-        return benutzerHinzufügenDisplay;
-    }
 
     public void clickGroupNeuZuweisung(){
         BrowserUtils.waitFor(2);
@@ -463,10 +441,6 @@ public class GruppenPage extends Base {
         return buttonEdit;
     }
 
-    public void stichwortFilternField(String stichwort) {
-        BrowserUtils.waitFor(2);
-        stichwortFilternArea.sendKeys(stichwort);
-    }
     public void keywordFilter(char keyword){
         BrowserUtils.waitFor(2);
         stichwortFilternArea.sendKeys(String.valueOf(keyword));
@@ -484,12 +458,7 @@ public class GruppenPage extends Base {
         BrowserUtils.waitFor(2);
         clickLöschen.click();
     }
-    public WebElement getButtonAbbrechenEnabled() {
-        return buttonAbbrechenEnabled;
-    }
-    public WebElement getButtonLöschenEnabled() {
-        return buttonLöschenEnabled;
-    }
+
     /*
     This clicks the "Löschen" button on the main bar of "Gruppen"
      */

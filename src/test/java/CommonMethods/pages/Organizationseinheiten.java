@@ -21,7 +21,7 @@ public class Organizationseinheiten extends Base {
     private WebElement buttonListe;
     public void buttonListeView(){
         BrowserUtils.waitFor(2);
-        buttonListe.click();
+        BrowserUtils.clickWithJS(buttonListe);
     }
     @FindBy(css = ".navbarContent")
     private List<WebElement> sideBarControlElement;

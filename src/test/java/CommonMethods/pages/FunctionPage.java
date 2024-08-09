@@ -3,6 +3,7 @@ package CommonMethods.pages;
 import CommonMethods.pagefactory.Base;
 import CommonMethods.utils.BrowserUtils;
 import io.qameta.allure.Step;
+import lombok.Getter;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -134,6 +135,7 @@ public class FunctionPage extends Base {
     private WebElement confirmLoschen;
     @FindBy(xpath = "(//input[@type='text'])[2]")
     private WebElement chooseEndDatum;
+    @Getter
     @FindBy(xpath = "(//div[starts-with(@class,'ms-Stack root')])[4]")
     private WebElement datePickerControl;
     @FindBy(css = "span.ms-Dialog-action:nth-child(1)")
@@ -491,10 +493,6 @@ public class FunctionPage extends Base {
         nächsterMonat.click();
     }
 
-    public WebElement getDatePickerControl() {
-        return datePickerControl;
-    }
-
     public void selectBenutzer(String AddUser) {
         addUserInput.sendKeys(AddUser);
         BrowserUtils.waitForVisibility(userNameVerify, 4);
@@ -635,9 +633,6 @@ public class FunctionPage extends Base {
         driver.get(url);
         BrowserUtils.waitFor(2);
     }
-
-
-
 
 
     public WebElement getComboBoxOrganizationEinheit(String Einheit) {
