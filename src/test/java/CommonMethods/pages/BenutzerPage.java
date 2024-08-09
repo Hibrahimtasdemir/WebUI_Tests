@@ -296,7 +296,6 @@ public class BenutzerPage extends Base {
     private WebElement totalZuweisung;
     @FindBy(xpath = "//div[text()='999 Lesen']")
     private WebElement addNeueGruppen;
-
     @FindBy(xpath = "//input[@placeholder='Funktionen durchsuchen']")
     private WebElement btnFunktionenSuchen;
     @FindBy(xpath = "(//i[@data-icon-name='Clear'])[2]")
@@ -307,7 +306,6 @@ public class BenutzerPage extends Base {
     private WebElement btnModuleTrue;
     @FindBy(xpath = "//button[@aria-checked='false']")
     private WebElement btnModuleFalse;
-
 
     public void clickButtonAktiveModule() {
         try {
