@@ -15,12 +15,9 @@ public class US016_User_Content_Display_Name extends POManager {
 
     public void BenutzrePage_User_Content_Display_Name() {
 
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
         Assert.assertTrue(getBenutzerPage().getUserMainPage().isDisplayed());
         getBenutzerPage().getClickAnzeigeName();
         getBenutzerPage().getElementAbsteigendSortieren();

@@ -15,14 +15,11 @@ public class US014_User_Edit extends POManager {
 
     public void BenutzerPage_User_Edit() {
 
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
-        getBenutzerPage()
-                .clickFilter();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage().clickFilter();
+
         String btnStichwortFilter = "Selim.Durmus";
         for (int i = 0; i < btnStichwortFilter.length(); i++) {
             char letter = btnStichwortFilter.charAt(i);

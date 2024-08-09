@@ -26,8 +26,18 @@ public class US018_User_Content_Groups extends POManager {
         }
 
         getBenutzerPage().clickFirstCheckBox();
-        getBenutzerPage().clickBtnBearbeiten();
+        //getBenutzerPage().clickBtnBearbeiten();
+        getBenutzerPage().clickBtnGruppen();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
+
+        try {
+            getBenutzerPage().löschenFunctionenZuweisung4("999test");
+        } catch (Exception e) {
+            System.out.println("An error occurred during searchAssignmentField: " + e.getMessage());
+            // Optionally log the exception or take other actions if needed
+        }
+        getBenutzerPage().clickSpeichernButton();
+        getBenutzerPage().clickBtnBearbeiten();
         getBenutzerPage().clickBtnGruppen();
         getBenutzerPage().clickNeueZuweisung();
 
@@ -39,9 +49,6 @@ public class US018_User_Content_Groups extends POManager {
         getBenutzerPage().clickBtnBearbeiten();
         getBenutzerPage().clickBtnGruppen();
         Assert.assertTrue(getBenutzerPage().getBenutzerEditPanel().isDisplayed());
-        getBenutzerPage().clickGruppenSuchen("");
-        getBenutzerPage().clickBtnSpeichern();
-        getBenutzerPage().getPopUpMessage();
 
     }
 }

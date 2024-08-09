@@ -124,24 +124,18 @@ public class BenutzerPage extends Base {
     @FindBy(xpath = "//div[@class='ms-List-page']")
     private List<WebElement> searchResultItems;
 
-    //Wählen
-    @FindBy(xpath = "//div[@class='ms-List-cell']") //span[contains(text(),'Anzeigename')
-    private WebElement btnCheckMark;
-
     //Btn Bearbeiten
     @FindBy(xpath = "//span[text()='Bearbeiten']")
     private WebElement btnBearbeiten;
     @FindBy(xpath = "//div[text()='220 Lesen']")
     private WebElement btn220Lesen;
-    @FindBy(xpath = "//div[text()='104 Aktenplan']")
-    private WebElement btn104AktenPlan;
     @FindBy(xpath = "//div[text()='220 Mitarbeit']")
     private WebElement btn220Mitarbeit;
 
     //Btn Funktionen
-    @FindBy(xpath = "//span[text()='Funktionen']")
+    @FindBy(xpath = "//button[@name='Funktionen']")
     private WebElement btnFunktionen;
-    @FindBy(xpath = "(//button[@aria-label='Bearbeiten'])[2]")
+    @FindBy(xpath = "(//button[@aria-label='Bearbeiten'])[3]")
     private WebElement btnEdit;
     @FindBy(xpath = "//div[@aria-haspopup='listbox']")
     private WebElement btnListBox;
@@ -150,7 +144,7 @@ public class BenutzerPage extends Base {
     List<WebElement> btnDropDownList;
     @FindBy(xpath = "(//span[text()='Abbrechen'])[2]")
     private WebElement btnAbbrechen;
-    @FindBy(xpath = "(//button[@aria-label='Löschen'])[1]") //(//button[@aria-label='Löschen'])[3]
+    @FindBy(xpath = "(//button[@aria-label='Löschen'])[2]") //(//button[@aria-label='Löschen'])[3]
     private WebElement btnLöschen;
     @FindBy(xpath = "//button[@aria-label='Löschen']")
     private WebElement btnUserLöschen;
@@ -164,11 +158,11 @@ public class BenutzerPage extends Base {
     private WebElement dialogName;
     @FindBy(xpath = "//span[text() ='Übernehmen']")
     private WebElement btnUbernehmen;
-    @FindBy(xpath = "(//button[@data-is-focusable='false'])[2]")
-    WebElement btnFalse;
     @FindBy(css = ".ms-Panel-main")
     private WebElement benutzerEditPanel;
-    @FindBy(xpath = "//span[text()='Gruppen']")
+    @FindBy(css=".ms-ScrollablePane")
+    private WebElement benutzerMainPage;
+    @FindBy(xpath = "//button[@name='Gruppen']")
     private WebElement btnGruppen;
     @FindBy(xpath = "(//button[@data-testid='membershipEditButton'])[1]")
     private WebElement btnEditGruppen;
@@ -252,7 +246,7 @@ public class BenutzerPage extends Base {
     private WebElement clickAnzeigeName;
     @FindBy(xpath = "//input[@aria-haspopup='listbox']")
     private WebElement addUserFunktionenInput;
-    @FindBy(xpath = "//div[contains(text(),'220 Prüfer')]")
+    @FindBy(xpath = "//div[contains(text(),'999 Lesen']")
     private WebElement userNameFunktionenVerify;
     @FindBy(xpath = "//div[text()='999test']")
     private WebElement userNameGruppenVerify;
@@ -270,7 +264,7 @@ public class BenutzerPage extends Base {
     private WebElement anyResult;
     @FindBy(xpath = "//input[@aria-haspopup='listbox']")
     private WebElement addMultiUserFunktionenInput;
-    @FindBy(xpath = "//div[text()='999 Prüfer']")
+    @FindBy(xpath = "//div[text()='105 Aktenplan']")
     private WebElement userNameAdd2Verify;
     @FindBy(xpath = "//div[text()='Bechtle Administration']")
     private WebElement clickOnUser1;
@@ -298,18 +292,10 @@ public class BenutzerPage extends Base {
     private WebElement chooseEndDatum;
     @FindBy(css = ".ms-Modal-scrollableContent")
     private WebElement functionUserAddPanel;
-    @FindBy(css = ".ms-Persona-details")
-    private WebElement newCreatedAssignment;
-    @FindBy(xpath = "(//button[@title='Löschen'])[2]")
-    private WebElement btnLoschen2;
     @FindBy(xpath = "//div[@data-testid='membershipList']") ////div[@data-testid='membershipList']
     private WebElement totalZuweisung;
-    @FindBy(xpath = "//div[@class='ms-DetailsList-contentWrapper']")//????
-    private WebElement areaBenutzerPage;
     @FindBy(xpath = "//div[text()='999 Lesen']")
     private WebElement addNeueGruppen;
-    @FindBy(css = ".listWrapper")
-    private List<WebElement> benutzerListItems;
 
     @FindBy(xpath = "//input[@placeholder='Funktionen durchsuchen']")
     private WebElement btnFunktionenSuchen;
@@ -375,20 +361,6 @@ public class BenutzerPage extends Base {
         }
     }
 
-    /*public void verifyBtnÜbernehmen() {
-        BrowserUtils.waitForClickability(btnFalse, 5);
-        btnFalse.click();
-        boolean isDisabled = !btnFalse.click();
-        if (isDisabled){
-            System.out.println("button is Disabled");
-        }else {
-            System.out.println("button is Enabled");
-        }
-
-    }
-
-     */
-
 
     public void verifyBtnUbernehmen() {
         boolean isDisabled = !btnUbernehmen.isEnabled();
@@ -409,14 +381,6 @@ public class BenutzerPage extends Base {
     public void verifyDialogBoxName() {
         BrowserUtils.waitFor(5);
         Assert.assertEquals(dialogName.getText(), getTextDialogBox());
-        /*
-        if (dialogName.getText().contains(getTextDialogBox())){
-            System.out.println("Dialog Box is displayed");
-        }else {
-            System.out.println("Dialog Box is not displayed");
-        }
-
-         */
 
     }
 
@@ -593,7 +557,7 @@ public class BenutzerPage extends Base {
     }
 
     public void clickBtnBearbeiten() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(6);
         btnBearbeiten.click();
     }
 
@@ -607,16 +571,9 @@ public class BenutzerPage extends Base {
         btn220Lesen.click();
     }
 
-    public void clickBtn104AktenPlan() {
-        BrowserUtils.waitFor(2);
-        btn104AktenPlan.click();
-
-    }
-
     public void clickBtn220Mitarbeit() {
         BrowserUtils.waitFor(2);
         btn220Mitarbeit.click();
-
     }
 
 
@@ -664,11 +621,6 @@ public class BenutzerPage extends Base {
         btnUserLöschen.click();
     }
 
-    public void btnFunktionenSuchen() {
-        BrowserUtils.waitFor(2);
-        btnFunktionenSuchen.click();
-    }
-
     public void clickBtnAbbrechen1() {
         BrowserUtils.waitFor(2);
         btnAbbrechen1.click();
@@ -692,6 +644,9 @@ public class BenutzerPage extends Base {
 
     public WebElement getBenutzerEditPanel() {
         return benutzerEditPanel;
+    }
+    public WebElement getBenutzerMainPage(){
+        return benutzerMainPage;
     }
 
     public void clickBtnGruppen() {
@@ -717,18 +672,12 @@ public class BenutzerPage extends Base {
 
     public void clickBtnModuleSpeichern() {
         btnModuleSpeichern.click();
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(4);
     }
 
     public void getPopUpMessage() {
         BrowserUtils.waitFor(2);
         System.out.println("Der Benutzer Selim.Durmus " + popUpMessage.getText());
-    }
-
-    public void getUserA365TRegz() {
-        userA365TRegz.click();
-        BrowserUtils.waitFor(6);
-
     }
 
     public WebElement getNotificationPanel() {
@@ -737,24 +686,6 @@ public class BenutzerPage extends Base {
 
         return null;
     }
-
-    /*public void getBtnSwitchModuleinstellungen(){
-        boolean btnSwitchSelected = btnSwitchModuleinstellungen.isSelected();
-        System.out.println("Toggle switch is selected" +btnSwitchModuleinstellungen);
-        BrowserUtils.waitFor(2);
-        btnSwitchModuleinstellungen.click();
-        BrowserUtils.waitFor(2);
-        if (btnSwitchModuleinstellungen.isSelected()) {
-            btnSwitchModuleinstellungen.click(); // Switch aktifse deaktif yapmak için tıkla
-        }
-        BrowserUtils.waitFor(2);
-        if (!btnSwitchModuleinstellungen.isSelected()) {
-            btnSwitchModuleinstellungen.click(); // Switch pasifse aktif yapmak için tıkla
-        }
-    }
-
-     */
-
 
     public boolean getBtnSwitchModuleinstellungen() {
         return btnSwitchModuleinstellungen.isSelected();
@@ -765,34 +696,6 @@ public class BenutzerPage extends Base {
         return btnSwitchMaverick.isSelected();
     }
 
-    /*public void getDeactivateFirstToggleSwitchAndActivateSecondToggleSwitch() {
-        // İlk toggle switch aktifse, deaktif yap
-        if (getBtnSwitchModuleinstellungen()) {
-            BrowserUtils.waitFor(2);
-            btnSwitchModuleinstellungen.click();
-
-        }
-        // İkinci toggle switch aktif değilse, aktif yap
-        if (!getbtnSwitchMaverick()) {
-            BrowserUtils.waitFor(2);
-            btnSwitchMaverick.click();
-        }
-    }
-
-     */
-    /*public void getDeactivateFirstToggleSwitchAndActivateSecondToggleSwitch() {
-        if (getbtnSwitchMaverick()) {
-            BrowserUtils.waitFor(2);
-            btnSwitchModuleinstellungen.click(); // İlk toggle switch aktifse, deaktif yap
-        } else if (!getbtnSwitchMaverick()) {
-            BrowserUtils.waitFor(2);
-            btnSwitchMaverick.click(); // İlk toggle switch deaktif ve ikinci toggle switch aktif değilse, ikinci toggle switch'i aktif yap
-            BrowserUtils.waitFor(2);
-
-        }
-    }
-
-     */
     public void getDeactivateFirstToggleSwitchAndActivateSecondToggleSwitch() {
         if (btnSwitchModuleinstellungen.isSelected()) {
             btnSwitchModuleinstellungen.click(); // İlk toggle switch'i deaktif yap
@@ -809,13 +712,6 @@ public class BenutzerPage extends Base {
         BrowserUtils.waitFor(2);
     }
 
-    /*public void setCheckBoxMeinBereich(){
-        BrowserUtils.waitFor(3);
-        checkBoxMeinBereich.click();
-        BrowserUtils.waitFor(2);
-    }
-
-     */
     public void getBtnInfo() {
         BrowserUtils.waitFor(2);
         btnInfo.click();
@@ -971,7 +867,7 @@ public class BenutzerPage extends Base {
     public void selectBenutzerFunktionen(String AddUser) {
         BrowserUtils.waitFor(2);
         addUserFunktionenInput.sendKeys(AddUser);
-        BrowserUtils.waitForVisibility(userNameFunktionenVerify, 8);
+        BrowserUtils.waitForVisibility(functionUser3Verify, 8);
         clickOnUser.click();
         BrowserUtils.waitFor(2);
     }
@@ -999,11 +895,6 @@ public class BenutzerPage extends Base {
 
     public String getClipboardText() {
         return "";
-    }
-
-    public boolean isCopySuccessMessageDisplayed() {
-
-        return false;
     }
 
     public void selectMultiBenutzerAdd(String AddUser1, String AddUser2) {
@@ -1095,57 +986,12 @@ public class BenutzerPage extends Base {
     }
 
     public void clickSpeichernButton() {
-        BrowserUtils.waitFor(2);
+        BrowserUtils.waitFor(3);
         btnSpeichern.click();
+        BrowserUtils.waitFor(7);
     }
 
-    public WebElement getTotalZuweisung() {
-        BrowserUtils.waitFor(2);
-        System.out.println(totalZuweisung.getText());
-        return totalZuweisung;
-    }
 
-    public void clickFunktionenSuchen(String text) {
-        BrowserUtils.waitFor(2);
-        //clickFunktionenSuchen.click();
-        clickFunktionenSuchen.sendKeys("Bechtle Administration");
-        BrowserUtils.waitFor(3);
-        totalZuweisung.click();
-        BrowserUtils.waitFor(2);
-        btnUserLöschen.click();
-        BrowserUtils.waitFor(2);
-        clickFunktionenSuchen.click();
-        clearSuchennBox.click();
-
-        clickFunktionenSuchen.sendKeys("999 Prüfer");
-        BrowserUtils.waitFor(3);
-        totalZuweisung.click();
-        BrowserUtils.waitFor(2);
-        btnUserLöschen.click();
-
-    }
-
-    public void addNeueGruppen() {
-        addNeueGruppen.click();
-        BrowserUtils.waitFor(2);
-    }
-
-    public void clickGruppenRolle() {
-        BrowserUtils.waitFor(2);
-        clickGruppenRolle.click();
-
-    }
-
-    public void clickGruppenSuchen(String text) {
-        BrowserUtils.waitFor(2);
-        clickGruppenSuchen.click();
-        BrowserUtils.waitFor(2);
-        clickGruppenSuchen.sendKeys("999test");
-        BrowserUtils.waitFor(2);
-        totalZuweisung.click();
-        BrowserUtils.waitFor(2);
-        btnUserLöschen.click();
-    }
 
     public void clickFunktionenDelete(String text) {
         BrowserUtils.waitFor(2);
@@ -1160,6 +1006,130 @@ public class BenutzerPage extends Base {
     public void clickBtnUbernehmen(){
         BrowserUtils.waitFor(2);
         btnUbernehmen.click();
+    }
+    @FindBy(xpath = "//button[@title='Löschen']")
+    private WebElement btnLoschenAssignment;
+
+    public void buttonLöschenAssignment(){
+        BrowserUtils.waitFor(7);
+        Actions action = new Actions(driver);
+        action.click(funktionLöschen).build().perform();
+    }
+
+    @FindBy(xpath = "//div[text()='105 Aktenplan']")
+    private WebElement functionUser1Verify;
+
+    @FindBy(xpath = "//input[@placeholder='Funktionen durchsuchen']")
+    private WebElement searchAssignment;
+
+    @FindBy(xpath = "(//button[@aria-label='Clear text'])[2]")
+    private WebElement clickCancel;
+
+    public void clickCancel(){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(clickCancel);
+    }
+
+
+
+    public void löschenFunctionenZuweisung1(String searchUser){
+        BrowserUtils.waitFor(4);
+
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchUser);
+        try{
+            if(functionUser1Verify.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Function User " + searchUser + " not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Function User " + searchUser + " not found");
+        }
+
+    }
+
+    @FindBy(xpath = "//div[text()='Bechtle Administration']")
+    private WebElement functionUser2Verify;
+
+    public void löschenFunctionenZuweisung2(String searchUser){
+        BrowserUtils.waitFor(4);
+
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchUser);
+        try{
+            if(functionUser2Verify.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Function User " + searchUser + "not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Function User " + searchUser + "not found");
+        }
+
+    }
+
+    @FindBy(xpath = "//div[text()='999 Lesen']")
+    private WebElement functionUser3Verify;
+    @FindBy(xpath = "//button[@aria-label='Löschen']")
+    private WebElement funktionLöschen;
+
+    public void löschenFunctionenZuweisung3(String searchUser){
+        BrowserUtils.waitFor(4);
+
+        BrowserUtils.clickWithJS(searchAssignment);
+        searchAssignment.sendKeys(searchUser);
+        try{
+            if(functionUser3Verify.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Function User " + searchUser + " not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Function User " + searchUser + " not found");
+        }
+
+    }
+    @FindBy(xpath = "//div[text()='999test']")
+    private WebElement functionUser4Verify;
+
+    @FindBy(xpath = "//input[@placeholder='Gruppen durchsuchen']")
+    private WebElement searchGruppenAssignment;
+
+    public void löschenFunctionenZuweisung4(String searchUser){
+        BrowserUtils.waitFor(4);
+
+        BrowserUtils.clickWithJS(searchGruppenAssignment);
+        searchGruppenAssignment.sendKeys(searchUser);
+        try{
+            if(functionUser4Verify.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Function User " + searchUser + " not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Function User " + searchUser + " not found");
+        }
+
+    }
+    @FindBy(xpath = "//div[text()='999 Lesen']")
+    private WebElement functionUser5Verify;
+
+    public void löschenFunctionenZuweisung5(String searchUser){
+        BrowserUtils.waitFor(4);
+
+        BrowserUtils.clickWithJS(searchGruppenAssignment);
+        searchGruppenAssignment.sendKeys(searchUser);
+        try{
+            if(functionUser5Verify.isDisplayed()){
+                buttonLöschenAssignment();
+            }else{
+                System.out.println("Function User " + searchUser + " not found");
+            }
+        }catch(NoSuchElementException | TimeoutException e){
+            System.out.println("Function User " + searchUser + " not found");
+        }
+
     }
 }
 

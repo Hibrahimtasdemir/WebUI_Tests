@@ -422,6 +422,7 @@ public class FunctionPage extends Base {
     }*/
     @FindBy(xpath = "(//button[@title='Löschen'])[2]")
     private WebElement btnLoschenAssignment;
+
     public void buttonLöschenAssignment(){
         BrowserUtils.waitFor(3);
         Actions action = new Actions(driver);
@@ -429,6 +430,7 @@ public class FunctionPage extends Base {
     }
     @FindBy(xpath = "//div[contains(text(),'Ibrahim.Tasdemir')]")
     private WebElement functionUserVerify;
+
     public void löschenFunctionUser(String searchUser){
         BrowserUtils.waitFor(2);
         BrowserUtils.clickWithJS(searchAssignment);

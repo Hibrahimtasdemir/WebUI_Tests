@@ -15,12 +15,9 @@ public class US013_User_Content_Last_Change extends POManager {
 
     public void BenutzerPage_User_Content_Last_Change() {
 
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
         getBenutzerPage().clickLetzteÄnderungMain();
         Assert.assertTrue(getBenutzerPage().verifyLetzteÄnderung().isDisplayed());
         getBenutzerPage().clickAufsteigendSortieren();

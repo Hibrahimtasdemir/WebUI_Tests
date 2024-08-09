@@ -14,31 +14,19 @@ public class US007_User_Filtering_Last_Change extends POManager {
 
     public void BenutzerPage_User_Filtering_Last_Change() {
 
-        getBenutzerPage()
-                .openBrowser(Config.getProperty("url"));
-        getBenutzerPage()
-                .writeSearchText("Benutzer");
-        getBenutzerPage()
-                .clickBenutzerBtn();
-        getBenutzerPage()
-                .clickFilter();
-        getBenutzerPage()
-                .clickLetzteÄnderung();
-        getBenutzerPage().
-                verifyLetzteÄnderung();
-        getBenutzerPage().
-                getClickStartDatum();
+        getBenutzerPage().openBrowser(Config.getProperty("url"));
+        getBenutzerPage().writeSearchText("Benutzer");
+        getBenutzerPage().clickBenutzerBtn();
+        getBenutzerPage().clickFilter();
+        getBenutzerPage().clickLetzteÄnderung();
+        getBenutzerPage().verifyLetzteÄnderung();
+        getBenutzerPage().getClickStartDatum();
         getBenutzerPage().verifyDatePicker();
-        getBenutzerPage().
-                getClickKalender();
-        getBenutzerPage()
-                .getClickEndDatumAuswählen();
-        getBenutzerPage().
-                verifyDatePicker();
-        getBenutzerPage()
-                .getClickEndDatum();
-        getBenutzerPage().
-                printSearchResult();
+        getBenutzerPage().getClickKalender();
+        getBenutzerPage().getClickEndDatumAuswählen();
+        getBenutzerPage().verifyDatePicker();
+        getBenutzerPage().getClickEndDatum();
+        getBenutzerPage().printSearchResult();
 
 
     }
