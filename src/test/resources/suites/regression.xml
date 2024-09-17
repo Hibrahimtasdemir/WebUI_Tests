@@ -82,4 +82,12 @@
         </classes>
     </test>
 
+    <test name="Miscellaneous">
+        <classes>
+            <class name="CommonMethods.tests.Miscellaneous.US_001_Search_Navigation"/>
+            <class name="CommonMethods.tests.Miscellaneous.US_002_Navigation_Hide_Show"/>
+        </classes>
+    </test>
+
+
 </suite>

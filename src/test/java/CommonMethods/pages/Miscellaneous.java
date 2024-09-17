@@ -3,6 +3,7 @@ package CommonMethods.pages;
 import CommonMethods.pagefactory.Base;
 import CommonMethods.utils.BrowserUtils;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
@@ -71,6 +72,49 @@ public class Miscellaneous extends Base {
         // Print the actual order of the elements
         System.out.println("Actual order: " + actualOrder);
     }
+
+    @FindBy (css = ".toggleSizeButton")
+    private WebElement toggleSizeButton;
+
+    @FindBy(xpath = "//button[@title='Ausblenden']")
+    private WebElement hiddenTextElement;
+    @FindBy (xpath = "//i[@data-icon-name='GlobalNavButton']")
+    private WebElement globalNavButton;
+    @FindBy(xpath = "//button[@title='Anzeigen']")
+    private WebElement anzeigenButton;
+
+    public void hoverOverChevronButton(){
+        BrowserUtils.waitFor(2);
+        Actions actions = new Actions(driver);
+        actions.moveToElement(toggleSizeButton).perform();
+
+    }
+    public void hoverOverChevronButtonClick(){
+        BrowserUtils.waitFor(2);
+        Actions actions = new Actions(driver);
+        actions.click(toggleSizeButton).perform();
+    }
+
+    public String getToolTipText(){
+        return hiddenTextElement.getAttribute("title");
+    }
+    public void hoverOverHamburgerButton(){
+        BrowserUtils.waitFor(2);
+        Actions actions = new Actions(driver);
+        actions.moveToElement(globalNavButton).perform();
+    }
+    public void hoverOverHamburgerButtonClick(){
+        BrowserUtils.waitFor(2);
+        Actions actions = new Actions(driver);
+        actions.click(globalNavButton).perform();
+    }
+    public String getAnzeigeText(){
+        return anzeigenButton.getAttribute("title");
+    }
+
+
+
+
     }
 
 

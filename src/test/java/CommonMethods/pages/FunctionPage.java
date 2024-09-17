@@ -671,6 +671,7 @@ public class FunctionPage extends Base {
 
     @FindBy(css = ".ms-List-cell")
     private List<WebElement> allFunctions;
+
     public List<WebElement> allFunctionsVisible(){
         BrowserUtils.waitFor(2);
         if (allFunctions.size()>1) {
@@ -753,3 +754,6 @@ public class FunctionPage extends Base {
 
 
 }
+
+
+
