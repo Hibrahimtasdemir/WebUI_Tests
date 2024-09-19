@@ -35,7 +35,7 @@ public class BenutzerPage extends Base {
     private List<WebElement> sideBarControlElement;
     @FindBy(xpath = "//div[@id='detailsContainer']")
     private List<WebElement> breadcrumbControlElement;
-    @FindBy(xpath = "(//div[contains(@class, 'ms-Callout')])[2]")
+    @FindBy(xpath = "(//div[contains(@class, 'ms-Callout')])[3]")
     private WebElement listeOptionMenu;
     @FindBy(xpath = "(//button[@role='menuitem'])[2]")
     private WebElement userListBtn;
@@ -162,7 +162,7 @@ public class BenutzerPage extends Base {
     private WebElement benutzerEditPanel;
     @FindBy(css=".ms-ScrollablePane")
     private WebElement benutzerMainPage;
-    @FindBy(xpath = "(//span[contains(@class,'ms-Pivot-text')])[2]")
+    @FindBy(xpath = "//button[@data-order='2']") //(//span[contains(@class,'ms-Pivot-text')])[2]")
     private WebElement btnGruppen;
     @FindBy(xpath = "(//button[@data-testid='membershipEditButton'])[1]")
     private WebElement btnEditGruppen;
@@ -302,12 +302,37 @@ public class BenutzerPage extends Base {
     private WebElement clearSuchennBox;
     @FindBy(xpath = "//span[contains(text(),'Selim.Durmus')]")////div[@data-automationid='ListCell'
     private WebElement firstCheckBox;
-    @FindBy(xpath = "//button[@aria-checked='true']")
+    @FindBy(xpath = "//label[contains(text(),'Vererbte Moduleinstellungen aktiviert')]") //button[@aria-checked='true']
     private WebElement btnModuleTrue;
-    @FindBy(xpath = "//button[@aria-checked='false']")
+    @FindBy(xpath = "//label[contains(text(),'Vererbte Moduleinstellungen deaktiviert')]") //button[@aria-checked='false']
     private WebElement btnModuleFalse;
 
     public void clickButtonAktiveModule() {
+        try {
+            // İlk olarak, butonun aktif olup olmadığını kontrol edin
+            if (isElementDisplayed(btnModuleTrue)) {
+                System.out.println("Button is already active. Continuing with other actions.");
+            } else {
+                // Eğer buton aktif değilse, tıklayın ve değişiklik olmasını bekleyin
+                btnModuleFalse.click();
+                BrowserUtils.waitFor(driver, btnModuleTrue, 2, "label", "Vererbte Moduleinstellungen deaktiviert");
+                System.out.println("Button was not active, now activated. Continuing with other actions.");
+            }
+        } catch (Exception e) {
+            System.out.println("An error occurred while trying to set the button to active. Error: " + e.getMessage());
+            // Burada isteğe bağlı olarak hata yönetimi yapılabilir
+        }
+    }
+
+    private boolean isElementDisplayed(WebElement element) {
+        try {
+            return element.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /*public void clickButtonAktiveModule() {
         try {
             btnModuleFalse.click();
             BrowserUtils.waitFor(driver, btnModuleTrue, 2, "aria-checked", "true");
@@ -319,6 +344,32 @@ public class BenutzerPage extends Base {
             System.out.println("Button is now true. Continuing with other actions.");
         }
     }
+
+         */
+
+        /*public void clickButtonAktiveModule() {
+            try {
+                // Eğer butonun durumu 'false' ise tıklama yap
+                if (btnModuleFalse.getAttribute("aria-checked").equals("false")) {
+                    btnModuleFalse.click();
+                    BrowserUtils.waitFor(driver, btnModuleTrue, 2, "aria-checked", "true");
+                    System.out.println("Button is now true. Continuing with other actions.");
+                } else {
+                    System.out.println("Button is already true. No need to click.");
+                }
+            } catch (Exception e) {
+                System.out.println("An error occurred. Trying again.");
+                if (btnModuleFalse.getAttribute("aria-checked").equals("false")) {
+                    btnModuleFalse.click();
+                    BrowserUtils.waitFor(driver, btnModuleTrue, 2, "aria-checked", "true");
+                    System.out.println("Button is now true. Continuing with other actions.");
+                }
+            }
+        }
+
+         */
+
+
 
 
     public void clickFirstCheckBox() {
