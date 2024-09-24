@@ -1,12 +1,11 @@
 trigger:
   branches:
     include:
-      - master
-      - develop  # Include other branches as needed
+      - refs/heads/master
 
 schedules:
   - cron: "0 2 * * *"
-    displayName: "Nightly Regression Build"
+    displayName: "Nightly Build"
     branches:
       include:
         - master
@@ -24,10 +23,8 @@ parameters:
     default: latest
   - name: Profile
     type: string
-    default: SmokeTest
+    default: Regression
     values:
-      - SmokeTest
-      - ModuleTest
       - Regression
   - name: targets
     type: object
@@ -36,8 +33,9 @@ parameters:
     type: object
     default: []
 
+
 variables:
-  MAVEN_OPTS: '-Xmx2048m'  # Optimized memory allocation
+  MAVEN_OPTS: '-Xmx3072m'
 
 name: $(BuildDefinitionName)-$(date:yyyyMMdd)$(rev:.r)
 
@@ -49,62 +47,104 @@ pool:
     - Agent.Version -gtVersion 3.240.1
 
 jobs:
-  # Job: Setup and Cache
-  - job: Setup
-    displayName: Setup and Cache
+  - job: Build
+    displayName: Dev Agent Phase
+    timeoutInMinutes: 60
+    cancelTimeoutInMinutes: 1
+
     steps:
       - task: adopt-openjdk-installer@1
-        displayName: "Install OpenJDK ${{ parameters.JavaVersion }}"
+        displayName: "Install OpenJDK in Version ${{parameters.JavaVersion}} with MinorVersion ${{parameters.JavaMinorVersion}}"
         inputs:
-          majorVersion: ${{ parameters.JavaVersion }}
-          useLatestOption: ${{ parameters.JavaMinorVersion }}
+          majorVersion: ${{parameters.JavaVersion}}
+          useLatestOption: ${{parameters.JavaMinorVersion}}
           jdkArchitectureOption: 'x64'
           jvmOption: 'hotspot'
 
       - task: PowerShell@2
-        displayName: "Set Maven Environment Variables"
+        displayName: "Set Maven environment variables"
         inputs:
           targetType: 'inline'
           script: |
-            $M2_HOME = "$(Agent.ToolsDirectory)/Maven/${{ parameters.MavenVersion }}"
+            $M2_HOME = "$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}"
             Write-Host "##vso[task.setvariable variable=M2_HOME]$M2_HOME"
-            Write-Host "##vso[task.setvariable variable=PATH]$env:PATH;$M2_HOME/bin"
+            Write-Host "##vso[task.setvariable variable=PATH]$(PATH);$M2_HOME/bin"
             Write-Host "M2_HOME set to $M2_HOME"
             Write-Host "PATH set to $env:PATH"
 
       - task: PowerShell@2
-        displayName: "Install Maven ${{ parameters.MavenVersion }}"
+        displayName: "Install Maven in Version ${{parameters.MavenVersion}}"
         inputs:
           targetType: 'inline'
           script: |
-            $M2_HOME = "$(Agent.ToolsDirectory)/Maven/${{ parameters.MavenVersion }}"
-            if (!(Test-Path "$M2_HOME")) {
-              Write-Host "Maven not found. Downloading Maven ${{ parameters.MavenVersion }}..."
-              Invoke-WebRequest "https://dlcdn.apache.org/maven/maven-3/${{ parameters.MavenVersion }}/binaries/apache-maven-${{ parameters.MavenVersion }}-bin.zip" -OutFile apache-maven.zip
-              Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $M2_HOME -Force
-              Remove-Item -Path apache-maven.zip -Force
-              Write-Host "Maven ${{ parameters.MavenVersion }} installed."
-            } else {
-              Write-Host "Maven ${{ parameters.MavenVersion }} already installed."
+            $M2_HOME = "$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}"
+            if ($M2_HOME -eq $null -or $M2_HOME -eq "") {
+              Write-Error "M2_HOME is not set. Exiting."
+              exit 1
             }
-            # Jacoco Code Coverage Report
-      - task: PublishCodeCoverageResults@1
-        inputs:
-          codeCoverageTool: 'JaCoCo'
-          summaryFileLocation: 'target/site/jacoco/jacoco.xml'
-          reportDirectory: 'target/site/jacoco'
+            if (Test-Path "$M2_HOME") {
+              Write-Host "Cleaning up existing directory $M2_HOME"
+              Remove-Item -Recurse -Force "$M2_HOME/*"
+            }
+            Invoke-WebRequest "https://dlcdn.apache.org/maven/maven-3/${{parameters.MavenVersion}}/binaries/apache-maven-${{parameters.MavenVersion}}-bin.zip" -OutFile apache-maven.zip
+            Expand-Archive -LiteralPath apache-maven.zip -DestinationPath $M2_HOME -Force
+            Move-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}/*" -Destination $M2_HOME -Force
+            Remove-Item -Path "$M2_HOME/apache-maven-${{parameters.MavenVersion}}" -Recurse -Force
+
       - task: PowerShell@2
-        displayName: 'Verify Installations'
+        displayName: 'Verify Maven Installation'
         inputs:
           targetType: 'inline'
           script: |
-            Write-Host "Java version:"
-            java -version
-            Write-Host "Maven version:"
+            $env:M2_HOME = "$(Agent.ToolsDirectory)/Maven/${{parameters.MavenVersion}}"
+            $env:PATH += ";$env:M2_HOME/bin"
+            Write-Output "Maven Home: $env:M2_HOME"
+            Write-Output "Java Home: $env:JAVA_HOME"
+            Write-Output "PATH: $env:PATH"
             mvn -version
+            if ($LASTEXITCODE -ne 0) {
+              Write-Error "Maven verification failed. Exit code: $LASTEXITCODE"
+              exit 1
+            }
+
+      - task: PowerShell@2
+        displayName: 'Verify Java Installation'
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Verifying Java Installation..."
+            java -version
+            if ($LASTEXITCODE -ne 0) {
+              Write-Error "Java verification failed. Exit code: $LASTEXITCODE"
+              exit 1
+            }
+
+      - task: PowerShell@2
+        displayName: 'Print Environment Variables'
+        inputs:
+          targetType: 'inline'
+          script: |
+            Get-ChildItem Env: | Format-Table -AutoSize
+
+      - task: PowerShell@2
+        displayName: 'Prepare for Maven Execution'
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Current directory: $(Get-Location)"
+            Write-Output "Contents of current directory:"
+            Get-ChildItem
+            
+            if (Test-Path pom.xml) {
+              Write-Output "pom.xml found. Contents:"
+              Get-Content pom.xml
+            } else {
+              Write-Error "pom.xml not found in the current directory."
+              exit 1
+            }
 
       - task: Cache@2
-        displayName: 'Cache Maven Local Repository'
+        displayName: 'Cache Maven local repo'
         inputs:
           key: 'maven | "$(Agent.OS)" | **/pom.xml'
           restoreKeys: |
@@ -112,89 +152,51 @@ jobs:
             maven
           path: $(Pipeline.Workspace)/.m2/repository
 
-  # Job: Run Tests
-  - job: RunTests
-    displayName: Run ${{ parameters.Profile }} Tests
-    dependsOn: Setup
-    strategy:
-      matrix:
-        SmokeTest:
-          ProfileName: SmokeTest
-          SuiteFiles: 'src/test/resources/suites/smoke.xml'
-        ModuleTest:
-          ProfileName: ModuleTest
-          SuiteFiles: 'src/test/resources/suites/gruppen.xml,src/test/resources/suites/funktionen.xml'
-        Regression:
-          ProfileName: Regression
-          SuiteFiles: 'src/test/resources/suites/benutzer.xml,src/test/resources/suites/funktionen.xml,src/test/resources/suites/gruppen.xml,src/test/resources/suites/organizationeinheiten.xml,src/test/resources/suites/rollen.xml,src/test/resources/suites/miscellaneous.xml'
-    condition: |
-      or(
-        eq(variables['Build.Reason'], 'Manual'),
-        eq(variables['Build.SourceBranch'], 'refs/heads/master'),
-        eq(variables['Build.SourceBranch'], 'refs/heads/develop')
-      )
-    steps:
-      - checkout: self
-
       - task: Maven@4
-        displayName: "Run Tests for Profile: ${{ variables['ProfileName'] }}"
+        displayName: 'Run Maven Tests'
         inputs:
           mavenPomFile: 'pom.xml'
           goals: 'clean test'
-          options: '-B -X -P ${{ variables['ProfileName'] }}'
-          publishJUnitResults: false  # We'll handle publishing separately
+          options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
+          publishJUnitResults: false  # We'll publish results in a separate step
+      - task: PowerShell@2
+        displayName: 'List target directory contents'
+        condition: always()
+        inputs:
+          targetType: 'inline'
+          script: |
+            Write-Output "Listing contents of the target directory..."
+            Get-ChildItem -Recurse $(System.DefaultWorkingDirectory)/target
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
         condition: always()
         inputs:
           testResultsFormat: 'JUnit'
-          testResultsFiles: '**/surefire-reports/junitreports/TEST-*.xml'
+          testResultsFiles: '**/target/surefire-reports/junitreports/TEST-*.xml'
           searchFolder: '$(System.DefaultWorkingDirectory)'
           mergeTestResults: true
-          testRunTitle: 'Maven TestNG Results - ${{ variables['ProfileName'] }}'
+          testRunTitle: 'Maven TestNG Results'
           failTaskOnFailedTests: false
-
-
-      - task: PublishTestResults@2
-        displayName: 'Publish Test Results'
-        condition: always()
-        inputs:
-          testResultsFormat: 'JUnit'
-          testResultsFiles: '**/surefire-reports/junitreports/TEST-*.xml'
-          searchFolder: '$(System.DefaultWorkingDirectory)'
-          mergeTestResults: true
-          testRunTitle: 'Maven TestNG Results - ${{ matrix.ProfileName }}'
-          failTaskOnFailedTests: false
-
-        # Publish Allure Results
-      - task: PublishPipelineArtifact@1
-        inputs:
-          targetPath: 'target/allure-results'
-          artifact: 'allure-results'
 
       - task: CopyFiles@2
         displayName: 'Copy Test Resources'
         condition: always()
         inputs:
-          contents: '**/surefire-reports/**'
+          contents: '**/target/surefire-reports/**'
           targetFolder: '$(Build.ArtifactStagingDirectory)/TestResults'
+          flattenFolders: false
 
       - task: PublishBuildArtifacts@1
-        displayName: 'Publish Test Results Artifact'
+        displayName: 'Publish Test Results'
         condition: always()
         inputs:
           pathToPublish: '$(Build.ArtifactStagingDirectory)/TestResults'
           artifactName: 'TestResults'
 
-  # Job: Publish Artifacts
-  - job: PublishArtifacts
-    displayName: 'Publish Build Artifacts'
-    dependsOn: RunTests
-    condition: succeededOrFailed()
-    steps:
       - task: PublishBuildArtifacts@1
         displayName: 'Publish Artifact: drop'
+        condition: always()
         inputs:
           PathtoPublish: '$(Build.ArtifactStagingDirectory)'
           ArtifactName: 'drop'

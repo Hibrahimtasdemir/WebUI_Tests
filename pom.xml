@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>Maverick</groupId>
@@ -13,22 +11,44 @@
     <name>com.CommonMethods.testng</name>
     <url>http://www.example.com</url>
 
+    <profiles>
+        <profile>
+            <id>Regression</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <version>3.0.0-M6</version>
+                        <configuration>
+                            <suiteXmlFiles>
+                                <suiteXmlFile>src/test/resources/suites/regression.xml</suiteXmlFile>
+                            </suiteXmlFiles>
+                            <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+                            <reportFormat>junit</reportFormat>
+                            <testFailureIgnore>true</testFailureIgnore>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
-        <surefire.parallel>methods</surefire.parallel>
-        <surefire.threadCount>4</surefire.threadCount>
     </properties>
 
     <dependencies>
-        <!-- (Your existing dependencies remain unchanged) -->
         <!-- Selenium -->
+        <!-- https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>4.24.0</version>
+            <version>4.23.0</version>
         </dependency>
+
 
         <!-- TestNG -->
         <dependency>
@@ -56,6 +76,23 @@
             <version>2.14.2</version>
         </dependency>
 
+        <!-- Log4j -->
+        <!--  <dependency>
+              <groupId>org.apache.logging.log4j</groupId>
+              <artifactId>log4j-core</artifactId>
+              <version>2.20.0</version>
+          </dependency>
+          <dependency>
+              <groupId>org.apache.logging.log4j</groupId>
+              <artifactId>log4j-api</artifactId>
+              <version>2.20.0</version>
+          </dependency>
+          <dependency>
+              <groupId>org.apache.logging.log4j</groupId>
+              <artifactId>log4j-slf4j-impl</artifactId>
+              <version>2.20.0</version>
+          </dependency>
+                                  -->
         <!-- Java Faker -->
         <dependency>
             <groupId>com.github.javafaker</groupId>
@@ -83,102 +120,22 @@
             <artifactId>allure-testng</artifactId>
             <version>2.21.0</version>
         </dependency>
-
         <!-- WebDriverManager -->
         <dependency>
             <groupId>io.github.bonigarcia</groupId>
             <artifactId>webdrivermanager</artifactId>
             <version>5.8.0</version>
         </dependency>
-
-        <!-- Lombok -->
+        <!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>1.18.30</version>
             <scope>provided</scope>
         </dependency>
+
+
     </dependencies>
-
-    <profiles>
-        <!-- Smoke Test Profile -->
-        <profile>
-            <id>SmokeTest</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.0.0</version> <!-- Updated to stable version -->
-                        <configuration>
-                            <suiteXmlFiles>
-                                <suiteXmlFile>src/test/resources/suites/smoke.xml</suiteXmlFile>
-                            </suiteXmlFiles>
-                            <parallel>${surefire.parallel}</parallel>
-                            <threadCount>${surefire.threadCount}</threadCount>
-                            <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
-                            <reportFormat>junit</reportFormat>
-                            <testFailureIgnore>true</testFailureIgnore>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
-        <!-- Module Test Profile -->
-        <profile>
-            <id>ModuleTest</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.0.0</version> <!-- Updated to stable version -->
-                        <configuration>
-                            <suiteXmlFiles>
-                                <suiteXmlFile>src/test/resources/suites/gruppen.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/funktionen.xml</suiteXmlFile>
-                            </suiteXmlFiles>
-                            <parallel>${surefire.parallel}</parallel>
-                            <threadCount>${surefire.threadCount}</threadCount>
-                            <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
-                            <reportFormat>junit</reportFormat>
-                            <testFailureIgnore>true</testFailureIgnore>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
-        <!-- Regression Test Profile -->
-        <profile>
-            <id>Regression</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.0.0</version> <!-- Updated to stable version -->
-                        <configuration>
-                            <suiteXmlFiles>
-                                <suiteXmlFile>src/test/resources/suites/benutzer.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/funktionen.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/gruppen.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/organizationeinheiten.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/rollen.xml</suiteXmlFile>
-                                <suiteXmlFile>src/test/resources/suites/miscellaneous.xml</suiteXmlFile>
-                            </suiteXmlFiles>
-                            <parallel>${surefire.parallel}</parallel>
-                            <threadCount>${surefire.threadCount}</threadCount>
-                            <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
-                            <reportFormat>junit</reportFormat>
-                            <testFailureIgnore>true</testFailureIgnore>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
 
     <build>
         <!-- Resources for log4j2.xml -->
@@ -191,39 +148,6 @@
 
         <pluginManagement>
             <plugins>
-                <plugin>
-                    <groupId>org.jacoco</groupId>
-                    <artifactId>jacoco-maven-plugin</artifactId>
-                    <version>0.8.8</version>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>prepare-agent</goal>
-                            </goals>
-                        </execution>
-                        <execution>
-                            <id>report</id>
-                            <phase>verify</phase>
-                            <goals>
-                                <goal>report</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
-                <!-- Allure Maven Plugin -->
-                <plugin>
-                    <groupId>io.qameta.allure</groupId>
-                    <artifactId>allure-maven</artifactId>
-                    <version>2.11.0</version>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>report</goal>
-                                <goal>aggregate</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
                 <!-- Clean Plugin -->
                 <plugin>
                     <artifactId>maven-clean-plugin</artifactId>
@@ -242,7 +166,7 @@
                 <!-- Surefire Plugin -->
                 <plugin>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>3.0.0</version> <!-- Updated to stable version -->
+                    <version>3.0.0-M6</version>
                 </plugin>
                 <!-- Jar Plugin -->
                 <plugin>
