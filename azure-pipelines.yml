@@ -137,12 +137,24 @@ jobs:
       - checkout: self
 
       - task: Maven@4
-        displayName: "Run ${{ matrix.ProfileName }} Tests"
+        displayName: "Run Tests for Profile: ${{ variables['ProfileName'] }}"
         inputs:
           mavenPomFile: 'pom.xml'
           goals: 'clean test'
-          options: '-B -X -P ${{ matrix.ProfileName }}'
+          options: '-B -X -P ${{ variables['ProfileName'] }}'
           publishJUnitResults: false  # We'll handle publishing separately
+
+      - task: PublishTestResults@2
+        displayName: 'Publish Test Results'
+        condition: always()
+        inputs:
+          testResultsFormat: 'JUnit'
+          testResultsFiles: '**/surefire-reports/junitreports/TEST-*.xml'
+          searchFolder: '$(System.DefaultWorkingDirectory)'
+          mergeTestResults: true
+          testRunTitle: 'Maven TestNG Results - ${{ variables['ProfileName'] }}'
+          failTaskOnFailedTests: false
+
 
       - task: PublishTestResults@2
         displayName: 'Publish Test Results'
