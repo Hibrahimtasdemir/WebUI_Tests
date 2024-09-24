@@ -112,6 +112,104 @@ public class Miscellaneous extends Base {
         return anzeigenButton.getAttribute("title");
     }
 
+    @FindBy (xpath = "//i[@data-icon-name='Settings']")
+    private WebElement settingsButton;
+
+    public void clickSettingsButton(){
+        BrowserUtils.waitFor(2);
+        settingsButton.click();
+    }
+
+    public WebElement getBrowseSettingsPanel() {
+        BrowserUtils.waitFor(2);
+        return browseSettingsPanel;
+    }
+
+    @FindBy (css = ".ms-Callout-main")
+    private WebElement browseSettingsPanel;
+
+    @FindBy(xpath = "//span[text()='Hinzufügen']")
+    private WebElement hinzufügenButton;
+
+    public void clickHinzufügenButton(){
+        BrowserUtils.waitFor(2);
+        hinzufügenButton.click();
+    }
+
+    @FindBy(xpath = "//span[text()='Navigationskonfiguration']")
+    private WebElement navButton;
+
+    public void clickNavigationButton(){
+        BrowserUtils.waitFor(2);
+        navButton.click();
+    }
+    @FindBy(xpath = "//span[text()='Menügruppe hinzufügen']")
+    private WebElement menuButton;
+
+    public void clickMenuButton(){
+        BrowserUtils.waitFor(2);
+        menuButton.click();
+    }
+
+    @FindBy(xpath = "(//input[@placeholder='Bitte eingeben'])[1]")
+    private WebElement bitteEingebenButton;
+    public void clickBitteEingebenButton(){
+        BrowserUtils.waitFor(2);
+        bitteEingebenButton.sendKeys("TestBereich");
+    }
+
+    @FindBy(xpath = "(//i[@data-icon-name='ChevronDown'])[7]")
+    private WebElement chevronDownButton;
+
+    public void clickChevronDownButtonForIcon(){
+        BrowserUtils.waitFor(2);
+        BrowserUtils.clickWithJS(chevronDownButton);
+    }
+
+    @FindBy(xpath = "//i[@data-icon-name='WebAppBuilderFragment']")
+    private WebElement webAppBuilderFragment;
+
+    public void clickWebAppBuilderFragment(){
+        BrowserUtils.waitFor(2);
+        webAppBuilderFragment.click();
+    }
+    @FindBy (xpath = "(//span[text()='Speichern'])[2]")
+    private WebElement speichernButton;
+    public void clickSpeichernButton(){
+        BrowserUtils.waitFor(2);
+        speichernButton.click();
+    }
+    @FindBy(xpath = "(//i[@data-icon-name='Edit'])[4]")
+    private WebElement editButton;
+    public void clickEditButton(){
+        BrowserUtils.waitFor(3);
+        editButton.click();
+    }
+
+    @FindBy(xpath = "(//i[@data-icon-name='ChevronDown'])[4]")
+    private WebElement dropdownSpeichernButton;
+    public void clickDropdownSpeichernButton(){
+        BrowserUtils.waitFor(3);
+        dropdownSpeichernButton.click();
+    }
+    @FindBy (xpath = "(//span[text()='Speichern'])[2]")
+    private WebElement speichernDropdownButton;
+    public void clickSpeichernDropdownButton(){
+        BrowserUtils.waitFor(3);
+        speichernDropdownButton.click();
+    }
+    @FindBy(xpath = "(//span[text()='Löschen'])[2]")
+    private WebElement clickLöschenButton;
+
+    @FindBy(xpath = "(//i[@data-icon-name='Cancel'])[4]")
+    private WebElement cancelButton;
+    public void clickCancelButton(){
+        BrowserUtils.waitFor(4);
+        cancelButton.click();
+        BrowserUtils.waitFor(4);
+        clickLöschenButton.click();
+
+    }
 
 
 
