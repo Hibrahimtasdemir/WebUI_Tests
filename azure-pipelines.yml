@@ -152,11 +152,11 @@ jobs:
             maven
           path: $(Pipeline.Workspace)/.m2/repository
 
-      - task: Maven@4
-        displayName: 'Run Maven Tests'
+      - task: Maven@3
+        displayName: 'Run Maven Tests with JaCoCo'
         inputs:
           mavenPomFile: 'pom.xml'
-          goals: 'clean test'
+          goals: 'clean verify'
           options: '-B -X -P ${{ parameters.Profile }}' # Use the selected profile
           publishJUnitResults: false  # We'll publish results in a separate step
       - task: PowerShell@2
@@ -178,6 +178,15 @@ jobs:
           mergeTestResults: true
           testRunTitle: 'Maven TestNG Results'
           failTaskOnFailedTests: false
+
+      - task: PublishCodeCoverageResults@1
+        displayName: 'Publish JaCoCo Code Coverage'
+        inputs:
+            codeCoverageTool: 'JaCoCo'
+            summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/target/site/jacoco/jacoco.xml'
+            reportDirectory: '$(System.DefaultWorkingDirectory)/**/target/site/jacoco'
+            failIfCoverageEmpty: true
+
 
       - task: CopyFiles@2
         displayName: 'Copy Test Resources'
