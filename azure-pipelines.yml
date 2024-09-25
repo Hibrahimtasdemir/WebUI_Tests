@@ -152,7 +152,7 @@ jobs:
             maven
           path: $(Pipeline.Workspace)/.m2/repository
 
-      - task: Maven@3
+      - task: Maven@4
         displayName: 'Run Maven Tests with JaCoCo'
         inputs:
           mavenPomFile: 'pom.xml'
