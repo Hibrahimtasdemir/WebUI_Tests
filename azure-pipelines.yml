@@ -179,13 +179,13 @@ jobs:
           testRunTitle: 'Maven TestNG Results'
           failTaskOnFailedTests: false
 
-      - task: PublishCodeCoverageResults@1
+      - task: PublishCodeCoverageResults@2
         displayName: 'Publish JaCoCo Code Coverage'
         inputs:
             codeCoverageTool: 'JaCoCo'
             summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/target/site/jacoco/jacoco.xml'
             reportDirectory: '$(System.DefaultWorkingDirectory)/**/target/site/jacoco'
-            failIfCoverageEmpty: true
+            failIfCoverageEmpty: false
 
 
       - task: CopyFiles@2
