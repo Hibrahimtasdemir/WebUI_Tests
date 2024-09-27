@@ -25,7 +25,8 @@ public class FunctionPage extends Base {
     @FindBy(xpath = "//input[@placeholder='Navigation durchsuchen']")
     private WebElement txtSearchbox;
     public void writeSearchText(String searchText) {
-            BrowserUtils.waitFor(3);
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            wait.until(ExpectedConditions.visibilityOf(txtSearchbox));
             txtSearchbox.clear();
             txtSearchbox.sendKeys(searchText);
 
@@ -33,7 +34,8 @@ public class FunctionPage extends Base {
     @FindBy(css = ".highlighted.highlighted-211")
     private WebElement btnFunction;
     public void clickFunctionBtn() {
-        BrowserUtils.waitFor(3);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.visibilityOf(btnFunction));
         if (btnFunction.isEnabled()) {
             btnFunction.click();
             BrowserUtils.waitForVisibility(mainMenuBar, 5);
