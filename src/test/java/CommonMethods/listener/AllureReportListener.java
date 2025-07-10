@@ -19,7 +19,7 @@ public class AllureReportListener implements ITestListener {
     private static String getTestMethodName(ITestResult result) {
         return result.getMethod().getConstructorOrMethod().getName();
     }
-
+// To use Allure for reporting everytime set here
     @Attachment(value = "Page screenshot", type = "image/png")
     public byte[] saveScreenshotPNG(WebDriver driver) {
         try {
